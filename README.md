@@ -1,4 +1,4 @@
-<a href="https://horeca-so.vercel.app/login"><img src="docs/img/portada.png" alt="HorecaSO, el sistema de un restaurante entero: sala, cocina, almacén, personal y caja" width="100%"></a>
+<a href="https://horeca-so.vercel.app/login"><img src="docs/img/portada.png" alt="HorecaSO, el sistema de un restaurante entero, con la app en un móvil y su icono" width="100%"></a>
 
 <p align="center">
   <a href="https://horeca-so.vercel.app/login"><b>Probar la demo</b></a> ·
@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/PostgreSQL-316192?logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB" alt="React 19">
+  <img src="https://img.shields.io/badge/PWA-instalable-5A0FC8?logo=pwa&logoColor=white" alt="PWA instalable">
 </p>
 
 ## Cuánto te costó de verdad ese plato
@@ -34,6 +35,15 @@ Abre **[la demo](https://horeca-so.vercel.app/login)** y pulsa un botón. No hac
 | **Cocinero** | Mira cómo llegan los pedidos a la pantalla de cocina |
 
 El servidor gratuito se duerme: la primera carga puede tardar un minuto. Los datos son inventados y cualquiera puede cambiarlos.
+
+## Instálala en el móvil
+
+HorecaSO es una **PWA**: se instala como una app, con su icono, y se abre sin la barra del navegador.
+
+- **iPhone:** abre la demo en Safari, pulsa Compartir y «Añadir a pantalla de inicio».
+- **Android:** en Chrome, menú y «Instalar aplicación».
+
+El camarero toma nota desde el móvil y la pantalla respeta el notch del iPhone.
 
 ## De la mesa a la caja
 
