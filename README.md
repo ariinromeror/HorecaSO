@@ -21,7 +21,7 @@ Un restaurante suele llevar la caja en un programa, el almacén en un Excel y lo
 
 HorecaSO lo junta en un solo sitio: la mesa, la cocina, las recetas con su coste, el almacén, el personal y una caja con un registro que la base de datos no deja modificar.
 
-<img src="docs/img/recorrido.gif" alt="Recorrido por HorecaSO: entrada, sala, caja, cocina, ventas en directo, inventario y turnos" width="100%">
+<img src="docs/img/recorrido.gif" alt="Recorrido por HorecaSO: entrada, sala, caja, cocina, ventas en directo, recetas, almacén, reservas, turnos y cierre de caja" width="100%">
 
 ## Pruébalo en un minuto
 
