@@ -163,7 +163,7 @@ HorecaSO/
 │   │   ├── ml_predicciones.py     # Waste forecasting (trend + seasonality)
 │   │   └── pdf_*.py               # ReportLab document builders
 │   │
-│   ├── sql/                       # Versioned migrations & seeds (Supabase)
+│   ├── sql/                       # Versioned migrations & seeds (PostgreSQL)
 │   ├── config.py                  # pydantic-settings, env vars
 │   ├── database.py                # asyncpg pool, pgbouncer fix
 │   └── main.py                    # App factory, CORS, security middleware
@@ -338,7 +338,7 @@ async with get_db() as conn:
 
 ### pgbouncer compatibility
 
-Supabase pools connections through pgbouncer in transaction mode, which breaks PostgreSQL prepared statements. Without this fix the API throws `prepared statement does not exist` under load:
+Neon's connection pooler (pgbouncer) works the same way in transaction mode, which breaks PostgreSQL prepared statements. Without this fix the API throws `prepared statement does not exist` under load:
 
 ```python
 _pool = await asyncpg.create_pool(
@@ -367,7 +367,7 @@ The app installs to the home screen with a translucent status bar. All fixed hea
 
 - Python 3.12
 - Node.js 18+
-- A Supabase project (or local PostgreSQL 15)
+- A Neon project (or local PostgreSQL 15)
 
 ### Backend
 
@@ -395,7 +395,7 @@ App available at: `http://localhost:5173` — the Vite dev proxy forwards `/api`
 
 ### Database
 
-Run the SQL scripts in `backend/sql/` in the Supabase SQL Editor. Files starting with `seed_` only add demo data.
+Run the SQL scripts in `backend/sql/` against your database (for example from the Neon SQL editor or `psql`). Files starting with `seed_` only add demo data.
 
 ### Environment Variables
 
@@ -403,7 +403,7 @@ Run the SQL scripts in `backend/sql/` in the Supabase SQL Editor. Files starting
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `DATABASE_URL` | PostgreSQL connection string (Supabase pooler `:6543`) | ✅ |
+| `DATABASE_URL` | PostgreSQL connection string (Neon pooler host, with `?sslmode=require`) | ✅ |
 | `SECRET_KEY_AUTH` | JWT signing secret (32+ chars) | ✅ |
 | `ALLOWED_ORIGINS` | CORS origins, comma-separated | ✅ prod |
 | `ALGORITHM` | JWT algorithm (`HS256`) | Optional |
