@@ -102,14 +102,15 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     """App factory."""
     is_dev = (settings.ENVIRONMENT or "").strip().lower() == "development"
+    docs_on = is_dev or settings.EXPOSE_DOCS
     app = FastAPI(
         title=settings.APP_NAME,
         version=settings.APP_VERSION,
         lifespan=lifespan,
         redirect_slashes=False,
-        docs_url="/docs" if is_dev else None,
-        redoc_url="/redoc" if is_dev else None,
-        openapi_url="/openapi.json" if is_dev else None,
+        docs_url="/docs" if docs_on else None,
+        redoc_url="/redoc" if docs_on else None,
+        openapi_url="/openapi.json" if docs_on else None,
     )
 
     app.state.limiter = limiter

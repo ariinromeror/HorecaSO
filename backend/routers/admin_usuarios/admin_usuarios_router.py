@@ -53,6 +53,9 @@ router = APIRouter(
 )
 
 require_admin_tenant = require_roles(["admin"])
+# Crear/editar usuarios: no con el token demo (evita puertas traseras o dejar
+# sin acceso las cuentas demo). Listar sigue permitido.
+require_admin_tenant_escritura = require_roles(["admin"], permitir_demo=False)
 
 
 def _tenant_uuid_from_jwt(current_user: dict) -> UUID:
@@ -215,7 +218,7 @@ async def list_outlets_tenant(
 @router.post("/usuarios", status_code=status.HTTP_201_CREATED)
 async def create_usuario(
     body: CreateUsuarioBody,
-    current_user: dict = Depends(require_admin_tenant),
+    current_user: dict = Depends(require_admin_tenant_escritura),
 ):
     """Crea usuario en el mismo tenant; password hasheado como en auth."""
     tenant_id = _tenant_uuid_from_jwt(current_user)
@@ -309,7 +312,7 @@ async def create_usuario(
 async def patch_usuario(
     usuario_id: UUID,
     body: PatchUsuarioBody,
-    current_user: dict = Depends(require_admin_tenant),
+    current_user: dict = Depends(require_admin_tenant_escritura),
 ):
     """Actualiza usuario del mismo tenant (no superadmin)."""
     tenant_id = _tenant_uuid_from_jwt(current_user)

@@ -30,6 +30,23 @@ def test_docs_visibles_en_development(monkeypatch):
     assert app.openapi_url == "/openapi.json"
 
 
+def _status_docs(monkeypatch, expose):
+    from starlette.testclient import TestClient
+
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    monkeypatch.setattr(settings, "EXPOSE_DOCS", expose)
+    c = TestClient(create_app())  # sin "with": no arranca el pool de BD
+    return c.get("/docs").status_code, c.get("/openapi.json").status_code
+
+
+def test_docs_apagadas_en_produccion_sin_expose_docs(monkeypatch):
+    assert _status_docs(monkeypatch, False) == (404, 404)
+
+
+def test_docs_publicas_en_produccion_con_expose_docs(monkeypatch):
+    assert _status_docs(monkeypatch, True) == (200, 200)
+
+
 def test_cors_vacio_no_acepta_asterisco(monkeypatch):
     monkeypatch.setattr(settings, "ALLOWED_ORIGINS", "")
     app = create_app()

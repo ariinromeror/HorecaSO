@@ -29,7 +29,9 @@ router = APIRouter()
 @router.post("/facturas-proveedor/escanear-ia")
 async def escanear_factura_ia(
     body: EscanearFacturaIARequest,
-    current_user: dict = Depends(require_roles(ROLES_ADMIN_ALMACEN)),
+    current_user: dict = Depends(
+        require_roles(ROLES_ADMIN_ALMACEN, permitir_demo=False)
+    ),
 ):
     _ = current_user
     try:

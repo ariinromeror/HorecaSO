@@ -3,6 +3,7 @@
 import pytest
 
 from config import settings
+from tests.auth_helpers import auth_headers
 from tests.factories import create_outlet, create_tenant, create_user
 
 URL = "/api/auth/demo/{}"
@@ -47,3 +48,47 @@ async def test_demo_cuenta_inactiva_404(client, db, demo_users, monkeypatch):
     monkeypatch.setattr(settings, "DEMO_MODE", True)
     await db.execute("UPDATE usuarios SET activo = false WHERE email = 'admin@prueba.com'")
     assert (await client.post(URL.format("admin"))).status_code == 404
+
+
+# --- El token demo no puede crear/editar usuarios ni gastar IA ---------------
+
+async def _token_demo_admin(client, monkeypatch):
+    monkeypatch.setattr(settings, "DEMO_MODE", True)
+    r = await client.post(
+        URL.format("admin"), headers={"X-Forwarded-For": "198.51.100.77"}
+    )
+    assert r.status_code == 200, r.text
+    return r.json()["access_token"]
+
+
+async def test_demo_no_puede_crear_ni_editar_usuarios(client, demo_users, monkeypatch):
+    h = {"Authorization": f"Bearer {await _token_demo_admin(client, monkeypatch)}"}
+    r = await client.post(
+        "/api/admin/usuarios",
+        json={"nombre": "X", "email": "x@x.com", "password": "12345678", "rol": "camarero"},
+        headers=h,
+    )
+    assert r.status_code == 403, r.text
+    r = await client.patch(
+        "/api/admin/usuarios/00000000-0000-0000-0000-000000000001",
+        json={"activo": False}, headers=h,
+    )
+    assert r.status_code == 403, r.text
+
+
+async def test_demo_no_puede_usar_escaneo_ia(client, demo_users, monkeypatch):
+    h = {"Authorization": f"Bearer {await _token_demo_admin(client, monkeypatch)}"}
+    r = await client.post(
+        "/api/facturas-proveedor/escanear-ia",
+        json={"imagen_base64": "data:image/jpeg;base64,AAAA"}, headers=h,
+    )
+    assert r.status_code == 403, r.text
+
+
+async def test_admin_real_sigue_pudiendo_crear_usuarios(client, seed):
+    r = await client.post(
+        "/api/admin/usuarios",
+        json={"nombre": "Nuevo", "email": "nuevo@tenanta.com", "password": "12345678", "rol": "camarero"},
+        headers=auth_headers(seed.a.usuarios["admin"]),
+    )
+    assert r.status_code == 201, r.text
