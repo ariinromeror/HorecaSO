@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = ""
     # Acceso demo de un clic (POST /api/auth/demo/{rol}). Apagado por defecto.
     DEMO_MODE: bool = False
+    # Documentación pública (/docs, /redoc, /openapi.json) sin tocar ENVIRONMENT.
+    # En development siempre está activa; en producción solo con EXPOSE_DOCS=true.
+    EXPOSE_DOCS: bool = False
     APP_NAME: str = "HorecaSO"
     APP_VERSION: str = "1.0.0"
 

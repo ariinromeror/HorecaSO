@@ -127,9 +127,10 @@ async def require_admin(
     return current_user
 
 
-def require_roles(allowed_roles: list[str]):
+def require_roles(allowed_roles: list[str], *, permitir_demo: bool = True):
     """
     Factory: Depends(require_roles(['director', 'admin']))
+    permitir_demo=False: los tokens del acceso demo (claim demo=true) reciben 403.
     El JWT usa la clave 'role' (valor = rol de usuarios.rol).
     tenant_id / negocio_id pueden ser None (p. ej. rol superadmin); no se validan aquí.
     """
@@ -145,6 +146,12 @@ def require_roles(allowed_roles: list[str]):
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="No autorizado para esta operación",
+            )
+        if not permitir_demo and current_user.get("demo") is True:
+            logger.warning("Acceso denegado: token demo en ruta restringida")
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="No disponible en la demo",
             )
         return current_user
 
