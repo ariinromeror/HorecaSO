@@ -102,7 +102,7 @@ class CreateLoteFifoBody(BaseModel):
     cantidad: Decimal = Field(..., gt=0)
     coste_unitario: Decimal = Field(..., ge=0)
     fecha_caducidad: Optional[date] = None
-    numero_lote: Optional[str] = None
+    numero_lote: Optional[str] = Field(None, max_length=50)
 
 
 @router.post("/lotes", status_code=status.HTTP_201_CREATED)

@@ -108,36 +108,36 @@ class TenantCreateBody(BaseModel):
     nombre: str = Field(..., min_length=1, max_length=200)
     nif: str = Field(..., min_length=5, max_length=20)
     email_slug: str = Field(..., min_length=2, max_length=63)
-    razon_social: Optional[str] = None
-    direccion: Optional[str] = None
-    codigo_postal: Optional[str] = None
-    ciudad: Optional[str] = None
-    provincia: Optional[str] = None
-    telefono: Optional[str] = None
-    email: Optional[str] = None
-    plan: str = "basico"
-    serie_facturacion: str = "A"
-    outlet_nombre: str = "Sala Principal"
-    admin_nombre: str = Field(..., min_length=1)
+    razon_social: Optional[str] = Field(None, max_length=255)
+    direccion: Optional[str] = Field(None, max_length=500)
+    codigo_postal: Optional[str] = Field(None, max_length=10)
+    ciudad: Optional[str] = Field(None, max_length=100)
+    provincia: Optional[str] = Field(None, max_length=100)
+    telefono: Optional[str] = Field(None, max_length=20)
+    email: Optional[str] = Field(None, max_length=255)
+    plan: str = Field("basico", max_length=20)
+    serie_facturacion: str = Field("A", max_length=20)
+    outlet_nombre: str = Field("Sala Principal", max_length=255)
+    admin_nombre: str = Field(..., min_length=1, max_length=255)
     admin_localpart: str = Field(..., min_length=1, max_length=64)
-    admin_password: str = Field(..., min_length=8)
+    admin_password: str = Field(..., min_length=8, max_length=128)
     modulos: Optional[dict[str, bool]] = None
 
 
 class TenantPatchBody(BaseModel):
-    nombre: Optional[str] = None
-    nif: Optional[str] = None
-    email_slug: Optional[str] = None
-    razon_social: Optional[str] = None
-    direccion: Optional[str] = None
-    codigo_postal: Optional[str] = None
-    ciudad: Optional[str] = None
-    provincia: Optional[str] = None
-    telefono: Optional[str] = None
-    email: Optional[str] = None
-    logo_url: Optional[str] = None
-    plan: Optional[str] = None
-    serie_facturacion: Optional[str] = None
+    nombre: Optional[str] = Field(None, max_length=255)
+    nif: Optional[str] = Field(None, max_length=20)
+    email_slug: Optional[str] = Field(None, max_length=63)
+    razon_social: Optional[str] = Field(None, max_length=255)
+    direccion: Optional[str] = Field(None, max_length=500)
+    codigo_postal: Optional[str] = Field(None, max_length=10)
+    ciudad: Optional[str] = Field(None, max_length=100)
+    provincia: Optional[str] = Field(None, max_length=100)
+    telefono: Optional[str] = Field(None, max_length=20)
+    email: Optional[str] = Field(None, max_length=255)
+    logo_url: Optional[str] = Field(None, max_length=1000)
+    plan: Optional[str] = Field(None, max_length=20)
+    serie_facturacion: Optional[str] = Field(None, max_length=20)
     modulos: Optional[dict[str, bool]] = None
     activo: Optional[bool] = None
 

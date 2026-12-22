@@ -6,13 +6,14 @@ from __future__ import annotations
 
 import logging
 from datetime import date
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdOpcional
 
 from .proveedores_shared import (
     ROLES_LECTURA,
@@ -28,7 +29,7 @@ router = APIRouter()
 
 @router.get("/facturas-proveedor")
 async def list_facturas_proveedor(
-    proveedor_id: Optional[str] = Query(None),
+    proveedor_id: Annotated[IdOpcional, Query()] = None,
     pagada: Optional[bool] = Query(None),
     desde: Optional[date] = Query(None),
     hasta: Optional[date] = Query(None),

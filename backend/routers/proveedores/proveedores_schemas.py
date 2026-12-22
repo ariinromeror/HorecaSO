@@ -6,22 +6,22 @@ from pydantic import BaseModel, Field, model_validator
 
 
 class CreateProveedorRequest(BaseModel):
-    nombre: str = Field(..., min_length=1)
-    nif: Optional[str] = None
-    email: Optional[str] = None
-    telefono: Optional[str] = None
-    direccion: Optional[str] = None
-    condiciones_pago: Optional[str] = None
+    nombre: str = Field(..., min_length=1, max_length=255)
+    nif: Optional[str] = Field(None, max_length=20)
+    email: Optional[str] = Field(None, max_length=255)
+    telefono: Optional[str] = Field(None, max_length=20)
+    direccion: Optional[str] = Field(None, max_length=500)
+    condiciones_pago: Optional[str] = Field(None, max_length=500)
     dias_entrega: Optional[int] = None
 
 
 class UpdateProveedorRequest(BaseModel):
-    nombre: Optional[str] = None
-    nif: Optional[str] = None
-    email: Optional[str] = None
-    telefono: Optional[str] = None
-    direccion: Optional[str] = None
-    condiciones_pago: Optional[str] = None
+    nombre: Optional[str] = Field(None, max_length=255)
+    nif: Optional[str] = Field(None, max_length=20)
+    email: Optional[str] = Field(None, max_length=255)
+    telefono: Optional[str] = Field(None, max_length=20)
+    direccion: Optional[str] = Field(None, max_length=500)
+    condiciones_pago: Optional[str] = Field(None, max_length=500)
     dias_entrega: Optional[int] = None
     activo: Optional[bool] = None
 

@@ -238,12 +238,12 @@ async def list_registros_appcc(
 
 
 class CreateRegistroAppccBody(BaseModel):
-    tipo_control: str = Field(..., min_length=1)
-    nombre_equipo: Optional[str] = None
+    tipo_control: str = Field(..., min_length=1, max_length=50)
+    nombre_equipo: Optional[str] = Field(None, max_length=100)
     temperatura: Optional[Decimal] = None
     conforme: bool = True
-    observaciones: Optional[str] = None
-    accion_correctora: Optional[str] = None
+    observaciones: Optional[str] = Field(None, max_length=2000)
+    accion_correctora: Optional[str] = Field(None, max_length=2000)
 
 
 @router.post("/registros", status_code=status.HTTP_201_CREATED)

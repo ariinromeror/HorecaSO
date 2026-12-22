@@ -7,10 +7,11 @@ from decimal import Decimal, ROUND_HALF_UP
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdTexto
 
 from .admin_recetas_shared import (
     ROLES_RECETAS_ADMIN,
@@ -212,20 +213,20 @@ router = APIRouter(
 
 
 class AddIngredienteRequest(BaseModel):
-    articulo_id: str
+    articulo_id: IdTexto
     cantidad_neta: Decimal
     porcentaje_merma: Decimal = Decimal("0")
-    unidad: str
+    unidad: str = Field(..., max_length=20)
 
 
 class BulkIngredientesRequest(BaseModel):
-    lineas: list[AddIngredienteRequest]
+    lineas: list[AddIngredienteRequest] = Field(..., max_length=500)
 
 
 class UpdateIngredienteRequest(BaseModel):
     cantidad_neta: Decimal | None = None
     porcentaje_merma: Decimal | None = None
-    unidad: str | None = None
+    unidad: str | None = Field(None, max_length=20)
 
 
 def _validar_merma(pct: Decimal) -> None:

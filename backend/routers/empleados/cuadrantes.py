@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdTexto
 
 from .empleados_shared import (
     ROLES_JEFE,
@@ -38,17 +39,17 @@ r_cuadrantes = APIRouter(prefix="/cuadrantes")
 
 
 class CuadranteAsignacionIn(BaseModel):
-    empleado_id: str
+    empleado_id: IdTexto
     fecha: date
-    hora_inicio: Optional[str] = None
-    hora_fin: Optional[str] = None
-    puesto: Optional[str] = None
+    hora_inicio: Optional[str] = Field(None, max_length=15)
+    hora_fin: Optional[str] = Field(None, max_length=15)
+    puesto: Optional[str] = Field(None, max_length=50)
 
 
 class CreateCuadranteBody(BaseModel):
     semana_inicio: date
     semana_fin: date
-    asignaciones: list[CuadranteAsignacionIn] = Field(default_factory=list)
+    asignaciones: list[CuadranteAsignacionIn] = Field(default_factory=list, max_length=500)
 
 
 def _parse_time_optional(s: Optional[str]) -> Any:

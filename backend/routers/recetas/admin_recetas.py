@@ -7,10 +7,11 @@ from decimal import Decimal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdOpcional, IdTexto
 
 from .admin_recetas_ingredientes import _actualizar_coste_receta
 from .admin_recetas_shared import (
@@ -36,34 +37,34 @@ router = APIRouter(
 
 
 class CreateRecetaRequest(BaseModel):
-    producto_id: str
+    producto_id: IdTexto
     rendimiento: Decimal = Decimal("1")
     tiempo_preparacion: int | None = None
-    instrucciones: str | None = None
+    instrucciones: str | None = Field(None, max_length=5000)
 
 
 class UpdateRecetaRequest(BaseModel):
     rendimiento: Decimal | None = None
     tiempo_preparacion: int | None = None
-    instrucciones: str | None = None
+    instrucciones: str | None = Field(None, max_length=5000)
 
 
 class CreateElaboracionRequest(BaseModel):
-    nombre: str
-    unidad_medida: str = "kg"
+    nombre: str = Field(..., max_length=255)
+    unidad_medida: str = Field("kg", max_length=20)
     rendimiento: Decimal = Decimal("1")
     tiempo_preparacion: int | None = None
-    instrucciones: str | None = None
+    instrucciones: str | None = Field(None, max_length=5000)
 
 
 class CreateRecetaPlatoNuevaRequest(BaseModel):
     """Plato nuevo en carta: crea producto (precio 0) + receta."""
 
-    nombre: str
+    nombre: str = Field(..., max_length=255)
     rendimiento: Decimal = Decimal("1")
     tiempo_preparacion: int | None = None
-    instrucciones: str | None = None
-    categoria_id: str | None = None
+    instrucciones: str | None = Field(None, max_length=5000)
+    categoria_id: IdOpcional = None
 
 
 def _receta_row_to_list_item(r) -> dict:

@@ -56,6 +56,21 @@ async def create_reserva(
                         status_code=status.HTTP_400_BAD_REQUEST,
                         detail="mesa_id no válido para este local",
                     )
+            if cliente_uuid:
+                ok_c = await conn.fetchval(
+                    """
+                    SELECT 1 FROM clientes c
+                    JOIN outlets o ON o.tenant_id = c.tenant_id
+                    WHERE c.id = $1 AND o.id = $2
+                    """,
+                    cliente_uuid,
+                    outlet_id,
+                )
+                if not ok_c:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail="cliente_id no válido para este local",
+                    )
             row = await conn.fetchrow(
                 """
                 INSERT INTO reservas (

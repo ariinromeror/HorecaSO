@@ -7,7 +7,7 @@ from __future__ import annotations
 import logging
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal, ROUND_HALF_UP
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdOpcional, IdTexto
 
 from .empleados_shared import (
     ROLES_EMPLEADO,
@@ -52,7 +53,7 @@ ROLES_LISTADO_OPERATIVO = [
 
 # --- Turnos / fichajes ---
 class FichajeBody(BaseModel):
-    empleado_id: str
+    empleado_id: IdTexto
 
 
 @r_turnos.post("/fichaje-entrada")
@@ -313,7 +314,7 @@ async def turnos_horas_extra(
 @r_turnos.get("", include_in_schema=False)
 @r_turnos.get("/")
 async def list_turnos(
-    empleado_id: Optional[str] = Query(None),
+    empleado_id: Annotated[IdOpcional, Query()] = None,
     desde: Optional[date] = Query(None),
     hasta: Optional[date] = Query(None),
     fecha: Optional[date] = Query(None),

@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdTexto
 
 logger = logging.getLogger(__name__)
 
@@ -80,7 +81,7 @@ def _nomina_row_dict(r: Any) -> dict:
 
 
 class CalcularNominaBody(BaseModel):
-    empleado_id: str
+    empleado_id: IdTexto
     mes: int = Field(..., ge=1, le=12)
     anio: int = Field(..., ge=2000, le=2100)
     horas_extra_cantidad: Optional[Decimal] = Field(None, ge=0)

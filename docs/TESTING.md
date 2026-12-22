@@ -56,7 +56,17 @@ python -m pytest tests/test_smoke.py -v
 python -m pytest -k token -v        # por nombre
 ```
 
-Resultado esperado hoy: **167 passed**.
+Resultado esperado hoy: **287 passed**.
+
+### Imagen de Docker
+
+`test_mudanza_a4_imagen.py` revisa el `Dockerfile` y el `.dockerignore`. Para comprobar la
+imagen construida (debe salir `uid=10001`, ningún `.env` y «Permission denied»):
+
+```bash
+docker build -t horecaso-api:prueba backend
+docker run --rm --entrypoint sh horecaso-api:prueba -c 'id; ls -A /app; touch /app/main.py'
+```
 
 ---
 
@@ -79,6 +89,7 @@ Resultado esperado hoy: **167 passed**.
 | `backend/tests/test_hso18_escaneo_limites.py` | HSO-18: escaneo IA rechaza >8 MB, GIF y varias imágenes |
 | `backend/tests/test_hso19_jwt.py` | HSO-19: login emite JWT verificable con PyJWT |
 | `backend/tests/test_hso22_23_defensa.py` | HSO-22/23: docs solo en development, CORS vacío ≠ `*`, elaboraciones no cruzan tenant |
+| `backend/tests/test_mudanza_*.py` | Mudanza: tamaño de petición, imagen, límites por visitante y largo de textos, IP del visitante, 422/salud, categoría y cliente del mismo restaurante |
 | `frontend/scripts/verify_sheetjs.mjs` | HSO-19: SheetJS 0.20.3 CDN; escribir/leer xlsx |
 
 ## Aislamiento

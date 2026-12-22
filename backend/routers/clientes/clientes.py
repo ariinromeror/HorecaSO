@@ -7,7 +7,7 @@ from __future__ import annotations
 import logging
 from datetime import date
 from decimal import Decimal
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -95,13 +95,13 @@ async def list_clientes(
 
 
 class CreateClienteBody(BaseModel):
-    nombre: str = Field(..., min_length=1)
-    email: Optional[str] = None
-    telefono: Optional[str] = None
+    nombre: str = Field(..., min_length=1, max_length=255)
+    email: Optional[str] = Field(None, max_length=255)
+    telefono: Optional[str] = Field(None, max_length=20)
     fecha_nacimiento: Optional[date] = None
-    alergenos: list[str] = Field(default_factory=list)
-    preferencias: Optional[str] = None
-    notas: Optional[str] = None
+    alergenos: list[Annotated[str, Field(max_length=100)]] = Field(default_factory=list, max_length=50)
+    preferencias: Optional[str] = Field(None, max_length=2000)
+    notas: Optional[str] = Field(None, max_length=2000)
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
@@ -189,13 +189,13 @@ async def get_cliente(
 
 
 class UpdateClienteBody(BaseModel):
-    nombre: Optional[str] = None
-    email: Optional[str] = None
-    telefono: Optional[str] = None
+    nombre: Optional[str] = Field(None, max_length=255)
+    email: Optional[str] = Field(None, max_length=255)
+    telefono: Optional[str] = Field(None, max_length=20)
     fecha_nacimiento: Optional[date] = None
-    alergenos: Optional[list[str]] = None
-    preferencias: Optional[str] = None
-    notas: Optional[str] = None
+    alergenos: Optional[list[Annotated[str, Field(max_length=100)]]] = Field(None, max_length=50)
+    preferencias: Optional[str] = Field(None, max_length=2000)
+    notas: Optional[str] = Field(None, max_length=2000)
 
 
 @router.put("/{cliente_id}")

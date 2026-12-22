@@ -5,7 +5,8 @@ Helpers y modelos compartidos del router de mesas.
 from uuid import UUID
 
 from fastapi import HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from tipos import IdTexto
 
 ESTADOS_VALIDOS = ("libre", "ocupada", "reservada")
 
@@ -15,16 +16,16 @@ class CreateMesaRequest(BaseModel):
 
     numero: int
     capacidad: int = 4
-    zona: str | None = None
+    zona: str | None = Field(None, max_length=100)
     posicion_x: float | None = None
     posicion_y: float | None = None
-    outlet_id: str
+    outlet_id: IdTexto
 
 
 class EstadoUpdateRequest(BaseModel):
     """Body para actualizar estado."""
 
-    estado: str
+    estado: str = Field(..., max_length=20)
 
 
 class UpdateMesaPutRequest(BaseModel):
@@ -32,7 +33,7 @@ class UpdateMesaPutRequest(BaseModel):
 
     numero: int | None = None
     capacidad: int | None = None
-    zona: str | None = None
+    zona: str | None = Field(None, max_length=100)
     posicion_x: float | None = None
     posicion_y: float | None = None
 

@@ -21,11 +21,6 @@ router_tpv = APIRouter(
     },
 )
 
-router_publica = APIRouter(
-    prefix="/api/carta",
-    tags=["Carta"],
-)
-
 
 async def _get_user_tenant(conn, user_id: str) -> str | None:
     """Obtiene tenant_id del usuario."""
@@ -134,57 +129,3 @@ async def get_carta_productos_plana(current_user: dict = Depends(get_current_use
         {**_producto_to_dict(r), "categoria_nombre": r["categoria_nombre"]}
         for r in rows
     ]
-
-
-@router_publica.get("/publica/{outlet_slug}")
-async def get_carta_publica(outlet_slug: str):
-    """Carta pública sin auth para QR."""
-    async with get_db() as conn:
-        carta_row = await conn.fetchrow(
-            """
-            SELECT o.tenant_id FROM carta_digital cd
-            JOIN outlets o ON cd.outlet_id = o.id
-            WHERE cd.url_slug = $1 AND cd.activa = true
-            """,
-            outlet_slug,
-        )
-        if not carta_row:
-            outlet_row = await conn.fetchrow(
-                "SELECT tenant_id FROM outlets WHERE slug = $1 OR url_slug = $1",
-                outlet_slug,
-            )
-            if not outlet_row:
-                raise HTTPException(
-                    status_code=status.HTTP_404_NOT_FOUND,
-                    detail="Carta no encontrada",
-                )
-            tenant_id = str(outlet_row["tenant_id"])
-        else:
-            tenant_id = str(carta_row["tenant_id"])
-
-        categorias = await conn.fetch(
-            """
-            SELECT * FROM categorias_menu
-            WHERE tenant_id = $1 AND activo = true
-            ORDER BY orden, nombre
-            """,
-            UUID(tenant_id),
-        )
-
-        result = []
-        for cat in categorias:
-            productos = await conn.fetch(
-                """
-                SELECT p.* FROM productos p
-                WHERE p.tenant_id = $1 AND p.categoria_id = $2 AND p.activo = true
-                ORDER BY p.nombre
-                """,
-                UUID(tenant_id),
-                cat["id"],
-            )
-            result.append({
-                "categoria": _categoria_to_dict(cat),
-                "productos": [_producto_to_dict(p) for p in productos],
-            })
-
-    return result

@@ -8,11 +8,12 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
 from services.audit_log import audit_config_change
+from tipos import IdOpcional, IdTexto
 
 from .admin_carta_shared import (
     ROLES_ADMIN_CARTA,
@@ -34,11 +35,11 @@ router = APIRouter(
 
 
 class CreateProductoRequest(BaseModel):
-    nombre: str
-    descripcion: str | None = None
+    nombre: str = Field(..., max_length=255)
+    descripcion: str | None = Field(None, max_length=2000)
     precio: Decimal
     iva_porcentaje: Decimal = Decimal("10")
-    categoria_id: str
+    categoria_id: IdTexto
     es_bebida: bool = False
     tiene_receta: bool = False
     disponible_delivery: bool = True
@@ -47,11 +48,11 @@ class CreateProductoRequest(BaseModel):
 
 
 class UpdateProductoRequest(BaseModel):
-    nombre: str | None = None
-    descripcion: str | None = None
+    nombre: str | None = Field(None, max_length=255)
+    descripcion: str | None = Field(None, max_length=2000)
     precio: Decimal | None = None
     iva_porcentaje: Decimal | None = None
-    categoria_id: str | None = None
+    categoria_id: IdOpcional = None
     es_bebida: bool | None = None
     tiene_receta: bool | None = None
     disponible_delivery: bool | None = None
@@ -61,7 +62,19 @@ class UpdateProductoRequest(BaseModel):
 
 
 class AlergenosRequest(BaseModel):
-    alergeno_ids: list[int]
+    alergeno_ids: list[int] = Field(..., max_length=50)
+
+
+async def _require_categoria_del_tenant(conn, categoria_id: str, tenant_id: str) -> UUID:
+    cid = UUID(categoria_id)
+    ok = await conn.fetchval(
+        "SELECT 1 FROM categorias_menu WHERE id = $1 AND tenant_id = $2",
+        cid,
+        UUID(tenant_id),
+    )
+    if not ok:
+        raise HTTPException(status_code=400, detail="Categoría no válida para este local")
+    return cid
 
 
 def _producto_row_to_dict(r) -> dict:
@@ -146,6 +159,9 @@ async def create_producto(
         async with get_db() as conn:
             tenant_id = await _require_tenant_id(conn, current_user["sub"])
 
+            categoria_id = await _require_categoria_del_tenant(
+                conn, body.categoria_id, tenant_id
+            )
             destino = _normalize_destino_kds(
                 body.destino_kds,
                 body.tiene_receta,
@@ -163,7 +179,7 @@ async def create_producto(
                 RETURNING *
                 """,
                 UUID(tenant_id),
-                UUID(body.categoria_id),
+                categoria_id,
                 body.nombre,
                 body.descripcion,
                 body.precio,
@@ -224,7 +240,9 @@ async def update_producto(
                 args.append(body.iva_porcentaje)
                 updates.append("iva_porcentaje = $" + str(len(args)))
             if body.categoria_id is not None:
-                args.append(UUID(body.categoria_id))
+                args.append(
+                    await _require_categoria_del_tenant(conn, body.categoria_id, tenant_id)
+                )
                 updates.append("categoria_id = $" + str(len(args)))
             if body.es_bebida is not None:
                 args.append(body.es_bebida)
