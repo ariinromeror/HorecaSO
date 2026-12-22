@@ -1,0 +1,14 @@
+.env*
+.git*
+.pgtest
+.pytest_cache
+.venv
+.dockerignore
+Dockerfile
+**/__pycache__
+**/*.pyc
+pytest.ini
+requirements-dev.txt
+scripts
+sql
+tests

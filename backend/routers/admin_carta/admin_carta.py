@@ -6,7 +6,7 @@ import logging
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
@@ -31,16 +31,16 @@ router = APIRouter(
 
 
 class CreateCategoriaRequest(BaseModel):
-    nombre: str
-    icono: str | None = None
-    color: str | None = None
+    nombre: str = Field(..., max_length=100)
+    icono: str | None = Field(None, max_length=50)
+    color: str | None = Field(None, max_length=7)
     orden: int = 0
 
 
 class UpdateCategoriaRequest(BaseModel):
-    nombre: str | None = None
-    icono: str | None = None
-    color: str | None = None
+    nombre: str | None = Field(None, max_length=100)
+    icono: str | None = Field(None, max_length=50)
+    color: str | None = Field(None, max_length=7)
     orden: int | None = None
     activo: bool | None = None
 

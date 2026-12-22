@@ -7,7 +7,9 @@ from __future__ import annotations
 import asyncio
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
 
 from auth.dependencies import require_roles
 
@@ -26,14 +28,39 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/facturas-proveedor/escanear-ia")
+async def _leer_peticion(request: Request) -> EscanearFacturaIARequest:
+    try:
+        return EscanearFacturaIARequest.model_validate_json(await request.body())
+    except ValidationError as e:
+        raise RequestValidationError(
+            [
+                {**err, "loc": ("body", *err["loc"])}
+                for err in e.errors(include_url=False, include_input=False)
+            ]
+        ) from None
+
+
+# El cuerpo (hasta 11,5 MB) no se declara como parámetro a propósito: FastAPI lo leería
+# antes de comprobar la sesión. Así primero se resuelve Depends y luego se lee.
+@router.post(
+    "/facturas-proveedor/escanear-ia",
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/json": {"schema": EscanearFacturaIARequest.model_json_schema()}
+            },
+        }
+    },
+)
 async def escanear_factura_ia(
-    body: EscanearFacturaIARequest,
+    request: Request,
     current_user: dict = Depends(
         require_roles(ROLES_ADMIN_ALMACEN, permitir_demo=False)
     ),
 ):
     _ = current_user
+    body = await _leer_peticion(request)
     try:
         archivos = archivos_escaneo(body)
         if len(archivos) > ESCANEO_MAX_ARCHIVOS:

@@ -13,14 +13,16 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
+from body_limit import LimiteTamanoMiddleware
 from config import settings
-from rate_limit import limiter, rate_limit_exceeded_handler
+from rate_limit import LimiteVisitanteMiddleware, limiter, rate_limit_exceeded_handler
 from database import close_connection_pool, init_connection_pool, get_db
 from routers.admin_carta.admin_carta import router as admin_carta_router
 from routers.admin_carta.admin_carta import router_alergenos as alergenos_router
@@ -38,7 +40,6 @@ from routers.recetas.admin_recetas_ingredientes import (
 )
 from routers.costes.admin_gastos_operativos import router as admin_gastos_operativos_router
 from routers.auth import router as auth_router
-from routers.carta import router_publica as carta_publica_router
 from routers.carta import router_tpv as carta_tpv_router
 from routers.mesas import router as mesas_router
 from routers.tpv.tpv import router as tpv_router
@@ -75,6 +76,20 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
+
+
+def _texto_error_validacion(error: dict) -> str:
+    campo = ".".join(str(x) for x in error["loc"][1:])
+    if error["type"] == "string_too_long":
+        motivo = f"máximo {error['ctx']['max_length']} caracteres"
+    elif error["type"] == "missing":
+        motivo = "falta este dato"
+    elif error["type"] == "value_error":
+        motivo = error["msg"].removeprefix("Value error, ")
+    else:
+        motivo = "dato no válido"
+    return f"{campo}: {motivo}" if campo else motivo
+
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     """Cabeceras HTTP recomendadas en producción (§1.2 GUIA_PRODUCCION_COMPLETA)."""
@@ -115,7 +130,12 @@ def create_app() -> FastAPI:
 
     app.state.limiter = limiter
     app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
+
+    # El último añadido es el más externo: CORS envuelve a los límites para que el
+    # navegador deje leer sus respuestas 413 y 429.
+    app.add_middleware(LimiteTamanoMiddleware)
     app.add_middleware(SlowAPIMiddleware)
+    app.add_middleware(LimiteVisitanteMiddleware)
 
     # CORS: lista explícita. Vacío = no se acepta ningún origen (nunca *).
     origins = settings.allowed_origins_list
@@ -145,6 +165,12 @@ def create_app() -> FastAPI:
             content={"detail": "Error interno del servidor"},
         )
 
+    @app.exception_handler(RequestValidationError)
+    async def validation_exception_handler(request, exc):
+        """`detail` como texto (las pantallas lo pintan tal cual) y sin repetir lo enviado."""
+        textos = [_texto_error_validacion(e) for e in exc.errors()[:5]]
+        return JSONResponse(status_code=422, content={"detail": "; ".join(textos)})
+
     @app.get("/")
     async def root():
         """Root endpoint con info básica."""
@@ -159,7 +185,6 @@ def create_app() -> FastAPI:
     app.include_router(tpv_cobro_router)
     app.include_router(verifactu_router)
     app.include_router(carta_tpv_router)
-    app.include_router(carta_publica_router)
     app.include_router(admin_carta_router)
     app.include_router(admin_productos_router)
     app.include_router(admin_usuarios_router)
@@ -193,6 +218,11 @@ def create_app() -> FastAPI:
     app.include_router(reportes_router, prefix="/api")
     app.include_router(superadmin_router)
     app.include_router(superadmin_acuerdos_router)
+
+    @app.get("/api/health/live")
+    async def health_live():
+        """El proceso responde. No toca la base: apta para comprobaciones cada pocos segundos."""
+        return {"status": "ok"}
 
     @app.get("/api/health")
     async def health_check():

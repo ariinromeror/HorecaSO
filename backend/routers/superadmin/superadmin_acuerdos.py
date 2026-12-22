@@ -8,7 +8,7 @@ import json
 import logging
 from datetime import date
 from decimal import Decimal
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -45,7 +45,7 @@ class ProveedorDefaultsBody(BaseModel):
     razon_social: str = Field("", max_length=200)
     nif: Optional[str] = Field(None, max_length=20)
     email: str = Field("", max_length=200)
-    direccion: Optional[str] = None
+    direccion: Optional[str] = Field(None, max_length=500)
     soporte_canal: Optional[str] = Field(None, max_length=200)
     soporte_horario: Optional[str] = Field(None, max_length=200)
 
@@ -57,18 +57,18 @@ class AcuerdoPilotoBody(BaseModel):
     precio_tipo: str = Field("gratuito", max_length=40)
     precio_importe: Optional[Decimal] = None
     precio_otro_texto: Optional[str] = Field(None, max_length=200)
-    modulos: list[str] = Field(default_factory=list)
+    modulos: list[Annotated[str, Field(max_length=100)]] = Field(default_factory=list, max_length=50)
     modulos_otros: Optional[str] = Field(None, max_length=200)
     cliente_nombre_comercial: str = Field("", max_length=200)
     cliente_razon_social: Optional[str] = Field(None, max_length=200)
     cliente_nif: Optional[str] = Field(None, max_length=20)
-    cliente_direccion: Optional[str] = None
+    cliente_direccion: Optional[str] = Field(None, max_length=500)
     cliente_contacto: Optional[str] = Field(None, max_length=200)
     cliente_email: Optional[str] = Field(None, max_length=200)
     proveedor_razon_social: Optional[str] = Field(None, max_length=200)
     proveedor_nif: Optional[str] = Field(None, max_length=20)
     proveedor_email: Optional[str] = Field(None, max_length=200)
-    proveedor_direccion: Optional[str] = None
+    proveedor_direccion: Optional[str] = Field(None, max_length=500)
     soporte_canal: Optional[str] = Field(None, max_length=200)
     soporte_horario: Optional[str] = Field(None, max_length=200)
     tenant_id: Optional[UUID] = None

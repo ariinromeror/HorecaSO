@@ -106,7 +106,7 @@ async def get_cliente_historial(
 
 class AjustePuntosBody(BaseModel):
     puntos: int
-    motivo: str = Field(..., min_length=1)
+    motivo: str = Field(..., min_length=1, max_length=500)
 
 
 @router.post("/{cliente_id}/puntos")

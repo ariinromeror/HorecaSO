@@ -6,7 +6,7 @@ from uuid import UUID
 
 import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
@@ -24,7 +24,7 @@ ZERO = Decimal("0")
 
 class CierreCajaBody(BaseModel):
     fecha: Optional[date] = None
-    notas: Optional[str] = None
+    notas: Optional[str] = Field(None, max_length=2000)
 
 
 def _d(val) -> Decimal:

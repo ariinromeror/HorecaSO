@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdTexto
 
 from .empleados_shared import (
     ROLES_JEFE,
@@ -38,17 +39,17 @@ r_cuadrantes = APIRouter(prefix="/cuadrantes")
 
 
 class CuadranteAsignacionIn(BaseModel):
-    empleado_id: str
+    empleado_id: IdTexto
     fecha: date
-    hora_inicio: Optional[str] = None
-    hora_fin: Optional[str] = None
-    puesto: Optional[str] = None
+    hora_inicio: Optional[str] = Field(None, max_length=15)
+    hora_fin: Optional[str] = Field(None, max_length=15)
+    puesto: Optional[str] = Field(None, max_length=50)
 
 
 class CreateCuadranteBody(BaseModel):
     semana_inicio: date
     semana_fin: date
-    asignaciones: list[CuadranteAsignacionIn] = Field(default_factory=list)
+    asignaciones: list[CuadranteAsignacionIn] = Field(default_factory=list, max_length=500)
 
 
 def _parse_time_optional(s: Optional[str]) -> Any:
@@ -83,6 +84,8 @@ async def get_cuadrantes(
                            c.publicado, c.created_by, c.created_at
                     FROM cuadrantes c
                     WHERE c.outlet_id = $1 AND c.semana_inicio = $2
+                    ORDER BY c.created_at DESC
+                    LIMIT 1
                     """,
                     outlet_id,
                     semana_inicio,
@@ -94,7 +97,7 @@ async def get_cuadrantes(
                            c.publicado, c.created_by, c.created_at
                     FROM cuadrantes c
                     WHERE c.outlet_id = $1
-                    ORDER BY c.semana_inicio DESC
+                    ORDER BY c.semana_inicio DESC, c.created_at DESC
                     LIMIT 1
                     """,
                     outlet_id,
@@ -157,6 +160,7 @@ async def get_cuadrantes(
         )
 
 
+@r_cuadrantes.post("", include_in_schema=False, status_code=status.HTTP_201_CREATED)
 @r_cuadrantes.post("/", status_code=status.HTTP_201_CREATED)
 async def create_cuadrante(
     body: CreateCuadranteBody,

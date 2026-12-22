@@ -14,10 +14,11 @@ from typing import Any, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdOpcional
 
 from .empleados_shared import (
     ROLES_RRHH,
@@ -106,20 +107,21 @@ async def list_empleados(
 
 
 class CreateEmpleadoBody(BaseModel):
-    nombre_completo: Optional[str] = None
-    dni: Optional[str] = None
-    nss: Optional[str] = None
-    cargo: Optional[str] = None
-    categoria_profesional: Optional[str] = None
-    contrato: Optional[str] = None
+    nombre_completo: Optional[str] = Field(None, max_length=255)
+    dni: Optional[str] = Field(None, max_length=20)
+    nss: Optional[str] = Field(None, max_length=20)
+    cargo: Optional[str] = Field(None, max_length=100)
+    categoria_profesional: Optional[str] = Field(None, max_length=100)
+    contrato: Optional[str] = Field(None, max_length=50)
     jornada_horas: Optional[Decimal] = None
     salario_bruto_mensual: Optional[Decimal] = None
     irpf_porcentaje: Optional[Decimal] = None
     fecha_inicio: Optional[date] = None
-    iban: Optional[str] = None
-    usuario_id: Optional[str] = None
+    iban: Optional[str] = Field(None, max_length=34)
+    usuario_id: IdOpcional = None
 
 
+@r_empleados.post("", include_in_schema=False, status_code=status.HTTP_201_CREATED)
 @r_empleados.post("/", status_code=status.HTTP_201_CREATED)
 async def create_empleado(
     body: CreateEmpleadoBody,
@@ -221,19 +223,19 @@ async def get_empleado(
 
 
 class UpdateEmpleadoBody(BaseModel):
-    nombre_completo: Optional[str] = None
-    dni: Optional[str] = None
-    nss: Optional[str] = None
-    cargo: Optional[str] = None
-    categoria_profesional: Optional[str] = None
-    contrato: Optional[str] = None
+    nombre_completo: Optional[str] = Field(None, max_length=255)
+    dni: Optional[str] = Field(None, max_length=20)
+    nss: Optional[str] = Field(None, max_length=20)
+    cargo: Optional[str] = Field(None, max_length=100)
+    categoria_profesional: Optional[str] = Field(None, max_length=100)
+    contrato: Optional[str] = Field(None, max_length=50)
     jornada_horas: Optional[Decimal] = None
     salario_bruto_mensual: Optional[Decimal] = None
     irpf_porcentaje: Optional[Decimal] = None
     fecha_inicio: Optional[date] = None
-    iban: Optional[str] = None
+    iban: Optional[str] = Field(None, max_length=34)
     activo: Optional[bool] = None
-    usuario_id: Optional[str] = None
+    usuario_id: IdOpcional = None
 
     @model_validator(mode="after")
     def at_least_one(self):

@@ -5,7 +5,7 @@ Reservas por outlet.
 from datetime import date
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, status
 
 from auth.dependencies import require_roles
 
@@ -36,5 +36,8 @@ async def list_reservas_no_slash(
 
 from . import reservas_read, reservas_write
 
+router.post("", include_in_schema=False, status_code=status.HTTP_201_CREATED)(
+    reservas_write.create_reserva
+)
 router.include_router(reservas_read.router)
 router.include_router(reservas_write.router)

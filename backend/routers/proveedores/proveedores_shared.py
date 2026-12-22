@@ -19,6 +19,7 @@ from fastapi import HTTPException, status
 from pydantic import BaseModel, Field
 
 from config import settings
+from tipos import IdOpcional, IdTexto
 
 logger = logging.getLogger(__name__)
 
@@ -115,24 +116,24 @@ def _factura_linea_to_dict(r: Any) -> dict:
 
 
 class FacturaLineaIn(BaseModel):
-    articulo_id: str
+    articulo_id: IdTexto
     cantidad: Decimal = Field(..., gt=0)
     coste_unitario: Decimal = Field(..., ge=0)
 
 
 class CreateFacturaProveedorRequest(BaseModel):
-    proveedor_id: str
-    numero_factura: Optional[str] = None
+    proveedor_id: IdTexto
+    numero_factura: Optional[str] = Field(None, max_length=100)
     fecha: date
     fecha_vencimiento: Optional[date] = None
     total: Optional[Decimal] = None
-    lineas: list[FacturaLineaIn] = Field(..., min_length=1)
+    lineas: list[FacturaLineaIn] = Field(..., min_length=1, max_length=500)
 
 
 class EscanearFacturaIARequest(BaseModel):
     imagen_base64: Optional[str] = None
     imagenes_base64: Optional[list[str]] = None
-    proveedor_id: Optional[str] = None
+    proveedor_id: IdOpcional = None
 
 
 ESCANEO_MAX_BYTES = 8 * 1024 * 1024

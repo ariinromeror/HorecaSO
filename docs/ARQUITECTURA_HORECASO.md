@@ -112,7 +112,7 @@ En [backend/main.py](../backend/main.py) se hace `include_router(...)`. Algunos 
 | fifo | `/api` | `/fifo` | `/api/fifo/lotes`, consumos, valoración |
 | reportes | `/api` | `/reportes` | `/api/reportes/nomina/{id}`, `inventario`, PDFs |
 
-**Salud:** `GET /api/health` — define en `main.py`, comprueba `SELECT 1` vía `get_db()`.
+**Salud:** `GET /api/health` — define en `main.py`, comprueba `SELECT 1` vía `get_db()`. `GET /api/health/live` solo dice que el proceso responde, sin tocar la BD: es la que deben usar Docker y la vigilancia continua (no despierta a Neon).
 
 **Rate limiting:** SlowAPI middleware global en `create_app()`.
 

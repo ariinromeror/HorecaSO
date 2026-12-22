@@ -6,14 +6,15 @@ from __future__ import annotations
 
 import logging
 from datetime import date
-from typing import Any, Literal, Optional
+from typing import Annotated, Any, Literal, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from auth.dependencies import require_roles
 from database import get_db
+from tipos import IdOpcional, IdTexto
 
 from .empleados_shared import (
     ROLES_EMPLEADO,
@@ -39,7 +40,7 @@ r_ausencias = APIRouter(prefix="/ausencias")
 
 @r_ausencias.get("/")
 async def list_ausencias(
-    empleado_id: Optional[str] = Query(None),
+    empleado_id: Annotated[IdOpcional, Query()] = None,
     estado: Optional[str] = Query(None),
     current_user: dict = Depends(require_roles(ROLES_JEFE)),
 ):
@@ -102,11 +103,11 @@ async def list_ausencias(
 
 
 class CreateAusenciaBody(BaseModel):
-    empleado_id: str
+    empleado_id: IdTexto
     tipo: Literal["vacaciones", "enfermedad", "personal", "maternidad"]
     fecha_inicio: date
     fecha_fin: date
-    motivo: Optional[str] = None
+    motivo: Optional[str] = Field(None, max_length=500)
 
 
 @r_ausencias.post("/", status_code=status.HTTP_201_CREATED)

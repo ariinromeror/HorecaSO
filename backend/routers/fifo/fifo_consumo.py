@@ -43,7 +43,7 @@ router = APIRouter(
 class ConsumirFifoBody(BaseModel):
     articulo_id: UUID
     cantidad: Decimal = Field(..., gt=0)
-    motivo: str = Field(..., min_length=1)
+    motivo: str = Field(..., min_length=1, max_length=500)
 
 
 @router.post("/consumir")

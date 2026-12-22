@@ -34,6 +34,7 @@ lista_espera_router = APIRouter(
 )
 
 
+@lista_espera_router.get("", include_in_schema=False)
 @lista_espera_router.get("/")
 async def list_lista_espera(
     current_user: dict = Depends(require_roles(ROLES_GESTION)),
@@ -65,12 +66,13 @@ async def list_lista_espera(
 
 
 class CreateListaEsperaBody(BaseModel):
-    nombre_cliente: str = Field(..., min_length=1)
-    telefono: str = Field(..., min_length=1)
+    nombre_cliente: str = Field(..., min_length=1, max_length=255)
+    telefono: str = Field(..., min_length=1, max_length=20)
     num_personas: int = Field(..., ge=1)
     tiempo_estimado: Optional[int] = None
 
 
+@lista_espera_router.post("", include_in_schema=False, status_code=status.HTTP_201_CREATED)
 @lista_espera_router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_lista_espera(
     body: CreateListaEsperaBody,
@@ -113,7 +115,7 @@ ESTADOS_LISTA = frozenset({"esperando", "avisado", "sentado", "cancelado"})
 
 
 class PatchListaEstadoBody(BaseModel):
-    estado: str
+    estado: str = Field(..., max_length=20)
 
 
 @lista_espera_router.patch("/{entrada_id}/estado")
