@@ -104,6 +104,7 @@ class CreateClienteBody(BaseModel):
     notas: Optional[str] = Field(None, max_length=2000)
 
 
+@router.post("", include_in_schema=False, status_code=status.HTTP_201_CREATED)
 @router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_cliente(
     body: CreateClienteBody,

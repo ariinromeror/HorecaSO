@@ -56,7 +56,7 @@ python -m pytest tests/test_smoke.py -v
 python -m pytest -k token -v        # por nombre
 ```
 
-Resultado esperado hoy: **287 passed**.
+Resultado esperado hoy: **319 passed**.
 
 ### Imagen de Docker
 
@@ -90,6 +90,7 @@ docker run --rm --entrypoint sh horecaso-api:prueba -c 'id; ls -A /app; touch /a
 | `backend/tests/test_hso19_jwt.py` | HSO-19: login emite JWT verificable con PyJWT |
 | `backend/tests/test_hso22_23_defensa.py` | HSO-22/23: docs solo en development, CORS vacío ≠ `*`, elaboraciones no cruzan tenant |
 | `backend/tests/test_mudanza_*.py` | Mudanza: tamaño de petición, imagen, límites por visitante y largo de textos, IP del visitante, 422/salud, categoría y cliente del mismo restaurante |
+| `backend/tests/test_rutas_sin_barra.py` | Crear y leer sin barra final (como llaman las pantallas): permisos, límites, restaurantes y última versión del cuadrante |
 | `frontend/scripts/verify_sheetjs.mjs` | HSO-19: SheetJS 0.20.3 CDN; escribir/leer xlsx |
 
 ## Aislamiento

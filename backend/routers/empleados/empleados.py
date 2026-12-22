@@ -121,6 +121,7 @@ class CreateEmpleadoBody(BaseModel):
     usuario_id: IdOpcional = None
 
 
+@r_empleados.post("", include_in_schema=False, status_code=status.HTTP_201_CREATED)
 @r_empleados.post("/", status_code=status.HTTP_201_CREATED)
 async def create_empleado(
     body: CreateEmpleadoBody,

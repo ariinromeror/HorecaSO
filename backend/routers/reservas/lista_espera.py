@@ -34,6 +34,7 @@ lista_espera_router = APIRouter(
 )
 
 
+@lista_espera_router.get("", include_in_schema=False)
 @lista_espera_router.get("/")
 async def list_lista_espera(
     current_user: dict = Depends(require_roles(ROLES_GESTION)),
@@ -71,6 +72,7 @@ class CreateListaEsperaBody(BaseModel):
     tiempo_estimado: Optional[int] = None
 
 
+@lista_espera_router.post("", include_in_schema=False, status_code=status.HTTP_201_CREATED)
 @lista_espera_router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_lista_espera(
     body: CreateListaEsperaBody,
