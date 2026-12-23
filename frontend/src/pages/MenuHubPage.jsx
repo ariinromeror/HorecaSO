@@ -1,13 +1,11 @@
 import { useCallback } from 'react'
-import { LogOut, Moon, Sun } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { useTheme } from '../context/ThemeContext'
 import { getVisibleNavItems } from '../components/layout/constants/navConfig'
 
 export default function MenuHubPage() {
   const { user, logout } = useAuth()
-  const { isDark, toggleTheme } = useTheme()
   const navigate = useNavigate()
   const items = getVisibleNavItems(user)
 
@@ -65,18 +63,6 @@ export default function MenuHubPage() {
             >
               {inicial}
             </div>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="flex h-12 w-12 items-center justify-center rounded-lg border border-linea bg-campo text-tinta"
-              aria-label={isDark ? 'Modo diurno' : 'Modo nocturno'}
-            >
-              {isDark ? (
-                <Sun size={20} strokeWidth={1.5} aria-hidden />
-              ) : (
-                <Moon size={20} strokeWidth={1.5} aria-hidden />
-              )}
-            </button>
             <button
               type="button"
               onClick={handleLogout}

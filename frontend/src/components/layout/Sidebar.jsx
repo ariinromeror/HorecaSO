@@ -1,13 +1,11 @@
 import { useCallback } from 'react'
-import { LogOut, Moon, Sun, X } from 'lucide-react'
+import { LogOut, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { useTheme } from '../../context/ThemeContext'
 import SidebarNav from './SidebarNav'
 
 function SidebarContent({ onClose }) {
   const { user, logout } = useAuth()
-  const { isDark, toggleTheme } = useTheme()
   const navigate = useNavigate()
 
   const inicial =
@@ -61,18 +59,6 @@ function SidebarContent({ onClose }) {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-suave transition-colors hover:bg-toque"
-        >
-          {isDark ? (
-            <Sun size={20} strokeWidth={1.5} className="shrink-0" />
-          ) : (
-            <Moon size={20} strokeWidth={1.5} className="shrink-0" />
-          )}
-          <span>{isDark ? 'Modo diurno' : 'Modo nocturno'}</span>
-        </button>
 
         <button
           type="button"

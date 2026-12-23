@@ -3,15 +3,12 @@ import {
   Building2,
   LogOut,
   Menu,
-  Moon,
   ScrollText,
-  Sun,
   X,
   FileText,
 } from 'lucide-react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { useTheme } from '../../context/ThemeContext'
 
 const NAV = [
   { to: '/superadmin/tenants', label: 'Tenants', Icon: Building2 },
@@ -56,7 +53,6 @@ function NavItems({ onNavigate }) {
 
 function SidebarPanel({ onClose, mobile }) {
   const { user, logout } = useAuth()
-  const { isDark, toggleTheme } = useTheme()
   const navigate = useNavigate()
 
   const handleLogout = useCallback(() => {
@@ -117,18 +113,6 @@ function SidebarPanel({ onClose, mobile }) {
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-suave transition-colors hover:bg-toque"
-        >
-          {isDark ? (
-            <Sun size={20} strokeWidth={1.5} className="shrink-0" />
-          ) : (
-            <Moon size={20} strokeWidth={1.5} className="shrink-0" />
-          )}
-          <span>{isDark ? 'Modo diurno' : 'Modo nocturno'}</span>
-        </button>
         <button
           type="button"
           onClick={handleLogout}

@@ -1,21 +1,17 @@
 import {
   ArrowLeft,
   ChefHat,
-  Moon,
-  Sun,
   Wifi,
   WifiOff,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import Loader from '../../components/shared/Loader'
 import { useAuth } from '../../context/AuthContext'
-import { useTheme } from '../../context/ThemeContext'
 import KdsColumnaEstado from './components/KdsColumnaEstado'
 import { useKdsComandas } from './hooks/useKdsComandas'
 import { ICON, tituloKdsPorRol } from './kdsHelpers'
 
 export default function KDSPage() {
-  const { isDark, toggleTheme } = useTheme()
   const { user } = useAuth()
   const navigate = useNavigate()
   const rol = user?.rol || user?.role
@@ -49,18 +45,6 @@ export default function KDSPage() {
             {tituloKdsPorRol(rol)}
           </h1>
           <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="flex h-12 w-12 items-center justify-center rounded-lg text-suave hover:bg-toque"
-              aria-label={isDark ? 'Modo diurno' : 'Modo nocturno'}
-            >
-              {isDark ? (
-                <Sun size={20} strokeWidth={1.5} />
-              ) : (
-                <Moon size={20} strokeWidth={1.5} />
-              )}
-            </button>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-linea px-3 py-2">

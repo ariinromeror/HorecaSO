@@ -6,13 +6,10 @@ import {
   ChefHat,
   HandPlatter,
   Loader2,
-  Moon,
   ShieldCheck,
-  Sun,
 } from 'lucide-react'
 import ProjectInfoModal from '../components/ProjectInfoModal'
 import { useAuth } from '../context/AuthContext'
-import { useTheme } from '../context/ThemeContext'
 
 /**
  * Acceso de demostración. Solo se muestra con VITE_DEMO_MODE=true (o en Vite DEV).
@@ -36,7 +33,6 @@ function homePathForUser(user) {
 
 export default function LoginPage() {
   const { login, loginDemo, isAuthenticated, isLoading, user } = useAuth()
-  const { isDark, toggleTheme } = useTheme()
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('')
@@ -120,27 +116,6 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-fondo p-4">
-      <button
-        type="button"
-        onClick={toggleTheme}
-        className="fixed right-4 top-[calc(1rem+env(safe-area-inset-top))] rounded-lg border border-linea bg-hoja p-2"
-        aria-label={isDark ? 'Modo diurno' : 'Modo nocturno'}
-      >
-        {isDark ? (
-          <Sun
-            size={20}
-            strokeWidth={1.5}
-            className="text-suave"
-          />
-        ) : (
-          <Moon
-            size={20}
-            strokeWidth={1.5}
-            className="text-suave"
-          />
-        )}
-      </button>
-
       <div className="w-full max-w-sm rounded-xl border border-linea bg-hoja p-8 shadow-sm">
         <img
           src="/logo.png"

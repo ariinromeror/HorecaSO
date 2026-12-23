@@ -1,15 +1,13 @@
 import { useCallback, useState } from 'react'
-import { ArrowLeft, LogOut, Moon, MoreHorizontal, Sun } from 'lucide-react'
+import { ArrowLeft, LogOut, MoreHorizontal } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { useTheme } from '../../context/ThemeContext'
 import { getNavLabelForPath } from './constants/navConfig'
 
 export default function ModuleTopBar() {
   const navigate = useNavigate()
   const location = useLocation()
   const { user, logout } = useAuth()
-  const { isDark, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const title = getNavLabelForPath(location.pathname)
@@ -61,21 +59,6 @@ export default function ModuleTopBar() {
               <p className="truncate px-4 py-2 text-[15px] font-medium text-tinta">
                 {user?.nombre || 'Usuario'}
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  toggleTheme()
-                  setMenuOpen(false)
-                }}
-                className="flex h-12 w-full items-center gap-3 px-4 text-left text-[15px] text-suave hover:bg-toque"
-              >
-                {isDark ? (
-                  <Sun size={20} strokeWidth={1.5} />
-                ) : (
-                  <Moon size={20} strokeWidth={1.5} />
-                )}
-                {isDark ? 'Modo diurno' : 'Modo nocturno'}
-              </button>
               <button
                 type="button"
                 onClick={() => {
