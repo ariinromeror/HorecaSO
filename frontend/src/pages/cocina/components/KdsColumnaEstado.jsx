@@ -10,13 +10,13 @@ export default function KdsColumnaEstado({ comandas, cambiarEstado, rol }) {
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <ChefHat
             strokeWidth={1.5}
-            className="mb-4 h-20 w-20 text-emerald-500 dark:text-emerald-400"
+            className="mb-4 h-20 w-20 text-verde"
             aria-hidden
           />
-          <p className="text-xl font-semibold text-emerald-600 dark:text-emerald-400">
+          <p className="text-xl font-semibold text-verde">
             {copy.title}
           </p>
-          <p className="mt-2 text-base text-emerald-600/90 dark:text-emerald-400/90">
+          <p className="mt-2 text-base text-verde">
             {copy.subtitle}
           </p>
         </div>

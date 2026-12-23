@@ -53,23 +53,23 @@ export default function ProveedorModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 sm:items-center">
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#e2e5ed] bg-white shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
-        <div className="flex items-center justify-between border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
-          <h2 className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-tinta/60 p-4 sm:items-center">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-linea bg-hoja shadow-xl">
+        <div className="flex items-center justify-between border-b border-linea p-4">
+          <h2 className="text-lg font-bold text-tinta">
             {initial?.id ? 'Editar proveedor' : 'Nuevo proveedor'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-[#f0f2f5] dark:hover:bg-[#222536]"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X size={20} strokeWidth={1.5} />
           </button>
         </div>
         <div className="space-y-3 p-4">
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Nombre *
             <input
               value={nombre}
@@ -77,11 +77,11 @@ export default function ProveedorModal({
               className={`${INPUT_PROVEEDOR} mt-1`}
             />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             NIF
             <input value={nif} onChange={(e) => setNif(e.target.value)} className={`${INPUT_PROVEEDOR} mt-1`} />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Email
             <input
               type="email"
@@ -90,7 +90,7 @@ export default function ProveedorModal({
               className={`${INPUT_PROVEEDOR} mt-1`}
             />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Teléfono
             <input
               value={telefono}
@@ -98,7 +98,7 @@ export default function ProveedorModal({
               className={`${INPUT_PROVEEDOR} mt-1`}
             />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Dirección
             <textarea
               value={direccion}
@@ -107,7 +107,7 @@ export default function ProveedorModal({
               className={`${INPUT_PROVEEDOR} mt-1 resize-y`}
             />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Condiciones de pago
             <input
               value={condicionesPago}
@@ -116,7 +116,7 @@ export default function ProveedorModal({
               className={`${INPUT_PROVEEDOR} mt-1`}
             />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Días entrega
             <input
               type="number"

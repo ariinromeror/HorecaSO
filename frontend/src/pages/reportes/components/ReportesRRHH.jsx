@@ -9,9 +9,9 @@ import ReportesPreviewTable, {
 } from './ReportesPreviewTable'
 
 const CARD =
-  'rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja p-6 shadow-sm'
 const INPUT =
-  'w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full rounded-lg border border-linea bg-campo px-4 py-3 text-[15px] text-tinta focus:border-verde focus:outline-none'
 
 const DIA_LABEL = {
   lunes: 'Lun',
@@ -129,22 +129,22 @@ export default function ReportesRRHH() {
   return (
     <div className="space-y-4">
       {error ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-[15px] text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <p className="rounded-lg border border-rojo bg-rojo px-4 py-3 text-[15px] text-rojo">
           {error}
         </p>
       ) : null}
 
       <div className={CARD}>
-        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-tinta">
           <Users size={20} strokeWidth={1.5} aria-hidden />
           Cuadrante semanal
         </h2>
-        <p className="mb-4 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-4 text-[15px] text-suave">
           Turnos por empleado y día; vista en pantalla o PDF apaisado.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
           <div className="min-w-0 flex-1 sm:max-w-xs">
-            <label className="mb-1 block text-[15px] font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <label className="mb-1 block text-[15px] font-medium text-tinta">
               Semana (ISO)
             </label>
             <input
@@ -202,10 +202,10 @@ export default function ReportesRRHH() {
       ) : null}
 
       <div className={CARD}>
-        <h2 className="mb-1 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-1 text-lg font-semibold text-tinta">
           Rentabilidad por plato (BCG)
         </h2>
-        <p className="mb-4 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-4 text-[15px] text-suave">
           Ingeniería de menú: márgenes, ventas últimos 30 días y matriz BCG.
         </p>
         <div className="flex flex-col gap-2 sm:flex-row">

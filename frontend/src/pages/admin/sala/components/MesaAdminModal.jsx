@@ -20,7 +20,7 @@ export default function MesaAdminModal({
   if (modalMesa === false) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
         className={`max-h-[90vh] w-full max-w-md overflow-y-auto p-6 ${CARD_BASE}`}
         role="dialog"
@@ -29,7 +29,7 @@ export default function MesaAdminModal({
         <div className="mb-4 flex items-center justify-between">
           <h2
             id="modal-mesa-title"
-            className="text-lg font-bold text-[#111827] dark:text-[#f5f5f5]"
+            className="text-lg font-bold text-tinta"
           >
             {modalMesa === null
               ? 'Nueva mesa'
@@ -38,7 +38,7 @@ export default function MesaAdminModal({
           <button
             type="button"
             onClick={cerrarModal}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-black/5 dark:hover:bg-white/5"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X {...ICON} className="h-5 w-5" />
@@ -47,7 +47,7 @@ export default function MesaAdminModal({
 
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Número de mesa *
             </label>
             <input
@@ -61,7 +61,7 @@ export default function MesaAdminModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Capacidad (pax) *
             </label>
             <input
@@ -79,7 +79,7 @@ export default function MesaAdminModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Zona *
             </label>
             <select
@@ -97,7 +97,7 @@ export default function MesaAdminModal({
             </select>
           </div>
           {formError ? (
-            <p className="text-sm text-red-500 dark:text-red-400">
+            <p className="text-sm text-rojo">
               {formError}
             </p>
           ) : null}

@@ -1,10 +1,10 @@
 export const INPUT_FACTURAS =
 
-  'w-full min-w-0 max-w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 max-w-full rounded-lg border border-linea bg-campo px-3 py-2 text-[15px] text-tinta focus:border-verde focus:outline-none'
 
 export const BTN_PRIMARY_FACTURAS =
 
-  'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-semibold text-black transition-colors hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-verde px-4 text-sm font-semibold text-white transition-colors hover:bg-verde-fuerte disabled:opacity-40'
 
 export const ROLES_ESCRITURA = ['admin', 'director', 'almacen']
 
@@ -96,7 +96,7 @@ export function textoVencimiento(f, dias) {
 
     return (
 
-      <span className="font-medium text-red-500">
+      <span className="font-medium text-rojo">
 
         Vencida hace {Math.abs(dias)} día{Math.abs(dias) === 1 ? '' : 's'}
 
@@ -110,7 +110,7 @@ export function textoVencimiento(f, dias) {
 
     return (
 
-      <span className="font-medium text-amber-500">
+      <span className="font-medium text-aviso">
 
         Vence en {dias} día{dias === 1 ? '' : 's'}
 
@@ -132,7 +132,7 @@ export function badgeEstadoPago(f, dias) {
 
     return (
 
-      <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+      <span className="rounded-md bg-toque px-2 py-0.5 text-xs font-semibold text-verde">
 
         Pagada
 
@@ -146,7 +146,7 @@ export function badgeEstadoPago(f, dias) {
 
     return (
 
-      <span className="rounded-md bg-red-500/10 px-2 py-0.5 text-xs font-semibold text-red-500">
+      <span className="rounded-md bg-rojo-fondo px-2 py-0.5 text-xs font-semibold text-rojo">
 
         Vencida
 
@@ -158,7 +158,7 @@ export function badgeEstadoPago(f, dias) {
 
   return (
 
-    <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+    <span className="rounded-md bg-aviso-fondo px-2 py-0.5 text-xs font-semibold text-aviso">
 
       Pendiente
 
@@ -172,11 +172,11 @@ export function badgeEstadoPago(f, dias) {
 
 export const INPUT_PROVEEDOR =
 
-  'w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full rounded-lg border border-linea bg-campo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
 
 export const BTN_PRIMARY_PROVEEDOR =
 
-  'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-semibold text-black transition-colors hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-verde px-4 text-sm font-semibold text-white transition-colors hover:bg-verde-fuerte disabled:opacity-40'
 
 
 

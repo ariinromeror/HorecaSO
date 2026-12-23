@@ -3,9 +3,9 @@ import { Calculator, Loader2, X } from 'lucide-react'
 import { putArticuloCalibracionMerma } from '../../../services/api'
 
 const INPUT =
-  'w-full min-w-0 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 rounded-lg border border-linea bg-campo px-3 py-2 text-[15px] text-tinta'
 const BTN_PRIMARY =
-  'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-verde px-4 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 
 function formatEur(n) {
   return new Intl.NumberFormat('es-ES', {
@@ -115,17 +115,17 @@ export default function CalibracionMermaPanel({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="rounded-xl border border-linea bg-hoja p-4">
         <div className="mb-3 flex flex-wrap items-start gap-3">
           <Calculator
-            className="mt-0.5 h-8 w-8 shrink-0 text-amber-500"
+            className="mt-0.5 h-8 w-8 shrink-0 text-verde"
             strokeWidth={1.5}
           />
           <div className="min-w-0 flex-1">
-            <h2 className="text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+            <h2 className="text-lg font-semibold text-tinta">
               Calibración útil (regla de tres)
             </h2>
-            <p className="mt-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-1 text-sm text-suave">
               Indica cuánto compraste y cuánto te queda usable tras limpiar o
               manipular (misma unidad: kg con kg, g con g). El sistema calcula el
               porcentaje de merma y el <strong>coste por unidad útil</strong> que
@@ -134,7 +134,7 @@ export default function CalibracionMermaPanel({
             </p>
           </div>
         </div>
-        <label className="mb-2 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+        <label className="mb-2 block text-xs font-medium text-suave">
           Buscar artículo
         </label>
         <input
@@ -146,10 +146,10 @@ export default function CalibracionMermaPanel({
         />
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-[#e2e5ed] dark:border-[#2e3347]">
+      <div className="overflow-x-auto rounded-xl border border-linea">
         <table className="horeca-body-text w-full min-w-[720px] text-left text-[15px]">
           <thead>
-            <tr className="border-b border-[#e2e5ed] bg-[#f0f2f5] dark:border-[#2e3347] dark:bg-[#222536]">
+            <tr className="border-b border-linea bg-campo">
               <th className="px-3 py-2 font-semibold">Artículo</th>
               <th className="px-3 py-2 font-semibold">Unidad</th>
               <th className="px-3 py-2 font-semibold">€ factura / ud</th>
@@ -163,13 +163,13 @@ export default function CalibracionMermaPanel({
           <tbody>
             {loadingArticulos ? (
               <tr>
-                <td colSpan={8} className="px-3 py-8 text-center text-[#6b7280]">
-                  <Loader2 className="mx-auto h-8 w-8 animate-spin text-amber-500" />
+                <td colSpan={8} className="px-3 py-8 text-center text-suave">
+                  <Loader2 className="mx-auto h-8 w-8 animate-spin text-verde" />
                 </td>
               </tr>
             ) : filtrados.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-3 py-6 text-[#6b7280]">
+                <td colSpan={8} className="px-3 py-6 text-suave">
                   No hay artículos que coincidan.
                 </td>
               </tr>
@@ -177,7 +177,7 @@ export default function CalibracionMermaPanel({
               filtrados.map((a) => (
                 <tr
                   key={a.id}
-                  className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                  className="border-b border-linea"
                 >
                   <td className="px-3 py-2 font-medium">{a.nombre}</td>
                   <td className="px-3 py-2">{a.unidad_medida || '—'}</td>
@@ -193,7 +193,7 @@ export default function CalibracionMermaPanel({
                       ? `${a.merma_calibracion_porcentaje.toFixed(2)} %`
                       : '—'}
                   </td>
-                  <td className="px-3 py-2 font-medium text-amber-600 dark:text-amber-400">
+                  <td className="px-3 py-2 font-medium text-verde">
                     {formatEur(a.coste_unitario_efectivo)}
                   </td>
                   <td className="px-3 py-2">
@@ -201,7 +201,7 @@ export default function CalibracionMermaPanel({
                       <button
                         type="button"
                         onClick={() => abrir(a)}
-                        className="rounded-lg border border-[#e2e5ed] px-3 py-1.5 text-sm font-medium dark:border-[#2e3347]"
+                        className="rounded-lg border border-linea px-3 py-1.5 text-sm font-medium"
                       >
                         Editar
                       </button>
@@ -218,29 +218,29 @@ export default function CalibracionMermaPanel({
 
       {modal ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/50 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="calib-modal-title"
         >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#e2e5ed] bg-white p-5 shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-linea bg-hoja p-5 shadow-xl">
             <div className="mb-4 flex items-start justify-between gap-2">
               <h3
                 id="calib-modal-title"
-                className="text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]"
+                className="text-lg font-semibold text-tinta"
               >
                 {modal.nombre}
               </h3>
               <button
                 type="button"
                 onClick={cerrar}
-                className="rounded-lg p-2 text-[#6b7280] hover:bg-[#f0f2f5] dark:hover:bg-[#222536]"
+                className="rounded-lg p-2 text-suave hover:bg-toque"
                 aria-label="Cerrar"
               >
                 <X size={20} />
               </button>
             </div>
-            <p className="mb-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mb-4 text-sm text-suave">
               Precio en factura (inventario):{' '}
               <strong>{formatEur(modal.coste_unitario)}</strong> por{' '}
               {modal.unidad_medida || 'ud'}. Las cantidades deben estar en la
@@ -248,7 +248,7 @@ export default function CalibracionMermaPanel({
             </p>
             <div className="mb-3 grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs text-[#6b7280]">
+                <label className="mb-1 block text-xs text-suave">
                   ¿Cuánto compraste?
                 </label>
                 <input
@@ -260,7 +260,7 @@ export default function CalibracionMermaPanel({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#6b7280]">
+                <label className="mb-1 block text-xs text-suave">
                   ¿Cuánto te quedó útil?
                 </label>
                 <input
@@ -273,9 +273,9 @@ export default function CalibracionMermaPanel({
               </div>
             </div>
             {preview?.error ? (
-              <p className="mb-3 text-sm text-red-600">{preview.error}</p>
+              <p className="mb-3 text-sm text-rojo">{preview.error}</p>
             ) : preview ? (
-              <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-[#111827] dark:text-[#e8eaf0]">
+              <div className="mb-4 rounded-lg border border-verde bg-toque p-3 text-sm text-white">
                 <p>
                   <strong>Porcentaje de merma:</strong>{' '}
                   {preview.mermaPct.toFixed(2)} % (sobre lo comprado)
@@ -284,13 +284,13 @@ export default function CalibracionMermaPanel({
                   <strong>Coste efectivo por {modal.unidad_medida || 'ud'} útil:</strong>{' '}
                   {formatEur(preview.efectivo)}
                 </p>
-                <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mt-1 text-xs text-suave">
                   Regla de tres: (precio factura × comprado) ÷ útil = coste por
                   unidad que realmente usas en cocina.
                 </p>
               </div>
             ) : (
-              <p className="mb-4 text-sm text-[#6b7280]">
+              <p className="mb-4 text-sm text-suave">
                 Rellena ambas cantidades para ver el cálculo.
               </p>
             )}
@@ -309,7 +309,7 @@ export default function CalibracionMermaPanel({
                   type="button"
                   disabled={saving || !canEdit}
                   onClick={quitar}
-                  className="inline-flex h-10 items-center rounded-lg border border-red-500/30 px-4 text-sm font-medium text-red-600 dark:text-red-400"
+                  className="inline-flex h-10 items-center rounded-lg border border-rojo px-4 text-sm font-medium text-rojo"
                 >
                   Quitar calibración
                 </button>

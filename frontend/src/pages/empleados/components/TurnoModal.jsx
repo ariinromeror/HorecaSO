@@ -19,26 +19,26 @@ export default function TurnoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-tinta/60 p-0 sm:items-center sm:p-4"
       role="presentation"
     >
       <div
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-xl border border-[#e2e5ed] bg-white p-5 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:rounded-xl"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-xl border border-linea bg-hoja p-5 sm:rounded-xl"
         role="dialog"
         aria-modal="true"
       >
-        <h2 className="mb-4 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-4 text-lg font-bold text-tinta">
           Añadir turno
         </h2>
-        <div className="mb-3 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <div className="mb-3 text-[15px] text-suave">
           <p>
-            <span className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <span className="font-medium text-tinta">
               Empleado:
             </span>{' '}
             {nombreEmpleado(modalAdd.empleado_id)}
           </p>
           <p className="mt-1">
-            <span className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <span className="font-medium text-tinta">
               Fecha:
             </span>{' '}
             {modalAdd.fecha.split('-').reverse().join('/')}
@@ -46,7 +46,7 @@ export default function TurnoModal({
         </div>
         <div className="grid grid-cols-1 gap-3">
           <label className="flex flex-col gap-1 text-[15px]">
-            <span className="text-[#111827] dark:text-[#e8eaf0]">
+            <span className="text-tinta">
               Hora inicio
             </span>
             <input
@@ -62,7 +62,7 @@ export default function TurnoModal({
             />
           </label>
           <label className="flex flex-col gap-1 text-[15px]">
-            <span className="text-[#111827] dark:text-[#e8eaf0]">
+            <span className="text-tinta">
               Hora fin
             </span>
             <input
@@ -75,7 +75,7 @@ export default function TurnoModal({
             />
           </label>
           <label className="flex flex-col gap-1 text-[15px]">
-            <span className="text-[#111827] dark:text-[#e8eaf0]">
+            <span className="text-tinta">
               Puesto
             </span>
             <select
@@ -94,7 +94,7 @@ export default function TurnoModal({
           </label>
         </div>
         {modalErr ? (
-          <p className="mt-3 text-[14px] text-red-600 dark:text-red-400">
+          <p className="mt-3 text-xs text-rojo">
             {modalErr}
           </p>
         ) : null}

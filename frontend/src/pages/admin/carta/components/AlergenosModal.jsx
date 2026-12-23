@@ -22,14 +22,14 @@ export default function AlergenosModal({
         <div
           className={`mb-4 rounded-lg border px-3 py-2 text-sm ${
             modalMsg.type === 'error'
-              ? 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
-              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+              ? 'border-rojo bg-rojo-fondo text-rojo'
+              : 'border-verde bg-toque text-verde'
           }`}
         >
           {modalMsg.text}
         </div>
       ) : null}
-      <p className="mb-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="mb-4 text-sm text-suave">
         Marca los alérgenos que contiene el producto (información al
         consumidor).
       </p>
@@ -37,7 +37,7 @@ export default function AlergenosModal({
         {alergenosList.map((a) => (
           <label
             key={a.id}
-            className="flex cursor-pointer items-center gap-3 rounded-lg border border-[#e2e5ed] p-3 dark:border-[#2e3347]"
+            className="flex cursor-pointer items-center gap-3 rounded-lg border border-linea p-3"
           >
             <input
               type="checkbox"
@@ -45,16 +45,16 @@ export default function AlergenosModal({
                 (x) => Number(x) === Number(a.id)
               )}
               onChange={() => toggleAlergeno(a.id)}
-              className="h-5 w-5 rounded border-[#e2e5ed] text-amber-500"
+              className="h-5 w-5 rounded border-linea text-verde"
             />
-            <span className="text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+            <span className="text-[15px] text-tinta">
               {a.nombre}
             </span>
           </label>
         ))}
       </div>
       {alergenosList.length === 0 ? (
-        <p className="mt-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mt-4 text-sm text-suave">
           No hay alérgenos en el catálogo. Verifica la base de datos.
         </p>
       ) : null}
@@ -62,7 +62,7 @@ export default function AlergenosModal({
         <button
           type="button"
           onClick={onClose}
-          className="h-12 rounded-lg border border-[#e2e5ed] px-6 font-semibold dark:border-[#2e3347]"
+          className="h-12 rounded-lg border border-linea px-6 font-semibold"
         >
           Cancelar
         </button>

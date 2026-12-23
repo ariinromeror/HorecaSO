@@ -19,7 +19,7 @@ export default function ConsumoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4"
       role="presentation"
     >
       <div
@@ -32,7 +32,7 @@ export default function ConsumoModal({
       >
         <h2
           id="fifo-modal-consumir-title"
-          className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]"
+          className="text-lg font-bold text-tinta"
         >
           Consumir stock FIFO
         </h2>
@@ -40,7 +40,7 @@ export default function ConsumoModal({
           <div>
             <label
               htmlFor="co-articulo"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Artículo *
             </label>
@@ -66,7 +66,7 @@ export default function ConsumoModal({
           <div>
             <label
               htmlFor="co-cantidad"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Cantidad *
             </label>
@@ -85,7 +85,7 @@ export default function ConsumoModal({
           <div>
             <label
               htmlFor="co-motivo"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Motivo *
             </label>
@@ -99,13 +99,13 @@ export default function ConsumoModal({
               className={INPUT_FIFO}
             />
           </div>
-          <p className="rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] p-3 text-sm text-[#6b7280] dark:border-[#2e3347] dark:bg-[#0f1117] dark:text-[#8b90a7]">
+          <p className="rounded-lg border border-linea bg-fondo p-3 text-sm text-suave">
             El sistema consumirá automáticamente los lotes más antiguos
             primero.
           </p>
         </div>
         {modalConsumirErr ? (
-          <p className="mt-3 text-sm text-red-600 dark:text-red-400">
+          <p className="mt-3 text-sm text-rojo">
             {modalConsumirErr}
           </p>
         ) : null}
@@ -122,7 +122,7 @@ export default function ConsumoModal({
             type="button"
             onClick={ejecutarConsumir}
             disabled={savingConsumir}
-            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-red-600 px-4 text-[15px] font-semibold text-white hover:bg-red-700 disabled:opacity-40 sm:w-auto"
+            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-rojo px-4 text-[15px] font-semibold text-white hover:bg-rojo-fuerte disabled:opacity-40 sm:w-auto"
           >
             {savingConsumir ? 'Consumiendo…' : 'Consumir'}
           </button>

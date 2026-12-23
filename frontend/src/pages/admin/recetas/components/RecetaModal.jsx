@@ -12,14 +12,14 @@ export default function RecetaModal({
 }) {
   if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
         className="absolute inset-0"
         role="presentation"
         onClick={onClose}
       />
       <div
-        className="relative z-10 w-full max-w-lg rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]"
+        className="relative z-10 w-full max-w-lg rounded-xl border border-linea bg-hoja p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
@@ -27,20 +27,20 @@ export default function RecetaModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 hover:bg-[#f0f2f5] dark:hover:bg-[#222536]"
+            className="rounded-lg p-2 hover:bg-toque"
             aria-label="Cerrar"
           >
             <X size={22} strokeWidth={1.5} />
           </button>
         </div>
         {modalError ? (
-          <div className="mb-4 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
+          <div className="mb-4 rounded-lg border border-rojo bg-rojo-fondo p-3 text-sm text-rojo">
             {modalError}
           </div>
         ) : null}
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Producto (sin receta)
             </label>
             <select
@@ -59,7 +59,7 @@ export default function RecetaModal({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Rendimiento
             </label>
             <input
@@ -77,7 +77,7 @@ export default function RecetaModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Instrucciones (opcional)
             </label>
             <textarea

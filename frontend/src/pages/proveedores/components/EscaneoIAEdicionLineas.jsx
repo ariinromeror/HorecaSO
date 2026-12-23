@@ -24,7 +24,7 @@ export default function EscaneoIAEdicionLineas({
 }) {
   return (
     <>
-      <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+      <label className="block text-sm font-medium text-tinta">
         Proveedor (asignar) *
         <select
           value={proveedorIA}
@@ -39,7 +39,7 @@ export default function EscaneoIAEdicionLineas({
           ))}
         </select>
       </label>
-      <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+      <label className="block text-sm font-medium text-tinta">
         Nº factura
         <input
           value={numeroFactura}
@@ -48,7 +48,7 @@ export default function EscaneoIAEdicionLineas({
         />
       </label>
       <div className="grid grid-cols-2 gap-2">
-        <label className="text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+        <label className="text-xs font-medium text-suave">
           Fecha
           <input
             type="date"
@@ -57,7 +57,7 @@ export default function EscaneoIAEdicionLineas({
             className={`${INPUT_FACTURAS} mt-1`}
           />
         </label>
-        <label className="text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+        <label className="text-xs font-medium text-suave">
           Vencimiento
           <input
             type="date"
@@ -67,13 +67,13 @@ export default function EscaneoIAEdicionLineas({
           />
         </label>
       </div>
-      <p className="text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+      <p className="text-sm font-semibold text-tinta">
         Líneas detectadas (corrige y asigna artículo)
       </p>
       {lineasEdit.map((ln, i) => (
         <div
           key={i}
-          className="space-y-2 rounded-lg border border-[#e2e5ed] p-3 dark:border-[#2e3347]"
+          className="space-y-2 rounded-lg border border-linea p-3"
         >
           <input
             value={ln.descripcion}
@@ -125,7 +125,7 @@ export default function EscaneoIAEdicionLineas({
           </div>
         </div>
       ))}
-      <p className="text-lg font-bold text-amber-500">
+      <p className="text-lg font-bold text-verde">
         Total: {formatEuro(totalIA)}
       </p>
       <button

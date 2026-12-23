@@ -9,11 +9,11 @@ import {
 } from '../../../services/api'
 
 const CARD =
-  'rounded-xl border border-[#e2e5ed] bg-white p-5 dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja p-5'
 const INPUT =
-  'w-full min-w-0 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 rounded-lg border border-linea bg-campo px-4 py-3 text-[15px] text-tinta'
 const BTN =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-verde px-4 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 
 const CAT_OPTS = [
   { value: 'local', label: 'Local / alquiler' },
@@ -107,9 +107,9 @@ export default function CostesPage() {
   }
 
   return (
-    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-[#111827] dark:text-[#e8eaf0]">
+    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-tinta">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="text-[15px] text-suave">
           Gastos fijos y operativos del negocio (alquiler, suministros,
           etc.). El coste de ingredientes y recetas de carta se gestiona en{' '}
           <strong>Recetas</strong>.
@@ -117,14 +117,14 @@ export default function CostesPage() {
         <div className="flex flex-wrap gap-2 self-start">
           <Link
             to="/admin/recetas"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] px-4 font-medium dark:border-[#2e3347]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-linea px-4 font-medium"
           >
             <ChefHat size={20} strokeWidth={1.5} />
             Recetas e ingredientes
           </Link>
           <Link
             to="/admin/recetas/elaboraciones"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] px-4 font-medium dark:border-[#2e3347]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-linea px-4 font-medium"
           >
             <Layers size={20} strokeWidth={1.5} />
             Elaboraciones
@@ -133,10 +133,10 @@ export default function CostesPage() {
       </div>
 
       {loading ? (
-        <p className="text-[#6b7280] dark:text-[#8b90a7]">Cargando…</p>
+        <p className="text-suave">Cargando…</p>
       ) : null}
       {err ? (
-        <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-red-600 dark:text-red-400">
+        <div className="mb-4 rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-rojo">
           {err}
         </div>
       ) : null}
@@ -144,16 +144,16 @@ export default function CostesPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <div className={CARD}>
           <div className="mb-3 flex items-center gap-2">
-            <Receipt className="text-amber-500" size={22} strokeWidth={1.5} />
+            <Receipt className="text-verde" size={22} strokeWidth={1.5} />
             <h2 className="text-lg font-semibold">Nóminas y personal</h2>
           </div>
-          <p className="mb-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mb-3 text-sm text-suave">
             Salarios y nóminas siguen en RRHH; puedes anotar una partida de
             referencia en los gastos con categoría «Personal» si lo necesitas.
           </p>
           <Link
             to="/nominas"
-            className="inline-flex h-12 items-center justify-center rounded-lg bg-[#f0f2f5] px-4 font-medium dark:bg-[#222536]"
+            className="inline-flex h-12 items-center justify-center rounded-lg bg-campo px-4 font-medium"
           >
             Abrir nóminas
           </Link>
@@ -161,10 +161,10 @@ export default function CostesPage() {
 
         <div className={CARD}>
           <div className="mb-3 flex items-center gap-2">
-            <ChefHat className="text-amber-500" size={22} strokeWidth={1.5} />
+            <ChefHat className="text-verde" size={22} strokeWidth={1.5} />
             <h2 className="text-lg font-semibold">Coste de carta</h2>
           </div>
-          <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="text-sm text-suave">
             Materias primas, márgenes por plato y elaboraciones están en el
             módulo de recetas, no aquí.
           </p>
@@ -173,17 +173,17 @@ export default function CostesPage() {
 
       <div className={`mt-6 ${CARD}`}>
         <h2 className="mb-2 text-lg font-semibold">Gastos fijos mensuales</h2>
-        <p className="mb-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-4 text-sm text-suave">
           Alquiler, internet, seguros, marketing, etc. Son importes que declaras
           en esta lista; la suma aparece abajo. Si acabas de desplegar, ejecuta
           en Supabase el SQL{' '}
-          <code className="rounded bg-[#f0f2f5] px-1 dark:bg-[#222536]">
+          <code className="rounded bg-campo px-1">
             migration_gastos_operativos.sql
           </code>
           .
         </p>
         {gastosErr ? (
-          <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
+          <div className="mb-4 rounded-lg border border-aviso bg-aviso-fondo px-3 py-2 text-sm text-aviso">
             {gastosErr}
           </div>
         ) : null}
@@ -191,7 +191,7 @@ export default function CostesPage() {
         {puedeEditarGastos ? (
           <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+              <label className="mb-1 block text-xs text-suave">
                 Concepto
               </label>
               <input
@@ -204,7 +204,7 @@ export default function CostesPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+              <label className="mb-1 block text-xs text-suave">
                 Categoría
               </label>
               <select
@@ -222,7 +222,7 @@ export default function CostesPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+              <label className="mb-1 block text-xs text-suave">
                 € / mes
               </label>
               <input
@@ -249,15 +249,15 @@ export default function CostesPage() {
             </div>
           </div>
         ) : (
-          <p className="mb-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mb-4 text-sm text-suave">
             Solo administradores pueden añadir o borrar gastos fijos.
           </p>
         )}
 
-        <div className="overflow-x-auto rounded-lg border border-[#e2e5ed] dark:border-[#2e3347]">
+        <div className="overflow-x-auto rounded-lg border border-linea">
           <table className="horeca-body-text w-full min-w-[480px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[#e2e5ed] bg-[#f0f2f5] dark:border-[#2e3347] dark:bg-[#222536]">
+              <tr className="border-b border-linea bg-campo">
                 <th className="px-3 py-2">Concepto</th>
                 <th className="px-3 py-2">Categoría</th>
                 <th className="px-3 py-2 text-right">€ / mes</th>
@@ -271,7 +271,7 @@ export default function CostesPage() {
                 <tr>
                   <td
                     colSpan={puedeEditarGastos ? 4 : 3}
-                    className="px-3 py-6 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-3 py-6 text-center text-suave"
                   >
                     No hay gastos registrados.
                   </td>
@@ -280,7 +280,7 @@ export default function CostesPage() {
                 gastos.map((g) => (
                   <tr
                     key={g.id}
-                    className="border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80"
+                    className="border-b border-linea"
                   >
                     <td className="px-3 py-2">{g.concepto}</td>
                     <td className="px-3 py-2 capitalize">{g.categoria}</td>
@@ -292,7 +292,7 @@ export default function CostesPage() {
                         <button
                           type="button"
                           onClick={() => handleDelete(g.id)}
-                          className="inline-flex items-center gap-1 rounded-lg p-2 text-red-500 hover:bg-red-500/10"
+                          className="inline-flex items-center gap-1 rounded-lg p-2 text-rojo hover:bg-rojo-fondo"
                           title="Eliminar"
                         >
                           <Trash2 size={18} strokeWidth={1.5} />
@@ -306,17 +306,17 @@ export default function CostesPage() {
           </table>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e5ed] pt-4 dark:border-[#2e3347]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-linea pt-4">
           <span className="font-medium">Total gastos operativos declarados</span>
-          <span className="text-xl font-bold text-amber-600 dark:text-amber-400">
+          <span className="text-xl font-bold text-verde">
             {formatEur(totalGastosFijos)}
           </span>
         </div>
-        <div className="mt-4 rounded-lg bg-[#f0f2f5] p-4 dark:bg-[#222536]">
-          <p className="text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="mt-4 rounded-lg bg-campo p-4">
+          <p className="text-sm font-semibold text-tinta">
             Referencia interna
           </p>
-          <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mt-1 text-xs text-suave">
             Esta pantalla no sustituye contabilidad ni incluye compras de
             inventario ni coste de recetas; úsala para tener visibilidad de
             cargas fijas mensuales.

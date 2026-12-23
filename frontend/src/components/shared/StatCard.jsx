@@ -1,8 +1,8 @@
 const valueColorClass = {
-  amber: 'text-amber-500',
-  green: 'text-emerald-500',
-  red: 'text-red-500',
-  white: 'text-[#111827] dark:text-[#e8eaf0]',
+  amber: 'text-verde',
+  green: 'text-verde',
+  red: 'text-rojo',
+  white: 'text-tinta',
 }
 
 export default function StatCard({ label, value, Icon, color = 'white', trend }) {
@@ -13,13 +13,13 @@ export default function StatCard({ label, value, Icon, color = 'white', trend })
     const s = String(trend)
     if (s.startsWith('+')) {
       trendContent = (
-        <p className="mt-1 text-sm font-medium text-emerald-500 dark:text-emerald-400">
+        <p className="mt-1 text-sm font-medium text-verde">
           ↑ {trend}
         </p>
       )
     } else if (s.startsWith('-')) {
       trendContent = (
-        <p className="mt-1 text-sm font-medium text-red-400 dark:text-red-400">
+        <p className="mt-1 text-sm font-medium text-rojo">
           ↓ {trend}
         </p>
       )
@@ -27,16 +27,16 @@ export default function StatCard({ label, value, Icon, color = 'white', trend })
   }
 
   return (
-    <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27] sm:p-6">
+    <div className="rounded-xl border border-linea bg-hoja p-4 shadow-sm sm:p-6">
       <div className="flex items-start justify-between">
-        <span className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <span className="text-sm text-suave">
           {label}
         </span>
         {Icon ? (
           <Icon
             size={22}
             strokeWidth={1.5}
-            className="opacity-40 text-[#6b7280] dark:text-[#8b90a7]"
+            className="opacity-40 text-suave"
             aria-hidden
           />
         ) : null}

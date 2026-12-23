@@ -30,14 +30,14 @@ export default function MesasAdminTable({
           <div className="flex items-center gap-3">
             <LayoutGrid
               {...ICON}
-              className="h-8 w-8 text-amber-500"
+              className="h-8 w-8 text-verde"
               aria-hidden
             />
-            <h1 className="text-2xl font-bold text-[#111827] dark:text-[#f5f5f5]">
+            <h1 className="text-2xl font-bold text-tinta">
               Gestión de Sala
             </h1>
           </div>
-          <p className="mt-1 text-sm text-[#6b7280] dark:text-[#9ca3af]">
+          <p className="mt-1 text-sm text-suave">
             Configura las mesas de tu local
           </p>
         </div>
@@ -51,8 +51,8 @@ export default function MesasAdminTable({
         <div
           className={`rounded-xl border px-4 py-3 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-              : 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
+              ? 'border-verde bg-toque text-verde'
+              : 'border-rojo bg-rojo-fondo text-rojo'
           }`}
           role="status"
         >
@@ -62,7 +62,7 @@ export default function MesasAdminTable({
 
       {error ? (
         <div
-          className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400"
+          className="flex items-center gap-2 rounded-xl border border-rojo bg-rojo-fondo px-4 py-3 text-sm text-rojo"
           role="alert"
         >
           <AlertTriangle {...ICON} className="h-5 w-5 shrink-0" />
@@ -79,10 +79,10 @@ export default function MesasAdminTable({
         ].map((b) => (
           <span
             key={b.label}
-            className="inline-flex items-center rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2 text-sm font-medium text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+            className="inline-flex items-center rounded-lg border border-linea bg-campo px-3 py-2 text-sm font-medium text-tinta"
           >
             {b.label}:{' '}
-            <span className="ml-1 tabular-nums text-amber-600 dark:text-amber-400">
+            <span className="ml-1 tabular-nums text-verde">
               {b.value}
             </span>
           </span>
@@ -98,7 +98,7 @@ export default function MesasAdminTable({
           <div className={`hidden overflow-x-auto md:block ${CARD_BASE}`}>
             <table className="horeca-body-text w-full min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#e2e5ed] text-[#6b7280] dark:border-[#2e3347] dark:text-[#9ca3af]">
+                <tr className="border-b border-linea text-suave">
                   <th className="px-4 py-3 font-medium">Nº</th>
                   <th className="px-4 py-3 font-medium">Capacidad</th>
                   <th className="px-4 py-3 font-medium">Zona</th>
@@ -116,12 +116,12 @@ export default function MesasAdminTable({
                     return (
                       <tr
                         key={m.id}
-                        className={`border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80 ${rowBusyClass(m)}`}
+                        className={`border-b border-linea ${rowBusyClass(m)}`}
                       >
-                        <td className="px-4 py-3 font-bold text-[#111827] dark:text-[#e8eaf0]">
+                        <td className="px-4 py-3 font-bold text-tinta">
                           {m.numero}
                         </td>
-                        <td className="px-4 py-3 text-[#111827] dark:text-[#e8eaf0]">
+                        <td className="px-4 py-3 text-tinta">
                           <span className="inline-flex items-center gap-1">
                             <Users size={16} strokeWidth={1.5} />
                             {m.capacidad} pax
@@ -146,7 +146,7 @@ export default function MesasAdminTable({
                             <button
                               type="button"
                               onClick={() => openEditar(m)}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-amber-600 hover:bg-amber-500/10 dark:text-amber-400"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-verde hover:bg-toque"
                             >
                               <Edit {...ICON} className="h-3.5 w-3.5" />
                               Editar
@@ -160,7 +160,7 @@ export default function MesasAdminTable({
                                   ? 'Eliminar mesa'
                                   : 'Solo se pueden eliminar mesas libres'
                               }
-                              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-red-500 hover:bg-red-500/10 ${
+                              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-rojo hover:bg-rojo-fondo ${
                                 !libre ? 'opacity-40 cursor-not-allowed' : ''
                               }`}
                             >
@@ -187,7 +187,7 @@ export default function MesasAdminTable({
                     className={`p-4 ${CARD_BASE} ${rowBusyClass(m)}`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+                      <p className="text-lg font-bold text-tinta">
                         Mesa {m.numero}
                       </p>
                       <span
@@ -198,16 +198,16 @@ export default function MesasAdminTable({
                     </div>
                     <dl className="horeca-body-text mt-3 space-y-2 text-sm">
                       <div className="flex justify-between gap-2">
-                        <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                        <dt className="text-suave">
                           Capacidad
                         </dt>
-                        <dd className="inline-flex items-center gap-1 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                        <dd className="inline-flex items-center gap-1 font-medium text-tinta">
                           <Users size={16} strokeWidth={1.5} />
                           {m.capacidad} pax
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                        <dt className="text-suave">
                           Zona
                         </dt>
                         <dd>
@@ -219,7 +219,7 @@ export default function MesasAdminTable({
                         </dd>
                       </div>
                     </dl>
-                    <div className="mt-4 flex flex-wrap gap-2 border-t border-[#e2e5ed] pt-3 dark:border-[#2e3347]">
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-linea pt-3">
                       <button
                         type="button"
                         onClick={() => openEditar(m)}

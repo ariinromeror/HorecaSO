@@ -50,7 +50,7 @@ export default function ArticuloModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
         className={`max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 ${CARD_BASE}`}
         role="dialog"
@@ -59,14 +59,14 @@ export default function ArticuloModal({
         <div className="mb-4 flex items-center justify-between">
           <h2
             id="modal-articulo-title"
-            className="text-lg font-bold text-[#111827] dark:text-[#f5f5f5]"
+            className="text-lg font-bold text-tinta"
           >
             {isNew ? 'Nuevo artículo' : 'Editar artículo'}
           </h2>
           <button
             type="button"
             onClick={() => setModalArticulo(null)}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-black/5 dark:hover:bg-white/5"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X {...ICON_PROPS} className="h-5 w-5" />
@@ -74,7 +74,7 @@ export default function ArticuloModal({
         </div>
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Nombre *
             </label>
             <input
@@ -86,14 +86,14 @@ export default function ArticuloModal({
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
-              <label className="block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+              <label className="block text-sm font-medium text-tinta">
                 SKU (auto)
               </label>
               <button
                 type="button"
                 onClick={regenerarSku}
                 disabled={!formArticulo.nombre.trim()}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-amber-700 hover:bg-amber-500/15 disabled:opacity-40 dark:text-amber-400"
+                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-verde hover:bg-toque disabled:opacity-40"
               >
                 <RefreshCw size={14} strokeWidth={1.5} />
                 Generar
@@ -108,13 +108,13 @@ export default function ArticuloModal({
               className={INPUT}
               placeholder="Se genera del nombre"
             />
-            <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-1 text-xs text-suave">
               Se crea solo a partir del nombre (ej. Leche → LCH). Puedes
               cambiarlo; si ya existe, añade -2, -3…
             </p>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Unidad *
             </label>
             <select
@@ -136,7 +136,7 @@ export default function ArticuloModal({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+              <label className="mb-1 block text-sm font-medium text-tinta">
                 Stock mínimo
               </label>
               <input
@@ -154,7 +154,7 @@ export default function ArticuloModal({
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+              <label className="mb-1 block text-sm font-medium text-tinta">
                 Stock máximo
               </label>
               <input
@@ -173,7 +173,7 @@ export default function ArticuloModal({
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Coste unitario
             </label>
             <input
@@ -191,7 +191,7 @@ export default function ArticuloModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Categoría almacén
             </label>
             <select
@@ -212,7 +212,7 @@ export default function ArticuloModal({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Temperatura
             </label>
             <select

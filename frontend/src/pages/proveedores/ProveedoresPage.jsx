@@ -30,8 +30,8 @@ export default function ProveedoresPage() {
         <div
           className={`mb-4 flex items-center gap-2 rounded-lg border px-4 py-2 text-sm ${
             p.feedback.type === 'ok'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              : 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400'
+              ? 'border-verde bg-toque text-verde'
+              : 'border-rojo bg-rojo-fondo text-rojo'
           }`}
           role="status"
         >

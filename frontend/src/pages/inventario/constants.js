@@ -1,13 +1,13 @@
 export const INPUT =
-  'w-full min-w-0 max-w-full bg-[#f0f2f5] dark:bg-[#222536] border border-[#e2e5ed] dark:border-[#2e3347] rounded-lg px-4 py-3 text-[15px] text-[#111827] dark:text-[#e8eaf0] focus:outline-none focus:border-amber-500'
+  'w-full min-w-0 max-w-full bg-campo border border-linea rounded-lg px-4 py-3 text-[15px] text-tinta focus:outline-none focus:border-verde'
 export const CARD_BASE =
-  'bg-white dark:bg-[#1a1d27] border border-[#e2e5ed] dark:border-[#2e3347] rounded-xl'
+  'bg-hoja border border-linea rounded-xl'
 export const BTN_PRIMARY =
-  'h-12 px-6 bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
+  'h-12 px-6 bg-verde hover:bg-verde-fuerte text-white font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
 export const BTN_SECONDARY =
-  'h-10 px-4 rounded-lg bg-[#f0f2f5] dark:bg-[#222536] border border-[#e2e5ed] dark:border-[#2e3347] text-[#111827] dark:text-[#e8eaf0] font-medium transition-colors inline-flex items-center justify-center gap-2'
+  'h-10 px-4 rounded-lg bg-campo border border-linea text-tinta font-medium transition-colors inline-flex items-center justify-center gap-2'
 export const BTN_DANGER =
-  'h-10 px-4 rounded-lg bg-red-500/10 text-red-500 border border-red-500/20 font-medium transition-colors inline-flex items-center justify-center gap-2'
+  'h-10 px-4 rounded-lg bg-rojo-fondo text-rojo border border-rojo font-medium transition-colors inline-flex items-center justify-center gap-2'
 
 export const CATEGORIAS_ALMACEN = [
   { value: '', label: 'Todas' },
@@ -69,24 +69,24 @@ export function formatStock(n, unidad) {
 
 export function tempBadgeClass(t) {
   if (t === 'refrigerado')
-    return 'bg-blue-500/10 text-blue-500 border border-blue-500/20'
+    return 'bg-info-fondo text-info border border-info'
   if (t === 'congelado')
-    return 'bg-cyan-500/10 text-cyan-500 border border-cyan-500/20'
-  return 'bg-zinc-500/10 text-zinc-400 border border-zinc-500/20'
+    return 'bg-info-fondo text-info border border-info'
+  return 'bg-campo text-suave border border-linea'
 }
 
 export function tipoMovBadgeClass(tipo) {
   switch (tipo) {
     case 'entrada':
-      return 'bg-emerald-500/10 text-emerald-500'
+      return 'bg-toque text-verde'
     case 'salida':
-      return 'bg-red-500/10 text-red-500'
+      return 'bg-rojo-fondo text-rojo'
     case 'merma':
-      return 'bg-orange-500/10 text-orange-500'
+      return 'bg-aviso-fondo text-aviso'
     case 'ajuste':
-      return 'bg-blue-500/10 text-blue-500'
+      return 'bg-info-fondo text-info'
     default:
-      return 'bg-zinc-500/10 text-zinc-400'
+      return 'bg-campo text-suave'
   }
 }
 
@@ -103,9 +103,9 @@ export function cantidadMovDisplay(row) {
   }).format(Math.abs(signed))
   const suf = u ? ` ${u}` : ''
   if (signed < 0) {
-    return { text: `-${abs}${suf}`, className: 'text-red-500 font-medium' }
+    return { text: `-${abs}${suf}`, className: 'text-rojo font-medium' }
   }
-  return { text: `+${abs}${suf}`, className: 'text-emerald-500 font-medium' }
+  return { text: `+${abs}${suf}`, className: 'text-verde font-medium' }
 }
 
 /** Movimientos list may not include unidad — join from articulosOpciones */

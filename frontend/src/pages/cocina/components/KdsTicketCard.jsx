@@ -25,15 +25,15 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
 
   return (
     <article
-      className={`flex flex-col overflow-hidden rounded-xl border border-[#e2e5ed] shadow-sm dark:border-[#2e3347] ${cardTopBorder(alerta)} ${cardBgClass(alerta)}`}
+      className={`flex flex-col overflow-hidden rounded-xl border border-linea shadow-sm ${cardTopBorder(alerta)} ${cardBgClass(alerta)}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-linea p-4">
         <div className="min-w-0">
-          <h2 className="text-xl font-bold text-[#111827] dark:text-[#f5f5f5]">
+          <h2 className="text-xl font-bold text-tinta">
             {mesaLabel}
           </h2>
           {zona ? (
-            <p className="mt-0.5 text-sm capitalize text-[#6b7280] dark:text-[#9ca3af]">
+            <p className="mt-0.5 text-sm capitalize text-suave">
               {zona}
             </p>
           ) : null}
@@ -45,7 +45,7 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
         </span>
       </div>
 
-      <ul className="min-h-0 flex-1 divide-y divide-[#e2e5ed] dark:divide-[#2e3347]">
+      <ul className="min-h-0 flex-1 divide-y divide-linea">
         {(c.lineas || []).map((ln) => {
           const est = (
             ln.estado_kds ||
@@ -75,14 +75,14 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
               }
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <p className="text-base font-medium text-[#111827] dark:text-[#e8eaf0]">
+                <p className="text-base font-medium text-tinta">
                   <span className="tabular-nums">
                     {ln.cantidad}×
                   </span>{' '}
                   {ln.producto_nombre}
                 </p>
                 <span
-                  className={`inline-flex shrink-0 items-center gap-1 text-sm tabular-nums ${terminado ? 'text-[#9ca3af]' : lineaWaitClass(ln.alerta)}`}
+                  className={`inline-flex shrink-0 items-center gap-1 text-sm tabular-nums ${terminado ? 'text-suave' : lineaWaitClass(ln.alerta)}`}
                 >
                   <Clock
                     {...ICON}
@@ -93,7 +93,7 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
                 </span>
               </div>
               {ln.nota ? (
-                <p className="mt-1 text-sm italic text-[#6b7280] dark:text-[#9ca3af]">
+                <p className="mt-1 text-sm italic text-suave">
                   {ln.nota}
                 </p>
               ) : null}
@@ -118,7 +118,7 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
                     onClick={() =>
                       cambiarEstado(ln.id, 'preparando')
                     }
-                    className="h-10 min-w-[120px] rounded-lg bg-blue-500/15 px-4 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-500/25 dark:text-blue-400"
+                    className="h-10 min-w-[120px] rounded-lg bg-info-fondo px-4 text-sm font-semibold text-info transition-colors hover:bg-info-fondo"
                   >
                     Preparando
                   </button>
@@ -127,7 +127,7 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
                   <button
                     type="button"
                     onClick={() => cambiarEstado(ln.id, 'listo')}
-                    className="h-10 min-w-[120px] rounded-lg bg-emerald-500/15 px-4 text-sm font-semibold text-emerald-600 transition-colors hover:bg-emerald-500/25 dark:text-emerald-400"
+                    className="h-10 min-w-[120px] rounded-lg bg-toque px-4 text-sm font-semibold text-verde transition-colors hover:bg-toque"
                   >
                     Listo
                   </button>
@@ -136,7 +136,7 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
                   <button
                     type="button"
                     onClick={() => cambiarEstado(ln.id, 'servido')}
-                    className="h-10 min-w-[120px] rounded-lg bg-amber-500/15 px-4 text-sm font-semibold text-amber-700 transition-colors hover:bg-amber-500/25 dark:text-amber-400"
+                    className="h-10 min-w-[120px] rounded-lg bg-toque px-4 text-sm font-semibold text-verde transition-colors hover:bg-toque"
                   >
                     Ya salió
                   </button>
@@ -147,7 +147,7 @@ export default function KdsTicketCard({ comanda: c, cambiarEstado }) {
         })}
       </ul>
 
-      <footer className="border-t border-[#e2e5ed] p-3 text-sm text-[#6b7280] dark:text-[#9ca3af] dark:border-[#2e3347]">
+      <footer className="border-t border-linea p-3 text-sm text-suave">
         {minsTicket != null ? (
           <p>
             Ticket abierto hace{' '}

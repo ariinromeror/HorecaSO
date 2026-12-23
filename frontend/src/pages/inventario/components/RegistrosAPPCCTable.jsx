@@ -28,7 +28,7 @@ export default function RegistrosAPPCCTable({
     <>
       <div className="mb-4 flex min-w-0 max-w-full flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end">
         <div className="w-full min-w-0 lg:max-w-[200px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Tipo
           </label>
           <select
@@ -44,7 +44,7 @@ export default function RegistrosAPPCCTable({
           </select>
         </div>
         <div className="w-full min-w-0 sm:max-w-[160px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Desde
           </label>
           <input
@@ -55,7 +55,7 @@ export default function RegistrosAPPCCTable({
           />
         </div>
         <div className="w-full min-w-0 sm:max-w-[160px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Hasta
           </label>
           <input
@@ -66,7 +66,7 @@ export default function RegistrosAPPCCTable({
           />
         </div>
         <div className="w-full min-w-0 lg:max-w-[160px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Conforme
           </label>
           <select
@@ -83,14 +83,14 @@ export default function RegistrosAPPCCTable({
           type="button"
           onClick={cargarRegistros}
           disabled={loadingReg}
-          className="h-12 min-h-[48px] rounded-lg bg-amber-500 px-6 font-semibold text-black hover:bg-amber-600 disabled:opacity-40"
+          className="h-12 min-h-[48px] rounded-lg bg-verde px-6 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40"
         >
           Actualizar
         </button>
       </div>
 
       {errorReg ? (
-        <p className="mb-4 text-red-600 dark:text-red-400">{errorReg}</p>
+        <p className="mb-4 text-rojo">{errorReg}</p>
       ) : null}
 
       {loadingReg && registros.length === 0 ? (
@@ -102,26 +102,26 @@ export default function RegistrosAPPCCTable({
           <div className={`hidden md:block ${SURFACE_APPCC} overflow-x-auto`}>
             <table className="horeca-body-text w-full min-w-[900px] text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                <tr className="border-b border-linea">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Fecha/Hora
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Tipo
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Equipo
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Temperatura
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Conforme
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Observaciones
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Usuario
                   </th>
                 </tr>
@@ -130,7 +130,7 @@ export default function RegistrosAPPCCTable({
                 {registros.map((row) => (
                   <tr
                     key={row.id}
-                    className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                    className="border-b border-linea"
                   >
                     <AppCCFilaRegistro row={row} />
                   </tr>
@@ -147,16 +147,16 @@ export default function RegistrosAPPCCTable({
                     {labelTipo(row.tipo_control)}
                   </span>
                   {row.conforme ? (
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="rounded-full bg-toque px-2 py-0.5 text-xs font-semibold text-verde">
                       Conforme
                     </span>
                   ) : (
-                    <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-semibold text-red-600 dark:text-red-400">
+                    <span className="rounded-full bg-rojo-fondo px-2 py-0.5 text-xs font-semibold text-rojo">
                       No conforme
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="text-sm text-suave">
                   {formatFechaHora(row.created_at)}
                 </p>
                 <p className="mt-1 text-sm">
@@ -166,11 +166,11 @@ export default function RegistrosAPPCCTable({
                     : ''}
                 </p>
                 {row.observaciones ? (
-                  <p className="mt-2 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                  <p className="mt-2 text-sm text-suave">
                     {row.observaciones}
                   </p>
                 ) : null}
-                <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mt-1 text-xs text-suave">
                   {row.nombre_usuario}
                 </p>
               </div>

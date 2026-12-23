@@ -57,7 +57,7 @@ export default function ReservasPage() {
 
   return (
     <div
-      className={`${PAGE_BG} min-w-0 overflow-x-hidden text-[15px] text-[#111827] dark:text-[#e8eaf0]`}
+      className={`${PAGE_BG} min-w-0 overflow-x-hidden text-[15px] text-tinta`}
     >
       <header className="mb-6 flex justify-end">
         <button
@@ -69,14 +69,14 @@ export default function ReservasPage() {
         </button>
       </header>
 
-      <div className="mb-6 flex gap-2 border-b border-[#e2e5ed] dark:border-[#2e3347]">
+      <div className="mb-6 flex gap-2 border-b border-linea">
         <button
           type="button"
           onClick={() => setMainTab('reservas')}
           className={`h-12 min-h-[48px] border-b-2 px-4 text-[15px] font-semibold transition-colors ${
             mainTab === 'reservas'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Reservas
@@ -86,8 +86,8 @@ export default function ReservasPage() {
           onClick={() => setMainTab('lista')}
           className={`h-12 min-h-[48px] border-b-2 px-4 text-[15px] font-semibold transition-colors ${
             mainTab === 'lista'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Lista de espera

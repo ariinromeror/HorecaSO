@@ -20,16 +20,16 @@ export default function FIFOPage() {
 
   return (
     <div
-      className={`${PAGE_BG_FIFO} min-w-0 overflow-x-hidden text-[15px] text-[#111827] dark:text-[#e8eaf0]`}
+      className={`${PAGE_BG_FIFO} min-w-0 overflow-x-hidden text-[15px] text-tinta`}
     >
-      <div className="mb-6 flex gap-2 overflow-x-auto border-b border-[#e2e5ed] pb-px dark:border-[#2e3347]">
+      <div className="mb-6 flex gap-2 overflow-x-auto border-b border-linea pb-px">
         <button
           type="button"
           onClick={() => fifo.setMainTab('lotes')}
           className={`${TAB_BTN_FIFO} shrink-0 ${
             fifo.mainTab === 'lotes'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Lotes
@@ -39,8 +39,8 @@ export default function FIFOPage() {
           onClick={() => fifo.setMainTab('alertas')}
           className={`${TAB_BTN_FIFO} shrink-0 ${
             fifo.mainTab === 'alertas'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Alertas caducidad
@@ -50,8 +50,8 @@ export default function FIFOPage() {
           onClick={() => fifo.setMainTab('valoracion')}
           className={`${TAB_BTN_FIFO} shrink-0 ${
             fifo.mainTab === 'valoracion'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Valoración stock

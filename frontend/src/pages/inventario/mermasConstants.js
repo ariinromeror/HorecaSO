@@ -1,13 +1,13 @@
 export const INPUT_MERMAS =
-  'w-full min-w-0 max-w-full bg-[#f0f2f5] dark:bg-[#222536] border border-[#e2e5ed] dark:border-[#2e3347] rounded-lg px-4 py-3 text-[15px] text-[#111827] dark:text-[#e8eaf0] focus:outline-none focus:border-amber-500'
+  'w-full min-w-0 max-w-full bg-campo border border-linea rounded-lg px-4 py-3 text-[15px] text-tinta focus:outline-none focus:border-verde'
 export const TABLE_WRAP_MERMAS =
-  'bg-white dark:bg-[#1a1d27] border border-[#e2e5ed] dark:border-[#2e3347] rounded-xl overflow-hidden'
+  'bg-hoja border border-linea rounded-xl overflow-hidden'
 export const BTN_PRIMARY_MERMAS =
-  'h-12 px-6 bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
+  'h-12 px-6 bg-verde hover:bg-verde-fuerte text-white font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
 export const BTN_DANGER_MERMAS =
-  'h-12 px-6 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
+  'h-12 px-6 bg-rojo hover:bg-rojo-fuerte text-white font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
 export const BTN_SECONDARY_MERMAS =
-  'h-10 px-4 rounded-lg bg-[#f0f2f5] dark:bg-[#222536] border border-[#e2e5ed] dark:border-[#2e3347] text-[#111827] dark:text-[#e8eaf0] font-medium inline-flex items-center justify-center gap-2'
+  'h-10 px-4 rounded-lg bg-campo border border-linea text-tinta font-medium inline-flex items-center justify-center gap-2'
 
 export const ICON_MERMAS = { strokeWidth: 1.5, className: 'shrink-0' }
 
@@ -70,15 +70,15 @@ export function parseMotivoCategoria(motivoStr) {
 export function badgeMotivoClass(cat) {
   switch (cat) {
     case 'caducidad':
-      return 'bg-orange-500/10 text-orange-500'
+      return 'bg-aviso-fondo text-aviso'
     case 'rotura':
-      return 'bg-blue-500/10 text-blue-500'
+      return 'bg-info-fondo text-info'
     case 'error_cocina':
-      return 'bg-purple-500/10 text-purple-500'
+      return 'bg-info-fondo text-info'
     case 'sobrante':
-      return 'bg-gray-500/10 text-gray-500'
+      return 'bg-campo text-suave'
     default:
-      return 'bg-gray-500/10 text-gray-500'
+      return 'bg-campo text-suave'
   }
 }
 

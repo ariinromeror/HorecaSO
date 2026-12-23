@@ -58,9 +58,9 @@ export default function NominasPage() {
   }
 
   return (
-    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-[15px] text-tinta">
       {errorEmp ? (
-        <p className="mb-4 text-red-600 dark:text-red-400">{errorEmp}</p>
+        <p className="mb-4 text-rojo">{errorEmp}</p>
       ) : null}
 
       <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
@@ -100,7 +100,7 @@ export default function NominasPage() {
             />
           ) : (
             <div
-              className={`${NOMINAS_SURFACE} flex min-h-[280px] items-center justify-center p-8 text-center text-[15px] text-[#6b7280] dark:text-[#8b90a7]`}
+              className={`${NOMINAS_SURFACE} flex min-h-[280px] items-center justify-center p-8 text-center text-[15px] text-suave`}
             >
               Calcula una nómina para ver el desglose aquí
             </div>

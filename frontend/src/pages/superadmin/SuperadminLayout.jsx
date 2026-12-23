@@ -41,8 +41,8 @@ function NavItems({ onNavigate }) {
             className={[
               'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
               active
-                ? 'border-l-[3px] border-amber-500 bg-amber-500/10 pl-[9px] text-amber-500'
-                : 'border-l-[3px] border-transparent pl-3 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]',
+                ? 'border-l-[3px] border-verde bg-toque pl-[9px] text-verde'
+                : 'border-l-[3px] border-transparent pl-3 text-suave hover:bg-toque',
             ].join(' ')}
           >
             <Icon size={20} strokeWidth={1.5} className="shrink-0" />
@@ -71,28 +71,28 @@ function SidebarPanel({ onClose, mobile }) {
   return (
     <>
       {mobile ? (
-        <div className="relative flex items-center justify-between border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
+        <div className="relative flex items-center justify-between border-b border-linea p-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-xs font-medium uppercase tracking-wide text-suave">
               Panel Plataforma
             </p>
-            <p className="text-lg font-bold text-amber-500">HorecaSO</p>
+            <p className="text-lg font-bold text-verde">HorecaSO</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+            className="rounded-lg p-1 text-suave hover:bg-toque"
             aria-label="Cerrar menú"
           >
             <X size={22} strokeWidth={1.5} />
           </button>
         </div>
       ) : (
-        <div className="border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
-          <p className="text-xs font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+        <div className="border-b border-linea p-4">
+          <p className="text-xs font-medium uppercase tracking-wide text-suave">
             Panel Plataforma
           </p>
-          <p className="text-lg font-bold text-amber-500">HorecaSO</p>
+          <p className="text-lg font-bold text-verde">HorecaSO</p>
         </div>
       )}
 
@@ -100,19 +100,19 @@ function SidebarPanel({ onClose, mobile }) {
         <NavItems onNavigate={onClose} />
       </div>
 
-      <div className="shrink-0 space-y-1 border-t border-[#e2e5ed] p-3 dark:border-[#2e3347]">
+      <div className="shrink-0 space-y-1 border-t border-linea p-3">
         <div className="flex items-center gap-3 px-1 py-2">
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-sm font-bold text-amber-500"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-toque text-sm font-bold text-verde"
             aria-hidden
           >
             {inicial}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <p className="truncate text-sm font-medium text-tinta">
               {user?.nombre || 'Usuario'}
             </p>
-            <p className="truncate text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="truncate text-xs text-suave">
               {user?.rol || '—'}
             </p>
           </div>
@@ -120,7 +120,7 @@ function SidebarPanel({ onClose, mobile }) {
         <button
           type="button"
           onClick={toggleTheme}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#6b7280] transition-colors hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-suave transition-colors hover:bg-toque"
         >
           {isDark ? (
             <Sun size={20} strokeWidth={1.5} className="shrink-0" />
@@ -132,7 +132,7 @@ function SidebarPanel({ onClose, mobile }) {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-red-400 transition-colors hover:bg-red-500/10"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-rojo transition-colors hover:bg-rojo-fondo"
         >
           <LogOut size={20} strokeWidth={1.5} className="shrink-0" />
           <span>Cerrar sesión</span>
@@ -146,15 +146,15 @@ export default function SuperadminLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#f4f6f9] dark:bg-[#0f1117]">
-      <aside className="fixed left-0 top-0 z-40 hidden h-full w-56 flex-col border-r border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27] sm:w-64 md:flex">
+    <div className="flex h-screen overflow-hidden bg-fondo">
+      <aside className="fixed left-0 top-0 z-40 hidden h-full w-56 flex-col border-r border-linea bg-hoja sm:w-64 md:flex">
         <div className="flex h-full flex-col">
           <SidebarPanel mobile={false} />
         </div>
       </aside>
 
       <div
-        className="fixed inset-y-0 left-0 z-50 flex h-full w-56 flex-col border-r border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27] sm:w-64 md:hidden"
+        className="fixed inset-y-0 left-0 z-50 flex h-full w-56 flex-col border-r border-linea bg-hoja sm:w-64 md:hidden"
         style={{
           transform: drawerOpen ? 'translateX(0)' : 'translateX(-100%)',
           transition: 'transform 300ms ease',
@@ -166,38 +166,38 @@ export default function SuperadminLayout() {
       {drawerOpen ? (
         <div
           role="presentation"
-          className="fixed inset-0 z-40 bg-black/60 md:hidden"
+          className="fixed inset-0 z-40 bg-tinta/60 md:hidden"
           onClick={() => setDrawerOpen(false)}
           onKeyDown={(e) => e.key === 'Escape' && setDrawerOpen(false)}
         />
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden md:ml-64">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-[#e2e5ed] bg-white px-4 dark:border-[#2e3347] dark:bg-[#1a1d27] md:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-linea bg-hoja px-4 md:hidden">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="rounded-lg p-1 hover:bg-[#f0f2f5] dark:hover:bg-[#222536]"
+            className="rounded-lg p-1 hover:bg-toque"
             aria-label="Abrir menú"
           >
             <Menu
               size={22}
               strokeWidth={1.5}
-              className="text-[#6b7280] dark:text-[#8b90a7]"
+              className="text-suave"
             />
           </button>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+            <p className="truncate text-sm font-semibold text-tinta">
               Panel Plataforma
             </p>
           </div>
         </header>
 
-        <header className="hidden border-b border-[#e2e5ed] bg-white px-7 py-5 dark:border-[#2e3347] dark:bg-[#1a1d27] md:block">
-          <h1 className="text-xl font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <header className="hidden border-b border-linea bg-hoja px-7 py-5 md:block">
+          <h1 className="text-xl font-bold text-tinta">
             Panel Plataforma
           </h1>
-          <p className="mt-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mt-1 text-sm text-suave">
             Gestión de tenants y auditoría
           </p>
         </header>

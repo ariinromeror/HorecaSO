@@ -93,23 +93,23 @@ export default function NuevaFacturaModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 sm:items-center">
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e2e5ed] bg-white shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
-        <div className="flex items-center justify-between border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-tinta/60 p-4 sm:items-center">
+      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-linea bg-hoja shadow-xl">
+        <div className="flex items-center justify-between border-b border-linea p-4">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-tinta">
             <Building2 size={22} strokeWidth={1.5} />
             Nueva factura
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-[#f0f2f5] dark:hover:bg-[#222536]"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
           >
             <X size={20} strokeWidth={1.5} />
           </button>
         </div>
         <div className="space-y-3 p-4">
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Proveedor *
             <select
               value={proveedorId}
@@ -124,7 +124,7 @@ export default function NuevaFacturaModal({
               ))}
             </select>
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Nº factura
             <input
               value={numeroFactura}
@@ -132,7 +132,7 @@ export default function NuevaFacturaModal({
               className={`${INPUT_FACTURAS} mt-1`}
             />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Fecha *
             <input
               type="date"
@@ -141,7 +141,7 @@ export default function NuevaFacturaModal({
               className={`${INPUT_FACTURAS} mt-1`}
             />
           </label>
-          <label className="block text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <label className="block text-sm font-medium text-tinta">
             Fecha vencimiento
             <input
               type="date"
@@ -151,14 +151,14 @@ export default function NuevaFacturaModal({
             />
           </label>
 
-          <div className="border-t border-[#e2e5ed] pt-3 dark:border-[#2e3347]">
-            <p className="mb-2 text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+          <div className="border-t border-linea pt-3">
+            <p className="mb-2 text-sm font-semibold text-tinta">
               Líneas
             </p>
             {lineas.map((ln, i) => (
               <div
                 key={i}
-                className="mb-3 rounded-lg border border-[#e2e5ed] p-3 dark:border-[#2e3347]"
+                className="mb-3 rounded-lg border border-linea p-3"
               >
                 <select
                   value={ln.articulo_id}
@@ -202,7 +202,7 @@ export default function NuevaFacturaModal({
                   <button
                     type="button"
                     onClick={() => removeLinea(i)}
-                    className="mt-2 text-xs text-red-500"
+                    className="mt-2 text-xs text-rojo"
                   >
                     Eliminar línea
                   </button>
@@ -212,13 +212,13 @@ export default function NuevaFacturaModal({
             <button
               type="button"
               onClick={addLinea}
-              className="text-sm font-medium text-amber-600 dark:text-amber-400"
+              className="text-sm font-medium text-verde"
             >
               + Añadir línea
             </button>
           </div>
 
-          <p className="flex items-center gap-2 text-lg font-bold text-amber-500">
+          <p className="flex items-center gap-2 text-lg font-bold text-verde">
             <DollarSign size={22} strokeWidth={1.5} />
             Total: {formatEuro(totalCalc)}
           </p>

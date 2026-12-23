@@ -40,7 +40,7 @@ export default function RecetaDetalleModal({
       : null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
         className="absolute inset-0"
         role="presentation"
@@ -48,13 +48,13 @@ export default function RecetaDetalleModal({
         onKeyDown={(e) => e.key === 'Escape' && onClose()}
       />
       <div
-        className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]"
+        className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-linea bg-hoja p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-bold text-[#111827] dark:text-[#e8eaf0]">
+              <h2 className="text-xl font-bold text-tinta">
                 {recetaDetalle?.producto_nombre || 'Receta'}
               </h2>
               {recetaDetalle?.semaforo ? (
@@ -65,10 +65,10 @@ export default function RecetaDetalleModal({
                 </span>
               ) : null}
             </div>
-            <div className="mt-2 flex flex-wrap gap-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <div className="mt-2 flex flex-wrap gap-4 text-sm text-suave">
               <span>
                 Precio venta:{' '}
-                <strong className="text-[#111827] dark:text-[#e8eaf0]">
+                <strong className="text-tinta">
                   {recetaDetalle?.precio_venta != null
                     ? formatEuro(recetaDetalle.precio_venta)
                     : '—'}
@@ -76,7 +76,7 @@ export default function RecetaDetalleModal({
               </span>
               <span>
                 Coste total:{' '}
-                <strong className="text-[#111827] dark:text-[#e8eaf0]">
+                <strong className="text-tinta">
                   {formatEuro(
                     recetaDetalle?.coste_total ?? recetaDetalle?.coste
                   )}
@@ -85,7 +85,7 @@ export default function RecetaDetalleModal({
               {pvpSugeridoModal != null ? (
                 <span title="Según % coste/venta guardado en este navegador">
                   PVP sugerido ({pctRef}%):{' '}
-                  <strong className="text-[#111827] dark:text-[#e8eaf0]">
+                  <strong className="text-tinta">
                     {formatEuro(pvpSugeridoModal)}
                   </strong>
                 </span>
@@ -106,7 +106,7 @@ export default function RecetaDetalleModal({
               </span>
               <span>
                 Rendimiento:{' '}
-                <strong className="text-[#111827] dark:text-[#e8eaf0]">
+                <strong className="text-tinta">
                   {Number(recetaDetalle?.rendimiento) > 0
                     ? Number(recetaDetalle.rendimiento).toFixed(2)
                     : '—'}{' '}
@@ -117,7 +117,7 @@ export default function RecetaDetalleModal({
                 title="Coste total de ingredientes dividido entre el rendimiento de la receta."
               >
                 Coste estimado por ración:{' '}
-                <strong className="text-amber-600 dark:text-amber-400">
+                <strong className="text-verde">
                   {(() => {
                     const rd = Number(recetaDetalle?.rendimiento) || 0
                     const ct = Number(
@@ -134,7 +134,7 @@ export default function RecetaDetalleModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X size={22} strokeWidth={1.5} />
@@ -142,14 +142,14 @@ export default function RecetaDetalleModal({
         </div>
 
         {modalError ? (
-          <div className="mb-4 flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400">
+          <div className="mb-4 flex items-center gap-2 rounded-lg border border-rojo bg-rojo-fondo p-3 text-sm text-rojo">
             <AlertTriangle size={18} strokeWidth={1.5} />
             {modalError}
           </div>
         ) : null}
 
         {loadingDetalle ? (
-          <p className="text-[#6b7280] dark:text-[#8b90a7]">Cargando…</p>
+          <p className="text-suave">Cargando…</p>
         ) : recetaDetalle ? (
           <>
             <RecetaDetalleIngredientesSection
@@ -165,7 +165,7 @@ export default function RecetaDetalleModal({
 
             <div>
               <h4 className="mb-2 flex items-center gap-2 text-lg font-semibold">
-                <Edit size={20} strokeWidth={1.5} className="text-amber-500" />
+                <Edit size={20} strokeWidth={1.5} className="text-verde" />
                 Instrucciones
               </h4>
               <textarea

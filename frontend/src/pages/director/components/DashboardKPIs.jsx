@@ -43,21 +43,21 @@ export default function DashboardKPIs({ data, cierre }) {
 
   return (
     <div>
-      <p className="mb-6 text-sm capitalize text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="mb-6 text-sm capitalize text-suave">
         {fechaStr}
       </p>
 
       {alertas.length > 0 ? (
         <div
-          className="mb-6 flex items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4"
+          className="mb-6 flex items-center gap-3 rounded-xl border border-rojo bg-rojo-fondo p-4"
           role="alert"
         >
           <AlertTriangle
             size={20}
             strokeWidth={1.5}
-            className="flex-shrink-0 text-red-500"
+            className="flex-shrink-0 text-rojo"
           />
-          <p className="text-[15px] text-red-600 dark:text-red-400">
+          <p className="text-[15px] text-rojo">
             {alertas.length} artículos con stock bajo mínimo — revisar
             inventario
           </p>
@@ -92,12 +92,12 @@ export default function DashboardKPIs({ data, cierre }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:p-6 lg:col-span-2">
-          <h2 className="mb-4 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="rounded-xl border border-linea bg-hoja p-4 sm:p-6 lg:col-span-2">
+          <h2 className="mb-4 text-lg font-semibold text-tinta">
             Top productos hoy
           </h2>
           {topProductos.length === 0 ? (
-            <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-sm text-suave">
               Sin ventas hoy
             </p>
           ) : (
@@ -116,30 +116,30 @@ export default function DashboardKPIs({ data, cierre }) {
           )}
         </div>
 
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:p-6">
-          <h2 className="mb-4 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="rounded-xl border border-linea bg-hoja p-4 sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold text-tinta">
             Cierre del día
           </h2>
           {filasCierre.map(([label, valor]) => (
             <div
               key={label}
-              className="flex justify-between border-b border-[#e2e5ed] py-2 text-[15px] dark:border-[#2e3347]"
+              className="flex justify-between border-b border-linea py-2 text-[15px]"
             >
-              <span className="text-[#6b7280] dark:text-[#8b90a7]">
+              <span className="text-suave">
                 {label}
               </span>
-              <span className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+              <span className="font-medium text-tinta">
                 {fmtEuroNum(valor)}
               </span>
             </div>
           ))}
           <div className="flex justify-between pt-3 text-lg font-bold">
-            <span className="text-[#111827] dark:text-[#e8eaf0]">Total</span>
-            <span className="text-amber-500">
+            <span className="text-tinta">Total</span>
+            <span className="text-verde">
               {fmtEuroNum(cierre.total_ventas)}
             </span>
           </div>
-          <p className="mt-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mt-3 text-sm text-suave">
             {cierre.num_tickets} tickets · Ticket medio:{' '}
             {fmtEuroNum(cierre.ticket_medio)}
           </p>

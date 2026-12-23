@@ -1,16 +1,16 @@
 export const ROLES_ACCESO = ['admin', 'director', 'jefe_sala']
 
 export const INPUT =
-  'w-full min-w-0 max-w-full rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#0f1117] dark:text-[#e8eaf0]'
+  'w-full min-w-0 max-w-full rounded-lg border border-linea bg-fondo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
 export const SELECT = `${INPUT} appearance-none`
 export const TEXTAREA = `${INPUT} min-h-[100px] resize-y`
 export const SURFACE =
-  'rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja'
 export const BTN_PRIMARY =
-  'inline-flex h-12 min-h-[48px] items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-[15px] font-semibold text-black transition-colors hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-12 min-h-[48px] items-center justify-center gap-2 rounded-lg bg-verde px-4 text-[15px] font-semibold text-white transition-colors hover:bg-verde-fuerte disabled:opacity-40'
 export const BTN_SECONDARY =
-  'inline-flex h-12 min-h-[48px] items-center justify-center rounded-lg border border-[#e2e5ed] bg-white px-4 text-[15px] font-semibold text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0] disabled:opacity-40'
-export const PAGE_BG = 'min-h-full bg-[#f4f6f9] dark:bg-[#0f1117]'
+  'inline-flex h-12 min-h-[48px] items-center justify-center rounded-lg border border-linea bg-hoja px-4 text-[15px] font-semibold text-tinta disabled:opacity-40'
+export const PAGE_BG = 'min-h-full bg-fondo'
 
 export const ESTADOS_RESERVA = [
   { value: '', label: 'Todos' },
@@ -56,25 +56,25 @@ export function fechaApiToInput(fecha) {
 export function badgeReservaClass(estado) {
   const e = String(estado || '').toLowerCase()
   if (e === 'pendiente')
-    return 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+    return 'bg-aviso-fondo text-aviso'
   if (e === 'confirmada')
-    return 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+    return 'bg-info-fondo text-info'
   if (e === 'sentada')
-    return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+    return 'bg-toque text-verde'
   if (e === 'cancelada')
-    return 'bg-red-500/15 text-red-600 dark:text-red-400'
+    return 'bg-rojo-fondo text-rojo'
   if (e === 'no_show')
-    return 'bg-gray-500/15 text-gray-600 dark:text-gray-400'
-  return 'bg-gray-500/15 text-gray-600 dark:text-gray-400'
+    return 'bg-campo text-suave'
+  return 'bg-campo text-suave'
 }
 
 export function badgeListaClass(estado) {
   const e = String(estado || '').toLowerCase()
   if (e === 'esperando')
-    return 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+    return 'bg-aviso-fondo text-aviso'
   if (e === 'avisado')
-    return 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
-  return 'bg-gray-500/15 text-gray-600 dark:text-gray-400'
+    return 'bg-info-fondo text-info'
+  return 'bg-campo text-suave'
 }
 
 export function formatFechaCorta(iso) {

@@ -26,23 +26,23 @@ const ROLES_OPERATIVOS = [
 function rolBadgeClass(rol) {
   const map = {
     admin:
-      'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+      'bg-toque text-verde',
     director:
-      'bg-violet-500/15 text-violet-800 dark:text-violet-300',
+      'bg-info-fondo text-info',
     jefe_sala:
-      'bg-blue-500/15 text-blue-800 dark:text-blue-300',
+      'bg-info-fondo text-info',
     camarero:
-      'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+      'bg-toque text-verde',
     cocina:
-      'bg-orange-500/15 text-orange-800 dark:text-orange-300',
+      'bg-aviso-fondo text-aviso',
     barra:
-      'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300',
+      'bg-info-fondo text-info',
     almacen:
-      'bg-[#e5e7eb] text-[#374151] dark:bg-[#2e3347] dark:text-[#c4c9d4]',
+      'bg-linea text-tinta',
   }
   return (
     map[rol] ||
-    'bg-[#e5e7eb] text-[#374151] dark:bg-[#2e3347] dark:text-[#c4c9d4]'
+    'bg-linea text-tinta'
   )
 }
 
@@ -60,8 +60,8 @@ function apiErrorMessage(err) {
 }
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-[#e2e5ed] bg-[#f9fafb] px-3 py-2 text-sm text-[#111827] dark:border-[#2e3347] dark:bg-[#14161f] dark:text-[#e8eaf0]'
-const labelClass = 'text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]'
+  'mt-1 w-full rounded-lg border border-linea bg-campo px-3 py-2 text-sm text-tinta'
+const labelClass = 'text-xs font-medium text-suave'
 
 export default function UsuariosPage() {
   const { user } = useAuth()
@@ -133,7 +133,7 @@ export default function UsuariosPage() {
   return (
     <div>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="text-[15px] text-suave">
           Alta y edición de usuarios del mismo tenant
           {emailSuffix ? ` · login ${emailSuffix}` : ''}
         </p>
@@ -143,7 +143,7 @@ export default function UsuariosPage() {
             setFeedback(null)
             setModalCreate(true)
           }}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-medium text-[#111827] hover:bg-amber-400"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-verde px-4 text-sm font-medium text-white hover:bg-verde-fuerte"
         >
           <Plus size={18} strokeWidth={1.5} />
           Nuevo usuario
@@ -154,8 +154,8 @@ export default function UsuariosPage() {
         <div
           className={`mb-4 flex items-center gap-2 rounded-lg border px-4 py-2 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              : 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400'
+              ? 'border-verde bg-toque text-verde'
+              : 'border-rojo bg-rojo-fondo text-rojo'
           }`}
           role="status"
         >
@@ -170,7 +170,7 @@ export default function UsuariosPage() {
 
       {error ? (
         <div
-          className="mb-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-400"
+          className="mb-4 flex items-center gap-2 rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-sm text-rojo"
           role="alert"
         >
           <AlertTriangle size={18} strokeWidth={1.5} />
@@ -178,24 +178,24 @@ export default function UsuariosPage() {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="overflow-hidden rounded-xl border border-linea bg-hoja">
         <div className="overflow-x-auto">
           <table className="horeca-body-text w-full min-w-[720px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[#e2e5ed] bg-[#f9fafb] dark:border-[#2e3347] dark:bg-[#14161f]">
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+              <tr className="border-b border-linea bg-campo">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Nombre
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Email
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Rol
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Sala
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Activo
                 </th>
               </tr>
@@ -205,7 +205,7 @@ export default function UsuariosPage() {
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-4 py-8 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-4 py-8 text-center text-suave"
                   >
                     Cargando…
                   </td>
@@ -214,7 +214,7 @@ export default function UsuariosPage() {
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-4 py-8 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-4 py-8 text-center text-suave"
                   >
                     No hay usuarios
                   </td>
@@ -236,12 +236,12 @@ export default function UsuariosPage() {
                         setModalEdit(row)
                       }
                     }}
-                    className="cursor-pointer border-b border-[#e2e5ed] transition-colors last:border-0 hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:hover:bg-[#222536]"
+                    className="cursor-pointer border-b border-linea transition-colors last:border-0 hover:bg-toque"
                   >
-                    <td className="px-4 py-3 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                    <td className="px-4 py-3 font-medium text-tinta">
                       {row.nombre}
                     </td>
-                    <td className="px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="px-4 py-3 text-suave">
                       {row.email}
                     </td>
                     <td className="px-4 py-3">
@@ -251,7 +251,7 @@ export default function UsuariosPage() {
                         {rolLabel(row.rol)}
                       </span>
                     </td>
-                    <td className="max-w-[200px] truncate px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="max-w-[200px] truncate px-4 py-3 text-suave">
                       {row.outlet_id
                         ? outletLabelMap.get(row.outlet_id) || 'Sala asignada'
                         : '—'}
@@ -260,8 +260,8 @@ export default function UsuariosPage() {
                       <span
                         className={
                           row.activo
-                            ? 'inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400'
-                            : 'inline-flex rounded-full bg-[#e5e7eb] px-2.5 py-0.5 text-xs font-medium text-[#6b7280] dark:bg-[#2e3347] dark:text-[#8b90a7]'
+                            ? 'inline-flex rounded-full bg-toque px-2.5 py-0.5 text-xs font-medium text-verde'
+                            : 'inline-flex rounded-full bg-linea px-2.5 py-0.5 text-xs font-medium text-suave'
                         }
                       >
                         {row.activo ? 'Sí' : 'No'}
@@ -351,23 +351,23 @@ function UsuarioCreateModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-tinta/60 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-create-title"
     >
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-linea bg-hoja p-6 shadow-xl">
         <div className="mb-4 flex items-start justify-between gap-2">
           <h2
             id="modal-create-title"
-            className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]"
+            className="text-lg font-bold text-tinta"
           >
             Nuevo usuario
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+            className="rounded-lg p-1 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X size={22} strokeWidth={1.5} />
@@ -389,21 +389,21 @@ function UsuarioCreateModal({
             <label htmlFor="cu-email" className={labelClass}>
               Usuario de login
             </label>
-            <div className="mt-1 flex overflow-hidden rounded-lg border border-[#e2e5ed] dark:border-[#2e3347]">
+            <div className="mt-1 flex overflow-hidden rounded-lg border border-linea">
               <input
                 id="cu-email"
                 value={localpart}
                 onChange={(e) => setLocalpart(e.target.value)}
-                className="min-w-0 flex-1 bg-[#f9fafb] px-3 py-2 text-sm text-[#111827] focus:outline-none dark:bg-[#14161f] dark:text-[#e8eaf0]"
+                className="min-w-0 flex-1 bg-campo px-3 py-2 text-sm text-tinta focus:outline-none"
                 placeholder="empleado"
                 autoComplete="off"
               />
-              <span className="flex items-center bg-[#f0f2f5] px-3 text-sm text-[#6b7280] dark:bg-[#222536] dark:text-[#8b90a7]">
+              <span className="flex items-center bg-campo px-3 text-sm text-suave">
                 {emailSuffix || '@…'}
               </span>
             </div>
             {!emailSuffix ? (
-              <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+              <p className="mt-1 text-xs text-aviso">
                 Sin slug del local: vuelve a iniciar sesión o revisa el tenant.
               </p>
             ) : null}
@@ -462,7 +462,7 @@ function UsuarioCreateModal({
               type="button"
               disabled={submitting}
               onClick={onClose}
-              className="rounded-lg border border-[#e2e5ed] px-4 py-2 text-sm font-medium text-[#374151] hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:text-[#c4c9d4] dark:hover:bg-[#222536]"
+              className="rounded-lg border border-linea px-4 py-2 text-sm font-medium text-tinta hover:bg-toque"
             >
               Cancelar
             </button>
@@ -470,7 +470,7 @@ function UsuarioCreateModal({
               type="button"
               disabled={submitting || !emailSuffix}
               onClick={handleCreate}
-              className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-[#111827] hover:bg-amber-400 disabled:opacity-50"
+              className="rounded-lg bg-verde px-4 py-2 text-sm font-medium text-white hover:bg-verde-fuerte disabled:opacity-50"
             >
               {submitting ? 'Guardando…' : 'Crear'}
             </button>
@@ -499,23 +499,23 @@ function UsuarioEditModal({ userRow, outletOptions, submitting, onClose, onSubmi
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-tinta/60 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-edit-title"
     >
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-linea bg-hoja p-6 shadow-xl">
         <div className="mb-4 flex items-start justify-between gap-2">
           <h2
             id="modal-edit-title"
-            className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]"
+            className="text-lg font-bold text-tinta"
           >
             Editar usuario
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+            className="rounded-lg p-1 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X size={22} strokeWidth={1.5} />
@@ -524,10 +524,10 @@ function UsuarioEditModal({ userRow, outletOptions, submitting, onClose, onSubmi
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
             <span className={labelClass}>Email</span>
-            <p className="mt-1 text-sm text-[#111827] dark:text-[#e8eaf0]">
+            <p className="mt-1 text-sm text-tinta">
               {userRow.email}
             </p>
-            <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-1 text-xs text-suave">
               El email no se puede cambiar desde aquí
             </p>
           </div>
@@ -578,8 +578,8 @@ function UsuarioEditModal({ userRow, outletOptions, submitting, onClose, onSubmi
               ))}
             </select>
           </div>
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-[#e2e5ed] px-3 py-3 dark:border-[#2e3347]">
-            <span className="text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-linea px-3 py-3">
+            <span className="text-sm font-medium text-tinta">
               Usuario activo
             </span>
             <button
@@ -589,12 +589,12 @@ function UsuarioEditModal({ userRow, outletOptions, submitting, onClose, onSubmi
               onClick={() => setActivo((a) => !a)}
               className={[
                 'relative h-7 w-12 shrink-0 rounded-full transition-colors',
-                activo ? 'bg-amber-500' : 'bg-[#d1d5db] dark:bg-[#3b4154]',
+                activo ? 'bg-verde' : 'bg-linea',
               ].join(' ')}
             >
               <span
                 className={[
-                  'absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform',
+                  'absolute top-0.5 h-6 w-6 rounded-full bg-hoja shadow transition-transform',
                   activo ? 'left-5' : 'left-0.5',
                 ].join(' ')}
               />
@@ -605,14 +605,14 @@ function UsuarioEditModal({ userRow, outletOptions, submitting, onClose, onSubmi
               type="button"
               disabled={submitting}
               onClick={onClose}
-              className="rounded-lg border border-[#e2e5ed] px-4 py-2 text-sm font-medium text-[#374151] hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:text-[#c4c9d4] dark:hover:bg-[#222536]"
+              className="rounded-lg border border-linea px-4 py-2 text-sm font-medium text-tinta hover:bg-toque"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-[#111827] hover:bg-amber-400 disabled:opacity-50"
+              className="rounded-lg bg-verde px-4 py-2 text-sm font-medium text-white hover:bg-verde-fuerte disabled:opacity-50"
             >
               {submitting ? 'Guardando…' : 'Guardar'}
             </button>

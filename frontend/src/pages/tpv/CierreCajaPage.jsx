@@ -123,15 +123,15 @@ export default function CierreCajaPage() {
     <div>
       <CierreCajaPrintView data={data} tenantNombre={tenantNombre} />
 
-      <header className="mb-6 flex flex-wrap items-center gap-3 border-b border-[#e2e5ed] pb-4 dark:border-[#2e3347]">
-        <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+      <header className="mb-6 flex flex-wrap items-center gap-3 border-b border-linea pb-4">
+        <p className="text-[15px] text-suave">
           {fmtFecha(data?.fecha)} · {tenantNombre}
         </p>
         <button
           type="button"
           onClick={loadPreview}
           disabled={loading}
-          className="ml-auto flex h-12 items-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0] disabled:opacity-40"
+          className="ml-auto flex h-12 items-center gap-2 rounded-lg border border-linea bg-campo px-4 text-[15px] text-tinta disabled:opacity-40"
         >
           <RefreshCw size={18} strokeWidth={1.5} aria-hidden />
           Actualizar
@@ -140,7 +140,7 @@ export default function CierreCajaPage() {
 
       {error ? (
         <div
-          className="mb-4 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2 text-[15px] text-red-600 dark:text-red-400"
+          className="mb-4 rounded-lg border border-rojo bg-rojo-fondo px-4 py-2 text-[15px] text-rojo"
           role="alert"
         >
           {error}
@@ -149,7 +149,7 @@ export default function CierreCajaPage() {
 
       {feedback ? (
         <div
-          className="mb-4 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-[15px] text-emerald-600 dark:text-emerald-400"
+          className="mb-4 rounded-lg border border-verde bg-toque px-4 py-2 text-[15px] text-verde"
           role="status"
         >
           {feedback}
@@ -157,12 +157,12 @@ export default function CierreCajaPage() {
       ) : null}
 
       {data?.ya_cerrado ? (
-        <div className="mb-4 flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-[15px] text-emerald-600 dark:text-emerald-400">
+        <div className="mb-4 flex items-center gap-2 rounded-lg border border-verde bg-toque px-4 py-3 text-[15px] text-verde">
           <Lock size={18} strokeWidth={1.5} aria-hidden />
           Caja cerrada por {data.cerrado_por_nombre || '—'}
         </div>
       ) : (
-        <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-[15px] text-amber-800 dark:text-amber-200">
+        <div className="mb-4 rounded-lg border border-aviso bg-aviso-fondo px-4 py-3 text-[15px] text-aviso">
           Pendiente de cierre · Cerrado por (al imprimir/cerrar):{' '}
           {data?.cerrado_por_nombre || user?.nombre || '—'}
         </div>
@@ -172,38 +172,38 @@ export default function CierreCajaPage() {
         {METODOS.map(({ key, label }) => (
           <div
             key={key}
-            className="rounded-xl border border-[#e2e5ed] bg-white p-4 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]"
+            className="rounded-xl border border-linea bg-hoja p-4 shadow-sm"
           >
-            <p className="text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-xs text-suave">
               {label}
             </p>
-            <p className="mt-1 text-xl font-bold text-amber-500">
+            <p className="mt-1 text-xl font-bold text-verde">
               {fmtEuro(data?.[key])}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="mb-6 rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="mb-6 rounded-xl border border-linea bg-hoja p-6 shadow-sm">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-[15px] text-suave">
               Total ventas
             </p>
-            <p className="text-3xl font-bold text-[#111827] dark:text-[#e8eaf0]">
+            <p className="text-3xl font-bold text-tinta">
               {fmtEuro(data?.total_ventas)}
             </p>
           </div>
-          <div className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+          <div className="text-[15px] text-suave">
             <p>
               Tickets:{' '}
-              <span className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+              <span className="font-semibold text-tinta">
                 {data?.num_tickets ?? 0}
               </span>
             </p>
             <p>
               Ticket medio:{' '}
-              <span className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+              <span className="font-semibold text-tinta">
                 {fmtEuro(data?.ticket_medio)}
               </span>
             </p>
@@ -216,7 +216,7 @@ export default function CierreCajaPage() {
           type="button"
           onClick={handleCerrar}
           disabled={cerrando || data?.ya_cerrado}
-          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-amber-500 px-6 font-semibold text-black transition-colors hover:bg-amber-600 disabled:opacity-40"
+          className="flex h-12 sm:flex-1 items-center justify-center gap-2 rounded-lg bg-verde px-6 font-semibold text-white transition-colors hover:bg-verde-fuerte disabled:opacity-40"
         >
           <Lock size={20} strokeWidth={1.5} aria-hidden />
           {cerrando
@@ -229,7 +229,7 @@ export default function CierreCajaPage() {
           type="button"
           onClick={handleImprimir}
           disabled={imprimiendo || !data}
-          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-6 font-semibold text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0] disabled:opacity-40"
+          className="flex h-12 sm:flex-1 items-center justify-center gap-2 rounded-lg border border-linea bg-campo px-6 font-semibold text-tinta disabled:opacity-40"
         >
           <Printer size={20} strokeWidth={1.5} aria-hidden />
           {imprimiendo ? 'Imprimiendo…' : 'Imprimir ticket'}

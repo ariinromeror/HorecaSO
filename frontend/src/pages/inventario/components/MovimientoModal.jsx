@@ -19,7 +19,7 @@ export default function MovimientoModal({
   if (!modalMovimiento) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
         className={`max-h-[90vh] w-full max-w-md overflow-y-auto p-6 ${CARD_BASE}`}
         role="dialog"
@@ -28,28 +28,28 @@ export default function MovimientoModal({
         <div className="mb-4 flex items-center justify-between">
           <h2
             id="modal-mov-title"
-            className="text-lg font-bold text-[#111827] dark:text-[#f5f5f5]"
+            className="text-lg font-bold text-tinta"
           >
             Movimiento de stock
           </h2>
           <button
             type="button"
             onClick={() => setModalMovimiento(false)}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-black/5 dark:hover:bg-white/5"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X {...ICON_PROPS} className="h-5 w-5" />
           </button>
         </div>
-        <p className="mb-4 text-sm text-[#6b7280] dark:text-[#9ca3af]">
+        <p className="mb-4 text-sm text-suave">
           Artículo:{' '}
-          <span className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+          <span className="font-semibold text-tinta">
             {modalMovimiento.articulo.nombre}
           </span>
         </p>
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Tipo
             </label>
             <select
@@ -67,7 +67,7 @@ export default function MovimientoModal({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               {formMovimiento.tipo === 'ajuste'
                 ? 'Cantidad real (recuento) *'
                 : 'Cantidad *'}
@@ -86,21 +86,21 @@ export default function MovimientoModal({
               className={INPUT}
             />
             {formMovimiento.tipo === 'ajuste' ? (
-              <p className="mt-1 text-sm text-[#6b7280] dark:text-[#9ca3af]">
+              <p className="mt-1 text-sm text-suave">
                 Se registra la diferencia con el stock. Si falta, se consume
                 FIFO; si sobra, se crea un lote.
               </p>
             ) : null}
             {formMovimiento.tipo === 'salida' ||
             formMovimiento.tipo === 'merma' ? (
-              <p className="mt-1 text-sm text-[#6b7280] dark:text-[#9ca3af]">
+              <p className="mt-1 text-sm text-suave">
                 Se descuenta por FIFO (el lote que caduca antes). Sin stock
                 suficiente no se registra.
               </p>
             ) : null}
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Motivo
             </label>
             <input
@@ -114,7 +114,7 @@ export default function MovimientoModal({
           {formMovimiento.tipo === 'entrada' ? (
             <>
               <div>
-                <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+                <label className="mb-1 block text-sm font-medium text-tinta">
                   Actualizar coste unitario (opcional)
                 </label>
                 <input
@@ -132,7 +132,7 @@ export default function MovimientoModal({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+                <label className="mb-1 block text-sm font-medium text-tinta">
                   Caducidad (opcional)
                 </label>
                 <input
@@ -148,7 +148,7 @@ export default function MovimientoModal({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+                <label className="mb-1 block text-sm font-medium text-tinta">
                   Número de lote (opcional)
                 </label>
                 <input

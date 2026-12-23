@@ -59,15 +59,15 @@ export default function TenantsListPage() {
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Building2
-            className="text-amber-500"
+            className="text-verde"
             size={28}
             strokeWidth={1.5}
           />
           <div>
-            <h2 className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+            <h2 className="text-lg font-bold text-tinta">
               Tenants
             </h2>
-            <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-sm text-suave">
               {data.total != null ? `${data.total} registros` : ''}
             </p>
           </div>
@@ -78,7 +78,7 @@ export default function TenantsListPage() {
             setFeedback(null)
             setShowCreate(true)
           }}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-semibold text-black hover:bg-amber-600"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-verde px-5 text-sm font-semibold text-white hover:bg-verde-fuerte"
         >
           <Plus size={18} strokeWidth={1.5} />
           Crear local
@@ -86,14 +86,14 @@ export default function TenantsListPage() {
       </div>
 
       {feedback ? (
-        <div className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400">
+        <div className="mb-4 rounded-lg border border-verde bg-toque px-4 py-3 text-sm text-verde">
           {feedback}
         </div>
       ) : null}
 
       {error ? (
         <div
-          className="mb-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-400"
+          className="mb-4 flex items-center gap-2 rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-sm text-rojo"
           role="alert"
         >
           <AlertTriangle size={18} strokeWidth={1.5} />
@@ -101,27 +101,27 @@ export default function TenantsListPage() {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="overflow-hidden rounded-xl border border-linea bg-hoja">
         <div className="overflow-x-auto">
           <table className="horeca-body-text w-full min-w-[720px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[#e2e5ed] bg-[#f9fafb] dark:border-[#2e3347] dark:bg-[#14161f]">
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+              <tr className="border-b border-linea bg-campo">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Nombre
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Slug
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   NIF
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Plan
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Activo
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Alta
                 </th>
               </tr>
@@ -131,7 +131,7 @@ export default function TenantsListPage() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-4 py-8 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-4 py-8 text-center text-suave"
                   >
                     Cargando…
                   </td>
@@ -140,7 +140,7 @@ export default function TenantsListPage() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-4 py-8 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-4 py-8 text-center text-suave"
                   >
                     No hay tenants
                   </td>
@@ -158,32 +158,32 @@ export default function TenantsListPage() {
                         navigate(`/superadmin/tenants/${row.id}`)
                       }
                     }}
-                    className="cursor-pointer border-b border-[#e2e5ed] transition-colors last:border-0 hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:hover:bg-[#222536]"
+                    className="cursor-pointer border-b border-linea transition-colors last:border-0 hover:bg-toque"
                   >
-                    <td className="px-4 py-3 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                    <td className="px-4 py-3 font-medium text-tinta">
                       {row.nombre}
                     </td>
-                    <td className="px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="px-4 py-3 text-suave">
                       {row.email_slug ? `@${row.email_slug}.com` : '—'}
                     </td>
-                    <td className="px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="px-4 py-3 text-suave">
                       {row.nif || '—'}
                     </td>
-                    <td className="px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="px-4 py-3 text-suave">
                       {row.plan || '—'}
                     </td>
                     <td className="px-4 py-3">
                       <span
                         className={
                           row.activo
-                            ? 'inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400'
-                            : 'inline-flex rounded-full bg-[#e5e7eb] px-2.5 py-0.5 text-xs font-medium text-[#6b7280] dark:bg-[#2e3347] dark:text-[#8b90a7]'
+                            ? 'inline-flex rounded-full bg-toque px-2.5 py-0.5 text-xs font-medium text-verde'
+                            : 'inline-flex rounded-full bg-linea px-2.5 py-0.5 text-xs font-medium text-suave'
                         }
                       >
                         {row.activo ? 'Activo' : 'Inactivo'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="px-4 py-3 text-suave">
                       {formatDate(row.created_at)}
                     </td>
                   </tr>
@@ -194,8 +194,8 @@ export default function TenantsListPage() {
         </div>
 
         {!loading && data.items.length > 0 ? (
-          <div className="flex flex-col items-stretch justify-between gap-3 border-t border-[#e2e5ed] px-4 py-3 dark:border-[#2e3347] sm:flex-row sm:items-center">
-            <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <div className="flex flex-col items-stretch justify-between gap-3 border-t border-linea px-4 py-3 sm:flex-row sm:items-center">
+            <p className="text-sm text-suave">
               Página {page} de {totalPages}
             </p>
             <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export default function TenantsListPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2e5ed] px-3 py-1.5 text-sm font-medium text-[#374151] transition-colors enabled:hover:bg-[#f4f6f9] disabled:opacity-40 dark:border-[#2e3347] dark:text-[#c4c9d4] dark:enabled:hover:bg-[#222536]"
+                className="inline-flex items-center gap-1 rounded-lg border border-linea px-3 py-1.5 text-sm font-medium text-tinta transition-colors enabled:hover:bg-toque disabled:opacity-40"
               >
                 <ChevronLeft size={18} strokeWidth={1.5} />
                 Anterior
@@ -212,7 +212,7 @@ export default function TenantsListPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2e5ed] px-3 py-1.5 text-sm font-medium text-[#374151] transition-colors enabled:hover:bg-[#f4f6f9] disabled:opacity-40 dark:border-[#2e3347] dark:text-[#c4c9d4] dark:enabled:hover:bg-[#222536]"
+                className="inline-flex items-center gap-1 rounded-lg border border-linea px-3 py-1.5 text-sm font-medium text-tinta transition-colors enabled:hover:bg-toque disabled:opacity-40"
               >
                 Siguiente
                 <ChevronRight size={18} strokeWidth={1.5} />

@@ -21,13 +21,13 @@ export default function VentaLivePage() {
 
   return (
     <div>
-      <header className="mb-6 flex flex-wrap items-center gap-3 border-b border-[#e2e5ed] pb-4 dark:border-[#2e3347]">
-        <div className="ml-auto flex items-center gap-2 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+      <header className="mb-6 flex flex-wrap items-center gap-3 border-b border-linea pb-4">
+        <div className="ml-auto flex items-center gap-2 text-[15px] text-suave">
           <span
             className={`h-2.5 w-2.5 shrink-0 rounded-full ${
               v.isRefreshing
-                ? 'animate-pulse bg-emerald-500'
-                : 'bg-[#9ca3af] dark:bg-[#5a5f7a]'
+                ? 'animate-pulse bg-verde'
+                : 'bg-suave'
             }`}
             aria-hidden
           />
@@ -39,7 +39,7 @@ export default function VentaLivePage() {
 
       {v.error ? (
         <div
-          className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-[15px] text-amber-800 dark:text-amber-200"
+          className="mb-4 rounded-lg border border-aviso bg-aviso-fondo px-4 py-2 text-[15px] text-aviso"
           role="status"
         >
           {v.error}

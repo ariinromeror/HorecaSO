@@ -102,15 +102,15 @@ export default function LoginPage() {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] placeholder-[#9ca3af] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0] dark:placeholder-[#5a5f7a]'
+    'w-full rounded-lg border border-linea bg-campo px-4 py-3 text-[15px] text-tinta placeholder-suave focus:border-verde focus:outline-none'
 
   const anyLoading = loading || demoLoading !== null
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f4f6f9] dark:bg-[#0f1117]">
+      <div className="flex min-h-screen items-center justify-center bg-fondo">
         <Loader2
-          className="h-10 w-10 animate-spin text-amber-500"
+          className="h-10 w-10 animate-spin text-verde"
           strokeWidth={1.5}
           aria-label="Cargando sesión"
         />
@@ -119,45 +119,45 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f4f6f9] p-4 dark:bg-[#0f1117]">
+    <div className="flex min-h-screen items-center justify-center bg-fondo p-4">
       <button
         type="button"
         onClick={toggleTheme}
-        className="fixed right-4 top-[calc(1rem+env(safe-area-inset-top))] rounded-lg border border-[#e2e5ed] bg-white p-2 dark:border-[#2e3347] dark:bg-[#1a1d27]"
+        className="fixed right-4 top-[calc(1rem+env(safe-area-inset-top))] rounded-lg border border-linea bg-hoja p-2"
         aria-label={isDark ? 'Modo diurno' : 'Modo nocturno'}
       >
         {isDark ? (
           <Sun
             size={20}
             strokeWidth={1.5}
-            className="text-[#6b7280] dark:text-[#8b90a7]"
+            className="text-suave"
           />
         ) : (
           <Moon
             size={20}
             strokeWidth={1.5}
-            className="text-[#6b7280] dark:text-[#8b90a7]"
+            className="text-suave"
           />
         )}
       </button>
 
-      <div className="w-full max-w-sm rounded-xl border border-[#e2e5ed] bg-white p-8 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="w-full max-w-sm rounded-xl border border-linea bg-hoja p-8 shadow-sm">
         <img
           src="/logo.png"
           alt="Logo HorecaSO"
           className="mx-auto mb-4 h-20 w-20 rounded-full shadow-md"
         />
-        <h1 className="text-center text-3xl font-bold text-amber-500">
+        <h1 className="text-center text-3xl font-bold text-verde">
           HorecaSO
         </h1>
-        <p className="mb-8 text-center text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-8 text-center text-sm text-suave">
           ERP de Hostelería
         </p>
 
         <div className="mb-4">
           <label
             htmlFor="login-email"
-            className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]"
+            className="mb-1.5 block text-sm font-medium text-suave"
           >
             Email
           </label>
@@ -175,7 +175,7 @@ export default function LoginPage() {
         <div className="mb-6">
           <label
             htmlFor="login-password"
-            className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]"
+            className="mb-1.5 block text-sm font-medium text-suave"
           >
             Contraseña
           </label>
@@ -192,7 +192,7 @@ export default function LoginPage() {
 
         {error ? (
           <div
-            className="mb-4 flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-500"
+            className="mb-4 flex items-center gap-2 rounded-lg border border-rojo bg-rojo-fondo p-3 text-sm text-rojo"
             role="alert"
           >
             <AlertTriangle size={16} strokeWidth={1.5} className="shrink-0" />
@@ -204,7 +204,7 @@ export default function LoginPage() {
           type="button"
           onClick={handleEntrar}
           disabled={anyLoading}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-amber-500 font-semibold text-black transition-colors hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-70"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-verde font-semibold text-white transition-colors hover:bg-verde-fuerte disabled:cursor-not-allowed disabled:opacity-70"
         >
           {loading ? (
             <>
@@ -223,25 +223,25 @@ export default function LoginPage() {
         {DEMO_ACCOUNTS.length > 0 ? (
           <>
             <div className="my-6 flex items-center gap-3">
-              <div className="h-px flex-1 bg-[#e2e5ed] dark:bg-[#2e3347]" />
-              <span className="text-xs uppercase tracking-wide text-[#9ca3af] dark:text-[#5a5f7a]">
+              <div className="h-px flex-1 bg-linea" />
+              <span className="text-xs uppercase tracking-wide text-suave">
                 o
               </span>
-              <div className="h-px flex-1 bg-[#e2e5ed] dark:bg-[#2e3347]" />
+              <div className="h-px flex-1 bg-linea" />
             </div>
 
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 dark:bg-amber-500/10">
+            <div className="rounded-xl border border-verde bg-toque p-4">
               <div className="mb-3 flex items-center justify-center gap-2">
                 <BriefcaseBusiness
                   size={16}
                   strokeWidth={1.5}
-                  className="text-amber-500"
+                  className="text-verde"
                 />
-                <span className="text-sm font-semibold text-amber-600 dark:text-amber-400">
+                <span className="text-sm font-semibold text-verde">
                   Acceso de demostración
                 </span>
               </div>
-              <p className="mb-3 text-center text-xs text-[#6b7280] dark:text-[#8b90a8]">
+              <p className="mb-3 text-center text-xs text-suave">
                 Datos ficticios. Si el servidor estaba dormido, la primera entrada puede tardar hasta un minuto.
               </p>
               <div className="flex flex-col gap-2">
@@ -251,20 +251,20 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => handleDemoLogin(account)}
                     disabled={anyLoading}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] text-[15px] font-medium text-[#111827] transition-colors hover:border-amber-500 hover:bg-amber-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-linea bg-campo text-[15px] font-medium text-tinta transition-colors hover:border-verde-fuerte hover:bg-toque disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {demoLoading === account.rol ? (
                       <Loader2
                         size={18}
                         strokeWidth={2}
-                        className="shrink-0 animate-spin text-amber-500"
+                        className="shrink-0 animate-spin text-verde"
                         aria-hidden
                       />
                     ) : (
                       <account.Icon
                         size={18}
                         strokeWidth={1.5}
-                        className="shrink-0 text-amber-500"
+                        className="shrink-0 text-verde"
                       />
                     )}
                     <span>{account.label}</span>
@@ -278,7 +278,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={() => setShowProjectModal(true)}
-          className="mt-4 flex h-12 w-full items-center justify-center rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] text-[15px] font-medium text-[#111827] transition-colors hover:border-amber-500 hover:bg-amber-500/10 dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+          className="mt-4 flex h-12 w-full items-center justify-center rounded-lg border border-linea bg-campo text-[15px] font-medium text-tinta transition-colors hover:border-verde-fuerte hover:bg-toque"
         >
           Ver más sobre este proyecto
         </button>

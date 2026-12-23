@@ -30,26 +30,26 @@ export default function ReportesFiscal() {
 
   return (
     <div className="space-y-4">
-      <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="text-[15px] text-suave">
         Resumen trimestral para gestoría (Modelo 303 light): bases y cuotas de
         IVA de ventas.
       </p>
       <div className="flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <label className="flex flex-col gap-1 text-sm text-suave">
           Año
           <input
             type="number"
             value={anio}
             onChange={(e) => setAnio(e.target.value)}
-            className="h-12 w-28 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+            className="h-12 w-28 rounded-lg border border-linea bg-campo px-3 text-[15px] text-tinta"
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <label className="flex flex-col gap-1 text-sm text-suave">
           Trimestre
           <select
             value={trimestre}
             onChange={(e) => setTrimestre(e.target.value)}
-            className="h-12 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+            className="h-12 rounded-lg border border-linea bg-campo px-3 text-[15px] text-tinta"
           >
             <option value="1">T1</option>
             <option value="2">T2</option>
@@ -61,28 +61,28 @@ export default function ReportesFiscal() {
           type="button"
           disabled={loading}
           onClick={cargar}
-          className="h-12 rounded-lg bg-amber-500 px-6 font-semibold text-black disabled:opacity-40"
+          className="h-12 rounded-lg bg-verde px-6 font-semibold text-white disabled:opacity-40"
         >
           {loading ? 'Cargando…' : 'Consultar'}
         </button>
       </div>
       {error ? (
-        <p className="text-sm text-red-500" role="alert">
+        <p className="text-sm text-rojo" role="alert">
           {error}
         </p>
       ) : null}
       {data ? (
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27]">
-          <p className="text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="rounded-xl border border-linea bg-hoja p-4">
+          <p className="text-[15px] font-semibold text-tinta">
             {data.periodo?.desde} → {data.periodo?.hasta}
           </p>
-          <p className="mt-2 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+          <p className="mt-2 text-[15px] text-tinta">
             Base total: {Number(data.ventas?.base_imponible_total || 0).toFixed(2)} €
           </p>
-          <p className="text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+          <p className="text-[15px] text-tinta">
             Cuota IVA total: {Number(data.ventas?.cuota_iva_total || 0).toFixed(2)} €
           </p>
-          <ul className="mt-3 space-y-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <ul className="mt-3 space-y-1 text-sm text-suave">
             {(data.ventas?.desglose_iva || []).map((d) => (
               <li key={d.iva_porcentaje}>
                 IVA {d.iva_porcentaje}% — base {Number(d.base_imponible).toFixed(2)} € /
@@ -90,7 +90,7 @@ export default function ReportesFiscal() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mt-3 text-sm text-suave">
             Compras (facturas): {data.compras?.num_facturas || 0} · total{' '}
             {Number(data.compras?.total_facturas || 0).toFixed(2)} €
           </p>

@@ -34,8 +34,8 @@ function LanguageToggle({ lang, onChange }) {
         onClick={() => onChange('es')}
         className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
           lang === 'es'
-            ? 'bg-amber-500 text-black'
-            : 'bg-[#f0f2f5] text-[#6b7280] hover:bg-[#e8eaef] dark:bg-[#222536] dark:text-[#8b90a7] dark:hover:bg-[#2a2d3f]'
+            ? 'bg-verde text-white'
+            : 'bg-campo text-suave hover:bg-toque'
         }`}
       >
         Español
@@ -45,8 +45,8 @@ function LanguageToggle({ lang, onChange }) {
         onClick={() => onChange('en')}
         className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
           lang === 'en'
-            ? 'bg-amber-500 text-black'
-            : 'bg-[#f0f2f5] text-[#6b7280] hover:bg-[#e8eaef] dark:bg-[#222536] dark:text-[#8b90a7] dark:hover:bg-[#2a2d3f]'
+            ? 'bg-verde text-white'
+            : 'bg-campo text-suave hover:bg-toque'
         }`}
       >
         English
@@ -61,22 +61,22 @@ function SobreTab({ content, lang }) {
   return (
     <div className="space-y-6">
       <div>
-        <h4 className="mb-2 text-sm font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h4 className="mb-2 text-sm font-bold text-tinta">
           {sobre.resumenTitulo}
         </h4>
-        <p className="text-[15px] leading-relaxed text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="text-[15px] leading-relaxed text-suave">
           {sobre.resumen}
         </p>
       </div>
 
       <div>
-        <h4 className="mb-2 text-sm font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h4 className="mb-2 text-sm font-bold text-tinta">
           {sobre.puntosTitulo}
         </h4>
-        <ul className="space-y-1.5 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <ul className="space-y-1.5 text-[15px] text-suave">
           {sobre.puntosClave.map((item) => (
             <li key={item} className="flex gap-2">
-              <span className="text-amber-500">•</span>
+              <span className="text-verde">•</span>
               <span>{item}</span>
             </li>
           ))}
@@ -84,19 +84,19 @@ function SobreTab({ content, lang }) {
       </div>
 
       <div>
-        <h4 className="mb-2 text-sm font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h4 className="mb-2 text-sm font-bold text-tinta">
           {sobre.modulosTitulo}
         </h4>
         <div className="space-y-2 text-[15px]">
           {sobre.modulosPorRol.map((modulo) => (
             <div
               key={modulo.rol}
-              className="border-l-2 border-amber-500/40 pl-3"
+              className="border-l-2 border-verde pl-3"
             >
-              <span className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+              <span className="font-semibold text-tinta">
                 {modulo.rol}:
               </span>
-              <span className="ml-1 text-[#6b7280] dark:text-[#8b90a7]">
+              <span className="ml-1 text-suave">
                 {modulo.features}
               </span>
             </div>
@@ -104,20 +104,20 @@ function SobreTab({ content, lang }) {
         </div>
       </div>
 
-      <div className="border-t border-[#e2e5ed] pt-4 dark:border-[#2e3347]">
-        <h4 className="mb-2 text-sm font-bold text-[#111827] dark:text-[#e8eaf0]">
+      <div className="border-t border-linea pt-4">
+        <h4 className="mb-2 text-sm font-bold text-tinta">
           {sobre.desarrolladorTitulo}
         </h4>
-        <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <p className="font-semibold text-tinta">
           {DESARROLLADOR.nombre}
         </p>
-        <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="text-sm text-suave">
           {lang === 'es' ? DESARROLLADOR.rol : DESARROLLADOR.rolEn}
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
           <a
             href={`mailto:${DESARROLLADOR.email}`}
-            className="flex items-center gap-1.5 text-sm text-amber-500 hover:underline"
+            className="flex items-center gap-1.5 text-sm text-verde hover:underline"
           >
             <Mail size={14} strokeWidth={1.5} />
             {DESARROLLADOR.email}
@@ -126,7 +126,7 @@ function SobreTab({ content, lang }) {
             href={DESARROLLADOR.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm text-amber-500 hover:underline"
+            className="flex items-center gap-1.5 text-sm text-verde hover:underline"
           >
             <Linkedin size={14} strokeWidth={1.5} />
             LinkedIn
@@ -135,7 +135,7 @@ function SobreTab({ content, lang }) {
             href={DESARROLLADOR.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm text-amber-500 hover:underline"
+            className="flex items-center gap-1.5 text-sm text-verde hover:underline"
           >
             <Github size={14} strokeWidth={1.5} />
             GitHub
@@ -152,13 +152,13 @@ function ReadmeTab({ content }) {
   return (
     <div className="space-y-6">
       <div>
-        <h4 className="mb-2 text-sm font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h4 className="mb-2 text-sm font-bold text-tinta">
           {readme.arquitecturaTitulo}
         </h4>
-        <ul className="space-y-1.5 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <ul className="space-y-1.5 text-[15px] text-suave">
           {readme.arquitectura.map((item) => (
             <li key={item} className="flex gap-2">
-              <span className="text-amber-500">•</span>
+              <span className="text-verde">•</span>
               <span>{item}</span>
             </li>
           ))}
@@ -166,13 +166,13 @@ function ReadmeTab({ content }) {
       </div>
 
       <div>
-        <h4 className="mb-2 text-sm font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h4 className="mb-2 text-sm font-bold text-tinta">
           {readme.estructuraTitulo}
         </h4>
-        <ul className="space-y-1.5 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <ul className="space-y-1.5 text-[15px] text-suave">
           {readme.estructuraBackend.map((item) => (
             <li key={item} className="flex gap-2">
-              <span className="text-amber-500">•</span>
+              <span className="text-verde">•</span>
               <span>{item}</span>
             </li>
           ))}
@@ -180,13 +180,13 @@ function ReadmeTab({ content }) {
       </div>
 
       <div>
-        <h4 className="mb-2 text-sm font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h4 className="mb-2 text-sm font-bold text-tinta">
           {readme.tablasTitulo}
         </h4>
-        <ul className="space-y-1.5 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <ul className="space-y-1.5 text-[15px] text-suave">
           {readme.tablasBD.map((item) => (
             <li key={item} className="flex gap-2">
-              <span className="text-amber-500">•</span>
+              <span className="text-verde">•</span>
               <span>{item}</span>
             </li>
           ))}
@@ -217,7 +217,7 @@ export default function ProjectInfoModal({ isOpen, onClose }) {
           <motion.button
             type="button"
             aria-label="Cerrar modal"
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-tinta/60 backdrop-blur-sm"
             variants={overlayVariants}
             initial="hidden"
             animate="visible"
@@ -229,13 +229,13 @@ export default function ProjectInfoModal({ isOpen, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-info-title"
-            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#e2e5ed] bg-white shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]"
+            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-linea bg-hoja shadow-xl"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
           >
-            <div className="flex flex-shrink-0 flex-col gap-3 border-b border-[#e2e5ed] px-4 py-4 dark:border-[#2e3347] sm:px-6">
+            <div className="flex flex-shrink-0 flex-col gap-3 border-b border-linea px-4 py-4 sm:px-6">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -243,8 +243,8 @@ export default function ProjectInfoModal({ isOpen, onClose }) {
                     onClick={() => setTab('sobre')}
                     className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
                       tab === 'sobre'
-                        ? 'bg-amber-500 text-black'
-                        : 'bg-[#f0f2f5] text-[#6b7280] hover:bg-[#e8eaef] dark:bg-[#222536] dark:text-[#8b90a7] dark:hover:bg-[#2a2d3f]'
+                        ? 'bg-verde text-white'
+                        : 'bg-campo text-suave hover:bg-toque'
                     }`}
                   >
                     {content.tabs.sobre}
@@ -254,8 +254,8 @@ export default function ProjectInfoModal({ isOpen, onClose }) {
                     onClick={() => setTab('readme')}
                     className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
                       tab === 'readme'
-                        ? 'bg-amber-500 text-black'
-                        : 'bg-[#f0f2f5] text-[#6b7280] hover:bg-[#e8eaef] dark:bg-[#222536] dark:text-[#8b90a7] dark:hover:bg-[#2a2d3f]'
+                        ? 'bg-verde text-white'
+                        : 'bg-campo text-suave hover:bg-toque'
                     }`}
                   >
                     {content.tabs.readme}
@@ -264,7 +264,7 @@ export default function ProjectInfoModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg p-2 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+                  className="rounded-lg p-2 text-suave hover:bg-toque"
                   aria-label="Cerrar"
                 >
                   <X size={20} strokeWidth={1.5} />

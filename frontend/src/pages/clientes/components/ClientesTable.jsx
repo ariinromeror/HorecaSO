@@ -26,7 +26,7 @@ export default function ClientesTable({
     <>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <div className="w-full min-w-0 sm:max-w-md sm:flex-1">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Buscar (nombre, email, teléfono)
           </label>
           <input
@@ -38,7 +38,7 @@ export default function ClientesTable({
           />
         </div>
         <div className="w-full sm:w-40">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Puntos mín.
           </label>
           <input
@@ -53,7 +53,7 @@ export default function ClientesTable({
       </div>
 
       {error ? (
-        <p className="mb-4 text-red-600 dark:text-red-400">{error}</p>
+        <p className="mb-4 text-rojo">{error}</p>
       ) : null}
 
       {loading ? (
@@ -65,29 +65,29 @@ export default function ClientesTable({
           <div className={`hidden md:block ${SURFACE} overflow-x-auto`}>
             <table className="horeca-body-text w-full min-w-[960px] text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                <tr className="border-b border-linea">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Cliente
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Email
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Teléfono
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Visitas
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Gasto total
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Puntos
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Última visita
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Acciones
                   </th>
                 </tr>
@@ -96,10 +96,10 @@ export default function ClientesTable({
                 {clientes.map((c) => (
                   <tr
                     key={c.id}
-                    className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                    className="border-b border-linea"
                   >
                     <td className="px-4 py-3 font-medium">{c.nombre}</td>
-                    <td className="max-w-[180px] truncate px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="max-w-[180px] truncate px-4 py-3 text-suave">
                       {c.email || '—'}
                     </td>
                     <td className="px-4 py-3">{c.telefono || '—'}</td>
@@ -108,10 +108,10 @@ export default function ClientesTable({
                       {formatEuroFromApi(c.gasto_total)}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                      <span className="inline-flex items-center gap-1 font-semibold text-tinta">
                         <Star
                           size={14}
-                          className="text-amber-500"
+                          className="text-verde"
                           strokeWidth={1.5}
                         />
                         {c.puntos_fidelidad ?? 0}
@@ -125,7 +125,7 @@ export default function ClientesTable({
                         <button
                           type="button"
                           onClick={() => abrirHistorial(c)}
-                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] text-[#111827] dark:border-[#2e3347] dark:bg-[#0f1117] dark:text-[#e8eaf0]"
+                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-linea bg-fondo text-tinta"
                           title="Ver historial"
                         >
                           <Eye size={18} strokeWidth={1.5} />
@@ -133,7 +133,7 @@ export default function ClientesTable({
                         <button
                           type="button"
                           onClick={() => abrirEditar(c)}
-                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] text-amber-500 dark:border-[#2e3347] dark:bg-[#0f1117]"
+                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-linea bg-fondo text-verde"
                           title="Editar"
                         >
                           <Pencil size={18} strokeWidth={1.5} />
@@ -141,7 +141,7 @@ export default function ClientesTable({
                         <button
                           type="button"
                           onClick={() => abrirPuntos(c)}
-                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] text-amber-500 dark:border-[#2e3347] dark:bg-[#0f1117]"
+                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-linea bg-fondo text-verde"
                           title="Puntos"
                         >
                           <Star size={18} strokeWidth={1.5} />
@@ -158,24 +158,24 @@ export default function ClientesTable({
             {clientes.map((c) => (
               <div key={c.id} className={`${SURFACE} p-4`}>
                 <div className="mb-2 flex items-start justify-between gap-2">
-                  <p className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+                  <p className="text-lg font-bold text-tinta">
                     {c.nombre}
                   </p>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-600 dark:text-amber-400">
-                    <Star size={14} className="text-amber-500" strokeWidth={1.5} />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-toque px-2.5 py-1 text-xs font-bold text-verde">
+                    <Star size={14} className="text-verde" strokeWidth={1.5} />
                     {c.puntos_fidelidad ?? 0} pts
                   </span>
                 </div>
-                <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="text-sm text-suave">
                   {c.email || '—'} · {c.telefono || '—'}
                 </p>
                 <p className="mt-2 text-sm">
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="text-suave">
                     Visitas:{' '}
                   </span>
                   {c.total_visitas ?? 0}
-                  <span className="mx-2 text-[#e2e5ed] dark:text-[#2e3347]">|</span>
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="mx-2 text-linea">|</span>
+                  <span className="text-suave">
                     Gasto:{' '}
                   </span>
                   {formatEuroFromApi(c.gasto_total)}
@@ -184,7 +184,7 @@ export default function ClientesTable({
                   <button
                     type="button"
                     onClick={() => abrirHistorial(c)}
-                    className={`${BTN_SECONDARY} w-full border-[#e2e5ed] dark:border-[#2e3347]`}
+                    className={`${BTN_SECONDARY} w-full border-linea`}
                   >
                     <Eye className="mr-2 shrink-0" size={18} strokeWidth={1.5} />
                     Ver historial

@@ -18,7 +18,7 @@ export default function NominasList({
 }) {
   return (
     <section className="mt-10">
-      <h2 className="mb-4 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+      <h2 className="mb-4 text-lg font-semibold text-tinta">
         Historial de nóminas
         {empleadoId
           ? ` — ${nombreEmpleado(empleadoId)}`
@@ -36,7 +36,7 @@ export default function NominasList({
           <div className={`hidden overflow-x-auto md:block ${NOMINAS_SURFACE}`}>
             <table className="horeca-body-text w-full min-w-[640px] border-collapse text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
+                <tr className="border-b border-linea">
                   <th className="px-4 py-3 font-semibold">Empleado</th>
                   <th className="px-4 py-3 font-semibold">Mes / Año</th>
                   <th className="px-4 py-3 font-semibold">Bruto</th>
@@ -59,7 +59,7 @@ export default function NominasList({
                         cargarEnPanel(n)
                       }
                     }}
-                    className="cursor-pointer border-b border-[#e2e5ed] hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:hover:bg-[#0f1117]"
+                    className="cursor-pointer border-b border-linea hover:bg-toque"
                   >
                     <td className="px-4 py-3">
                       {nombreEmpleado(n.empleado_id)}
@@ -74,11 +74,11 @@ export default function NominasList({
                     </td>
                     <td className="px-4 py-3">
                       {n.pagada ? (
-                        <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                        <span className="inline-flex rounded-full bg-toque px-2.5 py-0.5 text-xs font-medium text-verde">
                           Pagada
                         </span>
                       ) : (
-                        <span className="inline-flex rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400">
+                        <span className="inline-flex rounded-full bg-aviso-fondo px-2.5 py-0.5 text-xs font-medium text-aviso">
                           Pendiente
                         </span>
                       )}
@@ -105,29 +105,29 @@ export default function NominasList({
           <div className="flex flex-col gap-3 md:hidden">
             {historial.map((n) => (
               <div key={n.id} className={`${NOMINAS_SURFACE} p-4`}>
-                <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                <p className="font-semibold text-tinta">
                   {nombreEmpleado(n.empleado_id)}
                 </p>
-                <p className="mt-1 text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mt-1 text-xs text-suave">
                   {MESES[n.mes - 1]} {n.anio}
                 </p>
-                <dl className="horeca-body-text mt-3 space-y-1 text-[14px]">
+                <dl className="horeca-body-text mt-3 space-y-1 text-xs">
                   <div className="flex justify-between">
-                    <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                    <dt className="text-suave">
                       Bruto
                     </dt>
                     <dd>{eur(n.total_devengos)}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                    <dt className="text-suave">
                       Líquido
                     </dt>
-                    <dd className="font-medium text-amber-500">
+                    <dd className="font-medium text-aviso">
                       {eur(n.liquido)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                    <dt className="text-suave">
                       Coste empresa
                     </dt>
                     <dd>{eur(n.coste_total_empresa)}</dd>
@@ -135,11 +135,11 @@ export default function NominasList({
                 </dl>
                 <div className="mt-3 flex items-center justify-between">
                   {n.pagada ? (
-                    <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    <span className="inline-flex rounded-full bg-toque px-2.5 py-0.5 text-xs font-medium text-verde">
                       Pagada
                     </span>
                   ) : (
-                    <span className="inline-flex rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400">
+                    <span className="inline-flex rounded-full bg-aviso-fondo px-2.5 py-0.5 text-xs font-medium text-aviso">
                       Pendiente
                     </span>
                   )}

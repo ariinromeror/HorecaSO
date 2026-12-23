@@ -26,14 +26,14 @@ export default function FacturasList({
 }) {
   return (
     <>
-      <div className="mb-4 flex gap-2 border-b border-[#e2e5ed] dark:border-[#2e3347]">
+      <div className="mb-4 flex gap-2 border-b border-linea">
         <button
           type="button"
           onClick={() => setTabActiva('todas')}
           className={`border-b-2 px-4 py-2 text-sm font-medium ${
             tabActiva === 'todas'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Todas
@@ -43,8 +43,8 @@ export default function FacturasList({
           onClick={() => setTabActiva('pendientes')}
           className={`border-b-2 px-4 py-2 text-sm font-medium ${
             tabActiva === 'pendientes'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Pendientes de pago
@@ -53,7 +53,7 @@ export default function FacturasList({
 
       {tabActiva === 'todas' ? (
         <div className="mb-4 grid min-w-0 max-w-full gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="flex flex-col text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="flex flex-col text-xs font-medium text-suave">
             Proveedor
             <select
               value={filtros.proveedor_id}
@@ -72,7 +72,7 @@ export default function FacturasList({
               ))}
             </select>
           </label>
-          <label className="flex flex-col text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="flex flex-col text-xs font-medium text-suave">
             Estado pago
             <select
               value={filtros.pagada}
@@ -86,7 +86,7 @@ export default function FacturasList({
               <option value="true">Pagadas</option>
             </select>
           </label>
-          <label className="flex flex-col text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="flex flex-col text-xs font-medium text-suave">
             Desde
             <input
               type="date"
@@ -97,7 +97,7 @@ export default function FacturasList({
               className={`${INPUT_FACTURAS} mt-1`}
             />
           </label>
-          <label className="flex flex-col text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="flex flex-col text-xs font-medium text-suave">
             Hasta
             <input
               type="date"
@@ -112,7 +112,7 @@ export default function FacturasList({
       ) : null}
 
       {error ? (
-        <p className="mb-4 text-sm text-red-600 dark:text-red-400">{error}</p>
+        <p className="mb-4 text-sm text-rojo">{error}</p>
       ) : null}
 
       {loading ? (
@@ -121,29 +121,29 @@ export default function FacturasList({
         <EmptyState message="No hay facturas" />
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-xl border border-[#e2e5ed] bg-white shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27] lg:block">
+          <div className="hidden overflow-x-auto rounded-xl border border-linea bg-hoja shadow-sm lg:block">
             <table className="horeca-body-text w-full min-w-[960px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                  <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                <tr className="border-b border-linea">
+                  <th className="px-3 py-2 font-semibold text-suave">
                     Fecha
                   </th>
-                  <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-3 py-2 font-semibold text-suave">
                     Nº Factura
                   </th>
-                  <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-3 py-2 font-semibold text-suave">
                     Proveedor
                   </th>
-                  <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-3 py-2 font-semibold text-suave">
                     Total
                   </th>
-                  <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-3 py-2 font-semibold text-suave">
                     Vencimiento
                   </th>
-                  <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-3 py-2 font-semibold text-suave">
                     Estado
                   </th>
-                  <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-3 py-2 font-semibold text-suave">
                     Acciones
                   </th>
                 </tr>
@@ -157,18 +157,18 @@ export default function FacturasList({
                   return (
                     <tr
                       key={f.id}
-                      className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                      className="border-b border-linea"
                     >
-                      <td className="px-3 py-2 text-[#111827] dark:text-[#e8eaf0]">
+                      <td className="px-3 py-2 text-tinta">
                         {fechaCortaFactura(f.fecha)}
                       </td>
-                      <td className="px-3 py-2 text-[#111827] dark:text-[#e8eaf0]">
+                      <td className="px-3 py-2 text-tinta">
                         {f.numero_factura || '—'}
                       </td>
-                      <td className="px-3 py-2 text-[#111827] dark:text-[#e8eaf0]">
+                      <td className="px-3 py-2 text-tinta">
                         {f.proveedor_nombre || '—'}
                       </td>
-                      <td className="px-3 py-2 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                      <td className="px-3 py-2 font-medium text-tinta">
                         {formatEuro(f.total)}
                       </td>
                       <td className="px-3 py-2 text-sm">
@@ -181,7 +181,7 @@ export default function FacturasList({
                             <button
                               type="button"
                               onClick={() => marcarPagada(f.id)}
-                              className="rounded-lg border border-emerald-500/40 px-2 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+                              className="rounded-lg border border-verde px-2 py-1 text-xs font-medium text-verde"
                             >
                               Marcar pagada
                             </button>
@@ -189,7 +189,7 @@ export default function FacturasList({
                           <button
                             type="button"
                             onClick={() => abrirLineas(f)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#e2e5ed] px-2 py-1 text-xs dark:border-[#2e3347]"
+                            className="inline-flex items-center gap-1 rounded-lg border border-linea px-2 py-1 text-xs"
                           >
                             <Eye size={14} strokeWidth={1.5} />
                             Ver líneas
@@ -212,18 +212,18 @@ export default function FacturasList({
               return (
                 <div
                   key={f.id}
-                  className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27]"
+                  className="rounded-xl border border-linea bg-hoja p-4"
                 >
                   <div className="flex justify-between gap-2">
-                    <span className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                    <span className="font-semibold text-tinta">
                       {f.proveedor_nombre}
                     </span>
                     {badgeEstadoPago(f, dias)}
                   </div>
-                  <p className="mt-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                  <p className="mt-1 text-sm text-suave">
                     {fechaCortaFactura(f.fecha)} · {f.numero_factura || 'S/N'}
                   </p>
-                  <p className="mt-2 text-lg font-bold text-amber-500">
+                  <p className="mt-2 text-lg font-bold text-verde">
                     {formatEuro(f.total)}
                   </p>
                   <p className="mt-1 text-sm">{textoVencimiento(f, dias)}</p>
@@ -232,7 +232,7 @@ export default function FacturasList({
                       <button
                         type="button"
                         onClick={() => marcarPagada(f.id)}
-                        className="rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm text-emerald-700 dark:text-emerald-400"
+                        className="rounded-lg bg-toque px-3 py-1.5 text-sm text-verde"
                       >
                         Marcar pagada
                       </button>
@@ -240,7 +240,7 @@ export default function FacturasList({
                     <button
                       type="button"
                       onClick={() => abrirLineas(f)}
-                      className="rounded-lg border border-[#e2e5ed] px-3 py-1.5 text-sm dark:border-[#2e3347]"
+                      className="rounded-lg border border-linea px-3 py-1.5 text-sm"
                     >
                       Ver líneas
                     </button>

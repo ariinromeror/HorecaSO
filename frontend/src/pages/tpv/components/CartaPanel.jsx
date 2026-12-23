@@ -13,7 +13,7 @@ export default function CartaPanel({
 }) {
   return (
     <>
-      <div className="sticky top-0 z-10 flex shrink-0 gap-2 overflow-x-auto border-b border-[#e2e5ed] bg-white p-3 dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="sticky top-0 z-10 flex shrink-0 gap-2 overflow-x-auto border-b border-linea bg-hoja p-3">
         {categorias.map((cat, i) => {
           const active = i === categActiva
           const tabLabel =
@@ -24,10 +24,10 @@ export default function CartaPanel({
               type="button"
               onClick={() => setCategActiva(i)}
               className={[
-                'whitespace-nowrap rounded-lg px-4 py-2 text-[14px]',
+                'whitespace-nowrap rounded-lg px-4 py-2 text-xs',
                 active
-                  ? 'border border-amber-500/30 bg-amber-500/10 font-medium text-amber-500'
-                  : 'text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]',
+                  ? 'border border-verde bg-toque font-medium text-verde'
+                  : 'text-suave hover:bg-toque',
               ].join(' ')}
             >
               {tabLabel}
@@ -61,20 +61,20 @@ export default function CartaPanel({
                     }
                   }}
                   className={[
-                    'group flex h-auto cursor-pointer flex-col gap-1.5 rounded-xl border border-[#e2e5ed] bg-white p-3 transition-all duration-150 dark:border-[#2e3347] dark:bg-[#1a1d27]',
+                    'group flex h-auto cursor-pointer flex-col gap-1.5 rounded-xl border border-linea bg-hoja p-3 transition-all duration-150',
                     disabled
                       ? 'pointer-events-none cursor-not-allowed opacity-40'
-                      : 'hover:border-amber-500 hover:shadow-md active:scale-95',
+                      : 'hover:border-verde-fuerte hover:shadow-md active:scale-95',
                   ].join(' ')}
                 >
-                  <span className="min-h-[2.5rem] text-[14px] font-medium leading-tight text-[#111827] line-clamp-2 dark:text-[#e8eaf0]">
+                  <span className="min-h-[2.5rem] text-xs font-medium leading-tight text-tinta line-clamp-2">
                     {p.nombre}
                   </span>
-                  <span className="text-sm font-bold text-amber-500">
+                  <span className="text-sm font-bold text-verde">
                     {formatEuro(p.precio)}
                   </span>
                   <span
-                    className="flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-amber-500 text-xs font-semibold text-black transition-colors pointer-events-none select-none group-hover:bg-amber-600 dark:bg-amber-500 dark:group-hover:bg-amber-600"
+                    className="flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-verde text-xs font-semibold text-white transition-colors pointer-events-none select-none group-hover:bg-verde-fuerte"
                     aria-hidden
                   >
                     <Plus size={12} strokeWidth={1.5} />

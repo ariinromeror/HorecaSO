@@ -26,8 +26,8 @@ export default function InventarioPage() {
               onClick={() => inv.setTab('articulos')}
               className={`flex h-12 items-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-colors ${
                 inv.tab === 'articulos'
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-500'
-                  : 'bg-[#f0f2f5] text-[#6b7280] dark:bg-[#222536] dark:text-[#8b90a7]'
+                  ? 'bg-toque text-verde'
+                  : 'bg-campo text-suave'
               }`}
             >
               <Package size={20} strokeWidth={1.5} />
@@ -38,8 +38,8 @@ export default function InventarioPage() {
               onClick={() => inv.setTab('movimientos')}
               className={`flex h-12 items-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-colors ${
                 inv.tab === 'movimientos'
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-500'
-                  : 'bg-[#f0f2f5] text-[#6b7280] dark:bg-[#222536] dark:text-[#8b90a7]'
+                  ? 'bg-toque text-verde'
+                  : 'bg-campo text-suave'
               }`}
             >
               <ArrowLeftRight size={20} strokeWidth={1.5} />
@@ -50,8 +50,8 @@ export default function InventarioPage() {
               onClick={() => inv.setTab('calibracion')}
               className={`flex h-12 items-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-colors ${
                 inv.tab === 'calibracion'
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-500'
-                  : 'bg-[#f0f2f5] text-[#6b7280] dark:bg-[#222536] dark:text-[#8b90a7]'
+                  ? 'bg-toque text-verde'
+                  : 'bg-campo text-suave'
               }`}
             >
               <Calculator size={20} strokeWidth={1.5} />
@@ -63,8 +63,8 @@ export default function InventarioPage() {
           <div
             className={`rounded-xl border px-4 py-3 text-sm ${
               inv.feedback.type === 'ok'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                : 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
+                ? 'border-verde bg-toque text-verde'
+                : 'border-rojo bg-rojo-fondo text-rojo'
             }`}
             role="status"
           >
@@ -73,21 +73,21 @@ export default function InventarioPage() {
         ) : null}
 
         {inv.alertas.length > 0 ? (
-          <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4">
+          <div className="rounded-xl border border-rojo bg-rojo-fondo p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex min-w-0 flex-1 gap-3">
                 <AlertTriangle
                   {...ICON_PROPS}
-                  className="mt-0.5 h-5 w-5 shrink-0 text-red-500"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-rojo"
                 />
                 <div className="min-w-0">
-                  <p className="font-semibold text-red-600 dark:text-red-400">
+                  <p className="font-semibold text-rojo">
                     {inv.alertas.length} artículo
                     {inv.alertas.length !== 1 ? 's' : ''} por debajo del stock
                     mínimo
                   </p>
                   {inv.alertBannerOpen ? (
-                    <p className="mt-2 text-sm text-[#374151] dark:text-[#9ca3af] break-words">
+                    <p className="mt-2 text-sm text-tinta break-words">
                       {inv.alertasInline}
                     </p>
                   ) : null}
@@ -104,7 +104,7 @@ export default function InventarioPage() {
                 <button
                   type="button"
                   onClick={() => inv.setAlertBannerOpen((o) => !o)}
-                  className="rounded-lg p-2 text-[#6b7280] hover:bg-black/5 dark:hover:bg-white/5"
+                  className="rounded-lg p-2 text-suave hover:bg-toque"
                   aria-expanded={inv.alertBannerOpen}
                   aria-label={
                     inv.alertBannerOpen ? 'Colapsar alertas' : 'Expandir alertas'

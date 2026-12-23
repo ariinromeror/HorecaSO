@@ -113,10 +113,10 @@ export default function MesaCard({
           </span>
 
           <div className="z-10 flex w-full flex-col items-center gap-0.5 self-end text-center">
-            <span className="max-w-full truncate text-[10px] font-medium capitalize tracking-wide text-[#6b7280] dark:text-[#8b90a7] sm:text-[11px]">
+            <span className="max-w-full truncate text-[10px] font-medium capitalize tracking-wide text-suave sm:text-[11px]">
               {mesa.zona || '—'}
             </span>
-            <span className="horeca-nums flex items-center gap-1 text-[10px] font-medium text-[#9ca3af] sm:text-[11px]">
+            <span className="horeca-nums flex items-center gap-1 text-[10px] font-medium text-suave sm:text-[11px]">
               <Users size={11} strokeWidth={1.5} aria-hidden />
               {mesa.capacidad ?? '—'} pax
             </span>
@@ -131,7 +131,7 @@ export default function MesaCard({
             e.stopPropagation()
             onMarcarLibre(mesa)
           }}
-          className="mt-1.5 flex h-12 w-full items-center justify-center rounded-lg border border-[#e2e5ed] bg-white text-[15px] font-medium text-[#374151] active:bg-[#f9fafb] hover:bg-[#f9fafb] disabled:opacity-50 dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0] dark:active:bg-[#222536] dark:hover:bg-[#222536]"
+          className="mt-1.5 flex h-12 w-full items-center justify-center rounded-lg border border-linea bg-hoja text-[15px] font-medium text-tinta active:bg-campo hover:bg-toque disabled:opacity-50"
         >
           {liberando ? '…' : 'Marcar libre'}
         </button>

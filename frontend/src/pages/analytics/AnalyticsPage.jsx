@@ -19,16 +19,16 @@ export default function AnalyticsPage() {
 
   return (
     <div
-      className={`${PAGE_BG} min-w-0 overflow-x-hidden text-[15px] text-[#111827] dark:text-[#e8eaf0]`}
+      className={`${PAGE_BG} min-w-0 overflow-x-hidden text-[15px] text-tinta`}
     >
-      <div className="mb-6 flex gap-2 overflow-x-auto border-b border-[#e2e5ed] dark:border-[#2e3347] pb-px">
+      <div className="mb-6 flex gap-2 overflow-x-auto border-b border-linea pb-px">
         <button
           type="button"
           onClick={() => a.setMainTab('rentabilidad')}
           className={`${TAB_BTN} shrink-0 ${
             a.mainTab === 'rentabilidad'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Rentabilidad Mesas
@@ -38,8 +38,8 @@ export default function AnalyticsPage() {
           onClick={() => a.setMainTab('menu')}
           className={`${TAB_BTN} shrink-0 ${
             a.mainTab === 'menu'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Ingeniería Menú
@@ -49,8 +49,8 @@ export default function AnalyticsPage() {
           onClick={() => a.setMainTab('personal')}
           className={`${TAB_BTN} shrink-0 ${
             a.mainTab === 'personal'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Coste Personal

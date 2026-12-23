@@ -21,7 +21,7 @@ export default function InventarioFisicoModal({
   if (!modalInventarioFisico) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
         className={`max-h-[90vh] w-full max-w-3xl overflow-y-auto p-6 ${CARD_BASE}`}
         role="dialog"
@@ -30,31 +30,31 @@ export default function InventarioFisicoModal({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2
             id="modal-inv-title"
-            className="text-lg font-bold text-[#111827] dark:text-[#f5f5f5]"
+            className="text-lg font-bold text-tinta"
           >
             Inventario físico
           </h2>
           <button
             type="button"
             onClick={() => setModalInventarioFisico(false)}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-black/5 dark:hover:bg-white/5"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X {...ICON_PROPS} className="h-5 w-5" />
           </button>
         </div>
-        <p className="mb-4 text-sm text-[#6b7280] dark:text-[#9ca3af]">
+        <p className="mb-4 text-sm text-suave">
           Cada diferencia se registra como ajuste (FIFO si baja, lote nuevo si
           sube). Se ajustarán{' '}
-          <span className="font-semibold text-amber-600 dark:text-amber-400">
+          <span className="font-semibold text-aviso">
             {countInventarioCambios}
           </span>{' '}
           artículo{countInventarioCambios !== 1 ? 's' : ''}.
         </p>
-        <div className="max-h-[50vh] overflow-auto rounded-lg border border-[#e2e5ed] dark:border-[#2e3347]">
+        <div className="max-h-[50vh] overflow-auto rounded-lg border border-linea">
           <table className="horeca-body-text w-full min-w-[500px] text-left text-sm">
-            <thead className="sticky top-0 bg-[#f0f2f5] dark:bg-[#222536]">
-              <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
+            <thead className="sticky top-0 bg-campo">
+              <tr className="border-b border-linea">
                 <th className="px-3 py-2 font-medium">Nombre</th>
                 <th className="px-3 py-2 font-medium">Unidad</th>
                 <th className="px-3 py-2 font-medium">Stock sistema</th>
@@ -65,9 +65,9 @@ export default function InventarioFisicoModal({
               {articulosOpciones.map((a) => (
                 <tr
                   key={a.id}
-                  className="border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80"
+                  className="border-b border-linea"
                 >
-                  <td className="px-3 py-2 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                  <td className="px-3 py-2 font-medium text-tinta">
                     {a.nombre}
                   </td>
                   <td className="px-3 py-2">{a.unidad_medida}</td>
@@ -95,7 +95,7 @@ export default function InventarioFisicoModal({
           </table>
         </div>
         {articulosOpciones.length === 0 ? (
-          <p className="mt-4 text-sm text-[#6b7280] dark:text-[#9ca3af]">
+          <p className="mt-4 text-sm text-suave">
             No hay artículos. Carga la página de nuevo.
           </p>
         ) : null}

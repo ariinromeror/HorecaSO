@@ -20,21 +20,21 @@ export default function RegistroAPPCCModal({
   if (!modalOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
-        className={`${SURFACE_APPCC} max-h-[92vh] w-full max-w-lg overflow-y-auto p-6 shadow-xl dark:bg-[#1a1d27]`}
+        className={`${SURFACE_APPCC} max-h-[92vh] w-full max-w-lg overflow-y-auto p-6 shadow-xl`}
       >
-        <h2 className="mb-4 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-4 text-lg font-bold text-tinta">
           Nuevo registro APPCC
         </h2>
         {modalError ? (
-          <p className="mb-3 text-sm text-red-600 dark:text-red-400">
+          <p className="mb-3 text-sm text-rojo">
             {modalError}
           </p>
         ) : null}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Tipo de control *
             </label>
             <select
@@ -52,7 +52,7 @@ export default function RegistroAPPCCModal({
             </select>
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Nombre equipo
             </label>
             <input
@@ -65,7 +65,7 @@ export default function RegistroAPPCCModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Temperatura (°C)
             </label>
             <input
@@ -79,7 +79,7 @@ export default function RegistroAPPCCModal({
             />
           </div>
           <div className="flex flex-col justify-end">
-            <label className="mb-2 flex cursor-pointer items-center gap-3 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+            <label className="mb-2 flex cursor-pointer items-center gap-3 text-[15px] text-tinta">
               <input
                 type="checkbox"
                 checked={form.conforme}
@@ -92,13 +92,13 @@ export default function RegistroAPPCCModal({
                       : f.accion_correctora,
                   }))
                 }
-                className="h-5 w-5 rounded border-[#e2e5ed] text-amber-500 focus:ring-amber-500 dark:border-[#2e3347]"
+                className="h-5 w-5 rounded border-linea text-verde focus:ring-verde"
               />
               Conforme
             </label>
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Observaciones
             </label>
             <textarea
@@ -112,7 +112,7 @@ export default function RegistroAPPCCModal({
           </div>
           {!form.conforme ? (
             <div className="md:col-span-2">
-              <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <label className="mb-1 block text-sm text-suave">
                 Acción correctora *
               </label>
               <textarea

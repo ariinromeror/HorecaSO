@@ -19,25 +19,25 @@ export default function AppCCFilaRegistro({
       </td>
       <td className="px-4 py-3">
         {forceNoBadge ? (
-          <span className="inline-flex rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-semibold text-red-600 dark:text-red-400">
+          <span className="inline-flex rounded-full bg-rojo-fondo px-2.5 py-0.5 text-xs font-semibold text-rojo">
             No conforme
           </span>
         ) : row.conforme ? (
-          <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <span className="inline-flex rounded-full bg-toque px-2.5 py-0.5 text-xs font-semibold text-verde">
             Conforme
           </span>
         ) : (
-          <span className="inline-flex rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-semibold text-red-600 dark:text-red-400">
+          <span className="inline-flex rounded-full bg-rojo-fondo px-2.5 py-0.5 text-xs font-semibold text-rojo">
             No conforme
           </span>
         )}
       </td>
-      <td className="max-w-[200px] truncate px-4 py-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+      <td className="max-w-[200px] truncate px-4 py-3 text-sm text-suave">
         {row.observaciones || '—'}
       </td>
       <td className="px-4 py-3 text-sm">{row.nombre_usuario || '—'}</td>
       {extraCorrectora ? (
-        <td className="max-w-[220px] px-4 py-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <td className="max-w-[220px] px-4 py-3 text-sm text-suave">
           {row.accion_correctora || '—'}
         </td>
       ) : null}

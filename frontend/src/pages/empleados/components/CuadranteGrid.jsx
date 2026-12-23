@@ -22,19 +22,19 @@ export default function CuadranteGrid({
       <div
         className={`hidden overflow-x-auto md:block ${CUADRANTE_SURFACE} p-2 lg:p-4`}
       >
-        <table className="horeca-body-text w-full min-w-[900px] border-collapse text-left text-[14px]">
+        <table className="horeca-body-text w-full min-w-[900px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-              <th className="sticky left-0 z-10 min-w-[140px] bg-white px-2 py-2 font-semibold dark:bg-[#1a1d27]">
+            <tr className="border-b border-linea">
+              <th className="sticky left-0 z-10 min-w-[140px] bg-hoja px-2 py-2 font-semibold">
                 Empleado
               </th>
               {diasSemana.map((dia, i) => (
                 <th
                   key={toISODate(dia)}
-                  className="px-1 py-2 text-center font-semibold text-[#111827] dark:text-[#e8eaf0]"
+                  className="px-1 py-2 text-center font-semibold text-tinta"
                 >
                   <div>{DIAS_CORTO[i]}</div>
-                  <div className="text-[12px] font-normal text-[#6b7280] dark:text-[#8b90a7]">
+                  <div className="text-xs font-normal text-suave">
                     {formatDM(dia)}
                   </div>
                 </th>
@@ -45,9 +45,9 @@ export default function CuadranteGrid({
             {empleados.map((emp) => (
               <tr
                 key={emp.id}
-                className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                className="border-b border-linea"
               >
-                <td className="sticky left-0 z-10 bg-white px-2 py-2 font-medium text-[#111827] dark:bg-[#1a1d27] dark:text-[#e8eaf0]">
+                <td className="sticky left-0 z-10 bg-hoja px-2 py-2 font-medium text-tinta">
                   {emp.nombre_empleado || emp.nombre_completo || emp.id}
                 </td>
                 {diasSemana.map((dia) => {
@@ -59,7 +59,7 @@ export default function CuadranteGrid({
                         {celdas.map((a) => (
                           <div
                             key={a._key || a.id}
-                            className={`group relative flex items-center gap-1 rounded-full px-2 py-1 text-[12px] font-medium ${puestoPillClass(a.puesto)}`}
+                            className={`group relative flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${puestoPillClass(a.puesto)}`}
                           >
                             <span className="flex-1 truncate">
                               {displayHora(a.hora_inicio)}-
@@ -83,7 +83,7 @@ export default function CuadranteGrid({
                         <button
                           type="button"
                           onClick={() => abrirModalAdd(emp.id, f)}
-                          className="mt-auto inline-flex h-8 w-8 items-center justify-center self-center rounded-lg border border-dashed border-[#e2e5ed] text-[#6b7280] dark:border-[#2e3347] dark:text-[#8b90a7]"
+                          className="mt-auto inline-flex h-8 w-8 items-center justify-center self-center rounded-lg border border-dashed border-linea text-suave"
                           aria-label="Añadir turno"
                         >
                           <Plus size={16} strokeWidth={1.5} />
@@ -115,19 +115,19 @@ export default function CuadranteGrid({
                 onClick={() => toggleExpand(emp.id)}
                 className="flex w-full min-h-[48px] items-center justify-between px-4 py-3 text-left"
               >
-                <span className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                <span className="font-semibold text-tinta">
                   {emp.nombre_empleado || emp.nombre_completo || emp.id}
                 </span>
                 <ChevronRight
                   size={20}
                   strokeWidth={1.5}
-                  className={`shrink-0 text-[#6b7280] transition-transform dark:text-[#8b90a7] ${exp ? 'rotate-90' : ''}`}
+                  className={`shrink-0 text-suave transition-transform ${exp ? 'rotate-90' : ''}`}
                 />
               </button>
               {exp ? (
-                <div className="border-t border-[#e2e5ed] px-4 py-3 dark:border-[#2e3347]">
+                <div className="border-t border-linea px-4 py-3">
                   {turnosEmp.length === 0 ? (
-                    <p className="text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                    <p className="text-xs text-suave">
                       Sin turnos esta semana
                     </p>
                   ) : (
@@ -135,17 +135,17 @@ export default function CuadranteGrid({
                       {turnosEmp.map((a) => (
                         <li
                           key={a._key || a.id}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e5ed] px-3 py-2 dark:border-[#2e3347]"
+                          className="flex items-center justify-between gap-2 rounded-lg border border-linea px-3 py-2"
                         >
                           <div>
-                            <p className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+                            <p className="font-medium text-tinta">
                               {String(a.fecha).slice(0, 10)
                                 .split('-')
                                 .reverse()
                                 .join('/')}
                             </p>
                             <p
-                              className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[13px] ${puestoPillClass(a.puesto)}`}
+                              className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs ${puestoPillClass(a.puesto)}`}
                             >
                               {displayHora(a.hora_inicio)} -{' '}
                               {displayHora(a.hora_fin)} · {a.puesto || '—'}
@@ -156,7 +156,7 @@ export default function CuadranteGrid({
                             onClick={() =>
                               quitarAsignacion(a._key || a.id)
                             }
-                            className="shrink-0 rounded-lg p-2 text-red-600 dark:text-red-400"
+                            className="shrink-0 rounded-lg p-2 text-rojo"
                             aria-label="Quitar"
                           >
                             <X size={18} strokeWidth={1.5} />
@@ -173,7 +173,7 @@ export default function CuadranteGrid({
                           key={f}
                           type="button"
                           onClick={() => abrirModalAdd(emp.id, f)}
-                          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#e2e5ed] px-3 py-2 text-[13px] dark:border-[#2e3347]"
+                          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-linea px-3 py-2 text-xs"
                         >
                           <Plus size={16} strokeWidth={1.5} />
                           {DIAS_CORTO[diasSemana.findIndex((d) => toISODate(d) === f)]}{' '}

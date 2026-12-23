@@ -4,14 +4,14 @@ export function puestoPillClass(puesto) {
     .normalize('NFD')
     .replace(/\u0300/g, '')
   if (p === 'sala')
-    return 'bg-blue-500/20 text-blue-600 dark:text-blue-400'
+    return 'bg-info-fondo text-info'
   if (p === 'cocina')
-    return 'bg-orange-500/20 text-orange-600 dark:text-orange-400'
+    return 'bg-aviso-fondo text-aviso'
   if (p === 'barra')
-    return 'bg-purple-500/20 text-purple-600 dark:text-purple-400'
+    return 'bg-info-fondo text-info'
   if (p === 'almacen' || p === 'almacén')
-    return 'bg-gray-500/20 text-gray-600 dark:text-gray-400'
-  return 'bg-[#e2e5ed]/40 text-[#374151] dark:bg-[#2e3347]/60 dark:text-[#9ca3af]'
+    return 'bg-campo text-suave'
+  return 'bg-linea text-tinta'
 }
 
 export function mondayOfDate(ref) {

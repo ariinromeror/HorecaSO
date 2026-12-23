@@ -138,28 +138,28 @@ export default function EscaneoIAModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 sm:items-center">
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e2e5ed] bg-white shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
-        <div className="flex items-center justify-between border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-tinta/60 p-4 sm:items-center">
+      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-linea bg-hoja shadow-xl">
+        <div className="flex items-center justify-between border-b border-linea p-4">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-tinta">
             <ScanLine size={22} strokeWidth={1.5} />
             Escanear con IA
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-[#f0f2f5] dark:hover:bg-[#222536]"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
           >
             <X size={20} strokeWidth={1.5} />
           </button>
         </div>
         <div className="space-y-4 p-4">
-          <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="text-sm text-suave">
             Sube una foto de la factura
           </p>
-          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-[#e2e5ed] py-8 dark:border-[#2e3347]">
-            <Upload size={32} strokeWidth={1.5} className="text-amber-500" />
-            <span className="text-sm text-[#111827] dark:text-[#e8eaf0]">
+          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-linea py-8">
+            <Upload size={32} strokeWidth={1.5} className="text-verde" />
+            <span className="text-sm text-tinta">
               {file ? file.name : 'Elegir imagen'}
             </span>
             <input
@@ -189,7 +189,7 @@ export default function EscaneoIAModal({
           </button>
 
           {resultadoIA?.error && lineasEdit.length === 0 ? (
-            <p className="text-sm text-amber-600 dark:text-amber-400">
+            <p className="text-sm text-aviso">
               {resultadoIA.error}. Puedes crear la factura manualmente con
               &quot;Nueva factura&quot;.
             </p>

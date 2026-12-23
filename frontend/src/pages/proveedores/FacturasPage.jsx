@@ -23,7 +23,7 @@ export default function FacturasPage() {
       <header className="mb-6 flex flex-wrap justify-end gap-2">
           <Link
             to="/proveedores"
-            className="inline-flex h-12 items-center rounded-lg border border-[#e2e5ed] px-4 text-sm font-medium text-[#111827] dark:border-[#2e3347] dark:text-[#e8eaf0]"
+            className="inline-flex h-12 items-center rounded-lg border border-linea px-4 text-sm font-medium text-tinta"
           >
             Proveedores
           </Link>
@@ -43,7 +43,7 @@ export default function FacturasPage() {
                   f.setResultadoIA(null)
                   f.setModalIA(true)
                 }}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-amber-500/50 bg-amber-500/10 px-4 text-sm font-semibold text-amber-800 dark:text-amber-400"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-verde bg-toque px-4 text-sm font-semibold text-verde"
               >
                 <ScanLine size={18} strokeWidth={1.5} />
                 Escanear con IA
@@ -56,8 +56,8 @@ export default function FacturasPage() {
         <div
           className={`mb-4 flex items-center gap-2 rounded-lg border px-4 py-2 text-sm ${
             f.feedback.type === 'ok'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              : 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400'
+              ? 'border-verde bg-toque text-verde'
+              : 'border-rojo bg-rojo-fondo text-rojo'
           }`}
         >
           {f.feedback.type === 'ok' ? (

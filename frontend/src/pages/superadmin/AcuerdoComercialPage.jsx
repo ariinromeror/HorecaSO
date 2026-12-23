@@ -16,15 +16,15 @@ import {
 } from '../../services/api'
 
 const CARD =
-  'rounded-xl border border-[#e2e5ed] bg-white p-5 dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja p-5'
 const INPUT =
-  'w-full min-w-0 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0] focus:outline-none focus:border-amber-500'
+  'w-full min-w-0 rounded-lg border border-linea bg-campo px-4 py-3 text-[15px] text-tinta focus:outline-none focus:border-verde'
 const LABEL =
-  'mb-1 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]'
+  'mb-1 block text-sm font-medium text-suave'
 const BTN_PRIMARY =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-verde px-4 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 const BTN_SECONDARY =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 font-medium text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0] disabled:opacity-40'
+  'inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-linea bg-campo px-4 font-medium text-tinta disabled:opacity-40'
 
 const MODULO_OPTS = [
   { id: 'sala', label: 'Sala / caja' },
@@ -327,20 +327,20 @@ export default function AcuerdoComercialPage() {
 
   if (loading) {
     return (
-      <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="text-[15px] text-suave">
         Cargando…
       </p>
     )
   }
 
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-col gap-6 text-[#111827] dark:text-[#e8eaf0]">
+    <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-col gap-6 text-tinta">
       <div>
-        <h1 className="flex items-center gap-2 text-xl font-bold text-amber-500">
+        <h1 className="flex items-center gap-2 text-xl font-bold text-verde">
           <FileSignature size={24} strokeWidth={1.5} aria-hidden />
           Acuerdo comercial
         </h1>
-        <p className="mt-1 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mt-1 text-[15px] text-suave">
           Rellena tus datos de proveedor (NIF opcional si aún no eres
           autónomo), crea el acuerdo del restaurante y genera el PDF para que
           el cliente firme.
@@ -348,19 +348,19 @@ export default function AcuerdoComercialPage() {
       </div>
 
       {feedback ? (
-        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-emerald-600 dark:text-emerald-400">
+        <div className="rounded-lg border border-verde bg-toque px-4 py-3 text-verde">
           {feedback}
         </div>
       ) : null}
       {error ? (
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-red-600 dark:text-red-400">
+        <div className="rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-rojo">
           {typeof error === 'string' ? error : 'Error'}
         </div>
       ) : null}
 
       <section className={CARD}>
         <h2 className="mb-2 text-lg font-semibold">Mis datos (Proveedor)</h2>
-        <p className="mb-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-4 text-sm text-suave">
           Puedes guardar la plantilla sin NIF hasta darte de alta; actualízalo
           después. Mínimo: marca/nombre + email.
         </p>
@@ -448,7 +448,7 @@ export default function AcuerdoComercialPage() {
             <h2 className="font-semibold">Acuerdos</h2>
             <button
               type="button"
-              className="inline-flex h-10 items-center gap-1 rounded-lg bg-amber-500 px-3 text-sm font-semibold text-black"
+              className="inline-flex h-10 items-center gap-1 rounded-lg bg-verde px-3 text-sm font-semibold text-white"
               onClick={handleNuevo}
             >
               <Plus size={18} strokeWidth={1.5} aria-hidden />
@@ -457,7 +457,7 @@ export default function AcuerdoComercialPage() {
           </div>
           <ul className="flex max-h-[28rem] flex-col gap-1 overflow-y-auto">
             {lista.length === 0 ? (
-              <li className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <li className="text-sm text-suave">
                 Ningún borrador aún.
               </li>
             ) : (
@@ -469,14 +469,14 @@ export default function AcuerdoComercialPage() {
                     className={[
                       'w-full rounded-lg px-3 py-2 text-left text-sm transition-colors',
                       selectedId === item.id
-                        ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                        : 'hover:bg-[#f0f2f5] dark:hover:bg-[#222536]',
+                        ? 'bg-toque text-verde'
+                        : 'hover:bg-toque',
                     ].join(' ')}
                   >
                     <span className="line-clamp-2 font-medium">
                       {item.cliente_nombre_comercial || 'Sin nombre'}
                     </span>
-                    <span className="block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                    <span className="block text-xs text-suave">
                       {item.fecha_acuerdo || '—'} · {precioLabel(item.precio_tipo)}
                     </span>
                   </button>
@@ -488,11 +488,11 @@ export default function AcuerdoComercialPage() {
 
         <section className={CARD}>
           <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
-            <FileText size={20} strokeWidth={1.5} className="text-amber-500" />
+            <FileText size={20} strokeWidth={1.5} className="text-verde" />
             {selectedId ? 'Editar acuerdo' : 'Nuevo acuerdo'}
           </h2>
 
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-suave">
             Cliente (restaurante)
           </h3>
           <div className="mb-4 grid gap-3 sm:grid-cols-2">
@@ -571,7 +571,7 @@ export default function AcuerdoComercialPage() {
             </div>
           </div>
 
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-suave">
             Periodo y precio
           </h3>
           <div className="mb-4 grid gap-3 sm:grid-cols-3">
@@ -661,7 +661,7 @@ export default function AcuerdoComercialPage() {
             ) : null}
           </div>
 
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-suave">
             Módulos incluidos
           </h3>
           <div className="mb-3 flex flex-wrap gap-2">
@@ -675,8 +675,8 @@ export default function AcuerdoComercialPage() {
                   className={[
                     'h-10 rounded-lg border px-3 text-sm font-medium',
                     on
-                      ? 'border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                      : 'border-[#e2e5ed] dark:border-[#2e3347]',
+                      ? 'border-verde bg-toque text-verde'
+                      : 'border-linea',
                   ].join(' ')}
                 >
                   {label}
@@ -695,7 +695,7 @@ export default function AcuerdoComercialPage() {
             />
           </div>
 
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-suave">
             Proveedor en este PDF (editable)
           </h3>
           <div className="mb-6 grid gap-3 sm:grid-cols-2">
@@ -765,7 +765,7 @@ export default function AcuerdoComercialPage() {
             </button>
           </div>
           {!selectedId ? (
-            <p className="mt-2 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-2 text-sm text-suave">
               Guarda el acuerdo la primera vez; después podrás generar el PDF.
             </p>
           ) : null}

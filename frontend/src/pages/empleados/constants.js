@@ -17,16 +17,16 @@ export const MESES = [
 ]
 
 export const NOMINAS_INPUT =
-  'w-full min-w-0 max-w-full min-h-[48px] rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
-export const NOMINAS_SELECT = `${NOMINAS_INPUT} appearance-none bg-[#f0f2f5] dark:bg-[#222536]`
+  'w-full min-w-0 max-w-full min-h-[48px] rounded-lg border border-linea bg-campo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
+export const NOMINAS_SELECT = `${NOMINAS_INPUT} appearance-none bg-campo`
 export const NOMINAS_BTN_PRIMARY =
-  'inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-amber-500 px-4 text-[15px] font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-verde px-4 text-[15px] font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 export const NOMINAS_BTN_GHOST =
-  'inline-flex h-12 min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] px-3 text-[15px] font-medium text-[#111827] dark:border-[#2e3347] dark:text-[#e8eaf0]'
+  'inline-flex h-12 min-h-[48px] items-center justify-center gap-2 rounded-lg border border-linea px-3 text-[15px] font-medium text-tinta'
 export const NOMINAS_SURFACE =
-  'rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja'
 export const NOMINAS_CARD_SM =
-  'rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] px-3 py-2 dark:border-[#2e3347] dark:bg-[#0f1117]'
+  'rounded-lg border border-linea bg-fondo px-3 py-2'
 
 export function eur(n) {
   if (n == null || Number.isNaN(Number(n))) return '0.00 €'
@@ -80,15 +80,15 @@ export const PUESTO_OPTIONS = [
 ]
 
 export const CUADRANTE_SELECT =
-  'w-full min-w-0 max-w-full min-h-[48px] rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 max-w-full min-h-[48px] rounded-lg border border-linea bg-campo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
 export const CUADRANTE_INPUT =
-  'w-full min-w-0 max-w-full min-h-[48px] rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 max-w-full min-h-[48px] rounded-lg border border-linea bg-campo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
 export const CUADRANTE_BTN_PRIMARY =
-  'inline-flex h-12 min-h-[48px] items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-[15px] font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-12 min-h-[48px] items-center justify-center gap-2 rounded-lg bg-verde px-4 text-[15px] font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 export const CUADRANTE_BTN_SECONDARY =
-  'inline-flex h-12 min-h-[48px] items-center justify-center rounded-lg border border-[#e2e5ed] bg-white px-4 text-[15px] font-semibold text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0]'
+  'inline-flex h-12 min-h-[48px] items-center justify-center rounded-lg border border-linea bg-hoja px-4 text-[15px] font-semibold text-tinta'
 export const CUADRANTE_SURFACE =
-  'rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja'
 
 export const FICHAJES_SELECT = CUADRANTE_SELECT
 export const FICHAJES_INPUT = CUADRANTE_INPUT
@@ -98,14 +98,14 @@ export const FICHAJES_SURFACE = CUADRANTE_SURFACE
 export const ROLES_EMPLEADOS = ['admin', 'director']
 
 export const EMPLEADOS_INPUT =
-  'w-full min-w-0 max-w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
-export const EMPLEADOS_SELECT = `${EMPLEADOS_INPUT} appearance-none bg-[#f0f2f5] dark:bg-[#222536]`
+  'w-full min-w-0 max-w-full rounded-lg border border-linea bg-campo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
+export const EMPLEADOS_SELECT = `${EMPLEADOS_INPUT} appearance-none bg-campo`
 export const EMPLEADOS_BTN_PRIMARY =
-  'inline-flex h-12 min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-[15px] font-semibold text-black transition-colors hover:bg-amber-600 disabled:opacity-40 sm:w-auto'
+  'inline-flex h-12 min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-verde px-4 text-[15px] font-semibold text-white transition-colors hover:bg-verde-fuerte disabled:opacity-40 sm:w-auto'
 export const EMPLEADOS_BTN_SECONDARY =
-  'inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg border border-[#e2e5ed] bg-white px-4 text-[15px] font-semibold text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0] sm:w-auto'
+  'inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg border border-linea bg-hoja px-4 text-[15px] font-semibold text-tinta sm:w-auto'
 export const EMPLEADOS_SURFACE =
-  'rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja'
 
 export const CONTRATO_OPCIONES = [
   { value: '', label: 'Seleccionar…' },

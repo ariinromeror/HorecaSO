@@ -20,21 +20,21 @@ export default function ClienteModal({
   if (!modalCliente) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
-        className={`${SURFACE} max-h-[92vh] w-full max-w-2xl overflow-y-auto p-6 shadow-xl dark:bg-[#1a1d27]`}
+        className={`${SURFACE} max-h-[92vh] w-full max-w-2xl overflow-y-auto p-6 shadow-xl`}
       >
-        <h2 className="mb-4 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-4 text-lg font-bold text-tinta">
           {modalCliente.modo === 'nuevo' ? 'Nuevo cliente' : 'Editar cliente'}
         </h2>
         {modalClienteError ? (
-          <p className="mb-3 text-sm text-red-600 dark:text-red-400">
+          <p className="mb-3 text-sm text-rojo">
             {modalClienteError}
           </p>
         ) : null}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Nombre *
             </label>
             <input
@@ -47,7 +47,7 @@ export default function ClienteModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Email
             </label>
             <input
@@ -60,7 +60,7 @@ export default function ClienteModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Teléfono
             </label>
             <input
@@ -73,7 +73,7 @@ export default function ClienteModal({
             />
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Fecha de nacimiento
             </label>
             <input
@@ -89,7 +89,7 @@ export default function ClienteModal({
             />
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Preferencias
             </label>
             <textarea
@@ -105,7 +105,7 @@ export default function ClienteModal({
             />
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Notas
             </label>
             <textarea
@@ -118,22 +118,22 @@ export default function ClienteModal({
             />
           </div>
           <div className="md:col-span-2">
-            <p className="mb-2 text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+            <p className="mb-2 text-sm font-semibold text-tinta">
               Alérgenos
             </p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {ALERGENOS.map((a) => (
                 <label
                   key={a.slug}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] px-3 py-2 dark:border-[#2e3347] dark:bg-[#0f1117]"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-linea bg-fondo px-3 py-2"
                 >
                   <input
                     type="checkbox"
                     checked={formCliente.alergenos.has(a.slug)}
                     onChange={() => toggleAlergeno(a.slug)}
-                    className="h-4 w-4 rounded border-[#e2e5ed] text-amber-500 focus:ring-amber-500 dark:border-[#2e3347]"
+                    className="h-4 w-4 rounded border-linea text-verde focus:ring-verde"
                   />
-                  <span className="text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+                  <span className="text-[15px] text-tinta">
                     {a.label}
                   </span>
                 </label>

@@ -39,7 +39,7 @@ export function LotesTabPanel({
           <div>
             <label
               htmlFor="fifo-articulo"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Artículo
             </label>
@@ -59,7 +59,7 @@ export function LotesTabPanel({
             </select>
           </div>
           <div className="flex flex-col justify-end">
-            <span className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]">
+            <span className="mb-1 block text-xs font-medium text-suave">
               Solo activos
             </span>
             <button
@@ -68,8 +68,8 @@ export function LotesTabPanel({
               aria-pressed={soloActivos}
               className={`inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg border px-4 text-[15px] font-semibold transition-colors ${
                 soloActivos
-                  ? 'border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400'
-                  : 'border-[#e2e5ed] bg-white text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0]'
+                  ? 'border-verde bg-toque text-verde'
+                  : 'border-linea bg-hoja text-white'
               }`}
             >
               {soloActivos ? 'Sí' : 'No'}
@@ -84,7 +84,7 @@ export function LotesTabPanel({
               setModalNuevoErr(null)
               setModalNuevo(true)
             }}
-            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-amber-500 px-4 text-[15px] font-semibold text-black transition-colors hover:bg-amber-600 sm:w-auto"
+            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-verde px-4 text-[15px] font-semibold text-white transition-colors hover:bg-verde-fuerte sm:w-auto"
           >
             Nuevo lote
           </button>
@@ -95,7 +95,7 @@ export function LotesTabPanel({
               setModalConsumirErr(null)
               setModalConsumir(true)
             }}
-            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-red-600 px-4 text-[15px] font-semibold text-white transition-colors hover:bg-red-700 sm:w-auto"
+            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-rojo px-4 text-[15px] font-semibold text-white transition-colors hover:bg-rojo-fuerte sm:w-auto"
           >
             Consumir
           </button>
@@ -103,7 +103,7 @@ export function LotesTabPanel({
       </div>
 
       {errorLotes ? (
-        <p className="text-sm text-red-600 dark:text-red-400">{errorLotes}</p>
+        <p className="text-sm text-rojo">{errorLotes}</p>
       ) : null}
 
       {loadingLotes && !lotes.length ? (
@@ -131,7 +131,7 @@ export function LotesTabPanel({
                   return (
                     <tr
                       key={row.id}
-                      className="text-[#111827] dark:text-[#e8eaf0]"
+                      className="text-tinta"
                     >
                       <td className={`${TABLE_CELL_FIFO} font-medium`}>
                         {row.nombre_articulo || articuloLabel(row.articulo_id)}
@@ -141,7 +141,7 @@ export function LotesTabPanel({
                       </td>
                       <td className={TABLE_CELL_FIFO}>
                         {row.cantidad}{' '}
-                        <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                        <span className="text-suave">
                           {row.unidad_medida || ''}
                         </span>
                       </td>
@@ -158,7 +158,7 @@ export function LotesTabPanel({
                             : '—'}
                         </span>
                       </td>
-                      <td className={`${TABLE_CELL_FIFO} text-[#6b7280] dark:text-[#8b90a7]`}>
+                      <td className={`${TABLE_CELL_FIFO} text-suave`}>
                         {formatFecha(row.created_at)}
                       </td>
                     </tr>
@@ -173,18 +173,18 @@ export function LotesTabPanel({
               const dCad = diasHastaCaducidad(row.fecha_caducidad)
               return (
                 <div key={row.id} className={`${SURFACE_FIFO} p-4`}>
-                  <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                  <p className="font-semibold text-tinta">
                     {row.nombre_articulo || articuloLabel(row.articulo_id)}
                   </p>
                   <dl className="horeca-body-text mt-3 space-y-2 text-sm">
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                      <dt className="text-suave">
                         Lote
                       </dt>
                       <dd>{row.numero_lote?.trim() || '—'}</dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                      <dt className="text-suave">
                         Cantidad
                       </dt>
                       <dd>
@@ -192,13 +192,13 @@ export function LotesTabPanel({
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                      <dt className="text-suave">
                         Coste unit.
                       </dt>
                       <dd>{Number(row.coste_unitario).toFixed(2)} €</dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                      <dt className="text-suave">
                         Valor
                       </dt>
                       <dd>
@@ -206,7 +206,7 @@ export function LotesTabPanel({
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                      <dt className="text-suave">
                         Caducidad
                       </dt>
                       <dd className={caducidadLotesClass(dCad)}>
@@ -216,10 +216,10 @@ export function LotesTabPanel({
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                      <dt className="text-suave">
                         Fecha entrada
                       </dt>
-                      <dd className="text-[#6b7280] dark:text-[#8b90a7]">
+                      <dd className="text-suave">
                         {formatFecha(row.created_at)}
                       </dd>
                     </div>
