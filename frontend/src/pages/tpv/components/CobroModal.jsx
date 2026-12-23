@@ -77,17 +77,17 @@ export default function CobroModal({
   return (
     <>
       <div className="mb-3 flex items-baseline justify-between">
-        <span className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <span className="text-sm text-suave">
           Total
         </span>
-        <span className="text-4xl font-bold text-amber-500">
+        <span className="text-4xl font-bold text-verde">
           {formatEuro(ticket?.total)}
         </span>
       </div>
 
       {divisionError ? (
         <div
-          className="mb-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+          className="mb-3 rounded-lg border border-rojo bg-rojo-fondo px-3 py-2 text-sm text-rojo"
           role="alert"
         >
           {divisionError}
@@ -99,7 +99,7 @@ export default function CobroModal({
           <select
             value={metodoPago}
             onChange={(e) => setMetodoPago(e.target.value)}
-            className="h-12 w-full min-w-0 max-w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+            className="h-12 w-full min-w-0 max-w-full rounded-lg border border-linea bg-campo px-3 text-[15px] text-tinta focus:border-verde focus:outline-none"
           >
             {METODOS_DIVISION.map((m) => (
               <option key={m.value} value={m.value}>
@@ -112,7 +112,7 @@ export default function CobroModal({
               type="button"
               disabled={!lineas.length || cobrarLoading}
               onClick={handleCobrar}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-amber-500 text-sm font-bold text-black transition-colors active:bg-amber-600 hover:bg-amber-600 disabled:opacity-40"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-verde text-sm font-bold text-white transition-colors active:bg-verde-fuerte hover:bg-verde-fuerte disabled:opacity-40"
             >
               <DollarSign size={18} strokeWidth={1.5} />
               Cobro simple
@@ -121,7 +121,7 @@ export default function CobroModal({
               type="button"
               disabled={!lineas.length || cobrarLoading}
               onClick={iniciarDivision}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] text-sm font-semibold text-[#111827] transition-colors active:bg-[#e8eaef] hover:bg-[#e8eaef] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0] dark:hover:bg-[#2e3347] disabled:opacity-40"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-linea bg-campo text-sm font-semibold text-tinta transition-colors active:bg-toque hover:bg-toque disabled:opacity-40"
             >
               <SplitSquareHorizontal size={18} strokeWidth={1.5} />
               Dividir cuenta
@@ -130,13 +130,13 @@ export default function CobroModal({
               type="button"
               disabled={!lineas.length}
               onClick={handlePrintComanda}
-              className="flex h-auto min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg border border-[#e2e5ed] bg-white px-3 py-2 text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0] disabled:opacity-40"
+              className="flex h-auto min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg border border-linea bg-hoja px-3 py-2 text-tinta disabled:opacity-40"
             >
               <span className="flex items-center gap-2 text-sm font-semibold">
                 <Printer size={18} strokeWidth={1.5} />
                 Comanda cocina
               </span>
-              <span className="text-xs font-normal text-[#6b7280] dark:text-[#8b90a7]">
+              <span className="text-xs font-normal text-suave">
                 Sin precios · cocina/barra
               </span>
             </button>
@@ -144,13 +144,13 @@ export default function CobroModal({
               type="button"
               disabled={!lineas.length}
               onClick={handlePrintTicket}
-              className="flex h-auto min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-amber-700 dark:text-amber-400 disabled:opacity-40"
+              className="flex h-auto min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg border border-verde bg-toque px-3 py-2 text-verde disabled:opacity-40"
             >
               <span className="flex items-center gap-2 text-sm font-semibold">
                 <Printer size={18} strokeWidth={1.5} />
                 Ticket cliente
               </span>
-              <span className="text-xs font-normal text-amber-700/80 dark:text-amber-400/80">
+              <span className="text-xs font-normal text-verde">
                 Con precios y total
               </span>
             </button>

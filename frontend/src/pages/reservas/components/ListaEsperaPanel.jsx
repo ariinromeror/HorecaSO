@@ -26,9 +26,9 @@ export default function ListaEsperaPanel({
         {listaTick}
       </span>
       <div
-        className={`${SURFACE} mb-6 p-4 dark:bg-[#1a1d27]`}
+        className={`${SURFACE} mb-6 p-4`}
       >
-        <p className="mb-3 text-sm font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-3 text-sm font-semibold text-suave">
           Añadir a lista de espera
         </p>
         <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end">
@@ -99,7 +99,7 @@ export default function ListaEsperaPanel({
       </div>
 
       {errorLista ? (
-        <p className="mb-4 text-red-600 dark:text-red-400">{errorLista}</p>
+        <p className="mb-4 text-rojo">{errorLista}</p>
       ) : null}
 
       {loadingLista ? (
@@ -111,29 +111,29 @@ export default function ListaEsperaPanel({
           <div className={`hidden md:block ${SURFACE} overflow-x-auto`}>
             <table className="horeca-body-text w-full min-w-[900px] text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                <tr className="border-b border-linea">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Cliente
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Tel
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Personas
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Llegada
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Transcurrido
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Espera estimada
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Estado
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Acciones
                   </th>
                 </tr>
@@ -142,7 +142,7 @@ export default function ListaEsperaPanel({
                 {lista.map((row) => (
                   <tr
                     key={row.id}
-                    className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                    className="border-b border-linea"
                   >
                     <td className="px-4 py-3 font-medium">
                       {row.nombre_cliente}
@@ -180,7 +180,7 @@ export default function ListaEsperaPanel({
                           type="button"
                           disabled={patchingListaId === row.id}
                           onClick={() => patchListaEstado(row.id, 'avisado')}
-                          className="h-12 min-h-[48px] rounded-lg bg-amber-500 px-3 text-sm font-semibold text-black hover:bg-amber-600 disabled:opacity-40"
+                          className="h-12 min-h-[48px] rounded-lg bg-verde px-3 text-sm font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40"
                         >
                           Avisar
                         </button>
@@ -188,7 +188,7 @@ export default function ListaEsperaPanel({
                           type="button"
                           disabled={patchingListaId === row.id}
                           onClick={() => patchListaEstado(row.id, 'sentado')}
-                          className="h-12 min-h-[48px] rounded-lg bg-emerald-600 px-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
+                          className="h-12 min-h-[48px] rounded-lg bg-verde px-3 text-sm font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40"
                         >
                           Sentar
                         </button>
@@ -198,7 +198,7 @@ export default function ListaEsperaPanel({
                           onClick={() =>
                             patchListaEstado(row.id, 'cancelado')
                           }
-                          className="h-12 min-h-[48px] rounded-lg bg-red-600 px-3 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-40"
+                          className="h-12 min-h-[48px] rounded-lg bg-rojo px-3 text-sm font-semibold text-white hover:bg-rojo-fuerte disabled:opacity-40"
                         >
                           Cancelar
                         </button>
@@ -221,7 +221,7 @@ export default function ListaEsperaPanel({
                     {row.estado}
                   </span>
                 </div>
-                <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="text-sm text-suave">
                   {row.telefono} · {row.num_personas} pers.
                 </p>
                 <p className="mt-1 text-sm">
@@ -230,11 +230,11 @@ export default function ListaEsperaPanel({
                     ? new Date(row.hora_llegada).toLocaleString('es-ES')
                     : '—'}
                 </p>
-                <p className="text-sm text-amber-500">
+                <p className="text-sm text-verde">
                   Esperando: {minutosTranscurridos(row.hora_llegada)}
                 </p>
                 {row.tiempo_estimado != null ? (
-                  <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                  <p className="text-sm text-suave">
                     Estimado: {row.tiempo_estimado} min
                   </p>
                 ) : null}
@@ -251,7 +251,7 @@ export default function ListaEsperaPanel({
                     type="button"
                     disabled={patchingListaId === row.id}
                     onClick={() => patchListaEstado(row.id, 'sentado')}
-                    className="h-12 w-full rounded-lg bg-emerald-600 font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
+                    className="h-12 w-full rounded-lg bg-verde font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40"
                   >
                     Sentar
                   </button>
@@ -259,7 +259,7 @@ export default function ListaEsperaPanel({
                     type="button"
                     disabled={patchingListaId === row.id}
                     onClick={() => patchListaEstado(row.id, 'cancelado')}
-                    className="h-12 w-full rounded-lg bg-red-600 font-semibold text-white hover:bg-red-700 disabled:opacity-40"
+                    className="h-12 w-full rounded-lg bg-rojo font-semibold text-white hover:bg-rojo-fuerte disabled:opacity-40"
                   >
                     Cancelar
                   </button>

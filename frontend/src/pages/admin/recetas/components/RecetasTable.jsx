@@ -53,13 +53,13 @@ export default function RecetasTable({
       {!sinDatos ? (
         <>
           <div className="mb-6 flex flex-wrap gap-3">
-            <span className="inline-flex items-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-500">
+            <span className="inline-flex items-center rounded-lg border border-verde bg-toque px-4 py-2 text-sm font-medium text-verde">
               Verde {conteos.verde} platos
             </span>
-            <span className="inline-flex items-center rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-500">
+            <span className="inline-flex items-center rounded-lg border border-aviso bg-aviso-fondo px-4 py-2 text-sm font-medium text-aviso">
               Amarillo {conteos.amarillo} platos
             </span>
-            <span className="inline-flex items-center rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2 text-sm font-medium text-red-500">
+            <span className="inline-flex items-center rounded-lg border border-rojo bg-rojo-fondo px-4 py-2 text-sm font-medium text-rojo">
               Rojo {conteos.rojo} platos
             </span>
           </div>
@@ -77,8 +77,8 @@ export default function RecetasTable({
                 onClick={() => setFiltroColor(f.id)}
                 className={`h-10 rounded-lg px-4 text-[15px] font-medium transition-colors ${
                   filtroColor === f.id
-                    ? 'bg-amber-500 text-black'
-                    : 'border border-[#e2e5ed] bg-[#f0f2f5] text-[#6b7280] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#8b90a7]'
+                    ? 'bg-verde text-white'
+                    : 'border border-linea bg-campo text-suave'
                 }`}
               >
                 {f.label}
@@ -89,28 +89,28 @@ export default function RecetasTable({
       ) : null}
 
       {loadingSemaforo ? (
-        <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="text-[15px] text-suave">
           Cargando…
         </p>
       ) : sinDatos ? (
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-8 text-center dark:border-[#2e3347] dark:bg-[#1a1d27]">
+        <div className="rounded-xl border border-linea bg-hoja p-8 text-center">
           <BookOpen
             size={48}
             strokeWidth={1.5}
-            className="mx-auto text-amber-500"
+            className="mx-auto text-verde"
             aria-hidden
           />
-          <h3 className="mt-4 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+          <h3 className="mt-4 text-lg font-bold text-tinta">
             Aún no hay platos con receta
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mx-auto mt-2 max-w-md text-[15px] text-suave">
             Aquí solo salen productos de Carta marcados con «tiene receta».
             Puedes activar ese marcador en Carta o crear el plato y sus
             ingredientes en Elaboraciones.
           </p>
           {apiError ? (
             <p
-              className="mx-auto mt-4 max-w-md rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400"
+              className="mx-auto mt-4 max-w-md rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-sm text-rojo"
               role="alert"
             >
               {apiError}
@@ -119,7 +119,7 @@ export default function RecetasTable({
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/admin/carta"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] px-5 font-medium text-[#111827] dark:border-[#2e3347] dark:text-[#e8eaf0]"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-linea px-5 font-medium text-tinta"
             >
               <BookOpen size={20} strokeWidth={1.5} />
               Ir a Carta
@@ -133,7 +133,7 @@ export default function RecetasTable({
             </Link>
             <Link
               to="/admin/recetas/elaboraciones"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] px-5 font-medium text-[#111827] dark:border-[#2e3347] dark:text-[#e8eaf0]"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-linea px-5 font-medium text-tinta"
             >
               <Layers size={20} strokeWidth={1.5} />
               Elaboraciones
@@ -141,14 +141,14 @@ export default function RecetasTable({
           </div>
         </div>
       ) : filtroVacio ? (
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-6 text-center dark:border-[#2e3347] dark:bg-[#1a1d27]">
-          <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <div className="rounded-xl border border-linea bg-hoja p-6 text-center">
+          <p className="text-[15px] text-suave">
             No hay platos con ese color de semáforo.
           </p>
           <button
             type="button"
             onClick={() => setFiltroColor('todos')}
-            className="mt-4 h-12 rounded-lg bg-amber-500 px-5 font-semibold text-black hover:bg-amber-600"
+            className="mt-4 h-12 rounded-lg bg-verde px-5 font-semibold text-white hover:bg-verde-fuerte"
           >
             Ver todos
           </button>
@@ -157,7 +157,7 @@ export default function RecetasTable({
         <div className="space-y-8">
           {conReceta.some((r) => cardsFiltradas.includes(r)) ? (
             <section>
-              <h3 className="mb-3 text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+              <h3 className="mb-3 text-[15px] font-semibold text-tinta">
                 Con receta e ingredientes
               </h3>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
@@ -181,10 +181,10 @@ export default function RecetasTable({
           ) : null}
           {sinReceta.some((r) => cardsFiltradas.includes(r)) ? (
             <section>
-              <h3 className="mb-1 text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+              <h3 className="mb-1 text-[15px] font-semibold text-tinta">
                 Sin receta todavía
               </h3>
-              <p className="mb-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <p className="mb-3 text-sm text-suave">
                 Pulsa la tarjeta para enlazar el producto a una receta nueva, o
                 abre Elaboraciones para el editor completo con ingredientes.
               </p>

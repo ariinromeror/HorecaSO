@@ -1,11 +1,11 @@
 export const ROLES_ACCESO = ['admin', 'director']
 
 export const INPUT =
-  'w-full min-w-0 max-w-full rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#0f1117] dark:text-[#e8eaf0]'
+  'w-full min-w-0 max-w-full rounded-lg border border-linea bg-fondo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
 export const SELECT = `${INPUT} appearance-none`
 export const SURFACE =
-  'rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]'
-export const PAGE_BG = 'min-h-full bg-[#f4f6f9] dark:bg-[#0f1117]'
+  'rounded-xl border border-linea bg-hoja'
+export const PAGE_BG = 'min-h-full bg-fondo'
 export const TAB_BTN =
   'h-12 min-h-[48px] border-b-2 px-4 text-[15px] font-semibold transition-colors'
 
@@ -58,14 +58,14 @@ export function fmtNum(n, suffix = '') {
 export function badgeClasificacion(cls) {
   const c = String(cls || '').toLowerCase()
   if (c === 'estrella')
-    return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+    return 'bg-toque text-verde'
   if (c === 'vaca')
-    return 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+    return 'bg-aviso-fondo text-aviso'
   if (c === 'interrogante')
-    return 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+    return 'bg-info-fondo text-info'
   if (c === 'perro')
-    return 'bg-red-500/15 text-red-600 dark:text-red-400'
-  return 'bg-gray-500/15 text-gray-600 dark:text-gray-400'
+    return 'bg-rojo-fondo text-rojo'
+  return 'bg-campo text-suave'
 }
 
 export const BCG_ORDER = ['interrogante', 'estrella', 'perro', 'vaca']
@@ -75,28 +75,28 @@ export const BCG_META = {
     label: 'Interrogante',
     sub: 'Baja popularidad · Alto margen',
     cellClass:
-      'border-blue-500/30 bg-blue-500/5 dark:bg-blue-500/10',
-    titleClass: 'text-blue-600 dark:text-blue-400',
+      'border-info bg-info-fondo',
+    titleClass: 'text-info',
   },
   estrella: {
     label: 'Ganador',
     sub: 'Alta popularidad · Alto margen',
     cellClass:
-      'border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10',
-    titleClass: 'text-emerald-600 dark:text-emerald-400',
+      'border-verde bg-toque',
+    titleClass: 'text-verde',
   },
   perro: {
     label: 'Bajo rendimiento',
     sub: 'Baja popularidad · Bajo margen',
-    cellClass: 'border-red-500/30 bg-red-500/5 dark:bg-red-500/10',
-    titleClass: 'text-red-600 dark:text-red-400',
+    cellClass: 'border-rojo bg-rojo-fondo',
+    titleClass: 'text-rojo',
   },
   vaca: {
     label: 'Motor de ventas',
     sub: 'Alta popularidad · Bajo margen',
     cellClass:
-      'border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10',
-    titleClass: 'text-amber-600 dark:text-amber-400',
+      'border-aviso bg-aviso-fondo',
+    titleClass: 'text-aviso',
   },
 }
 

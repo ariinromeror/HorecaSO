@@ -19,7 +19,7 @@ export default function LoteModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4"
       role="presentation"
     >
       <div
@@ -32,7 +32,7 @@ export default function LoteModal({
       >
         <h2
           id="fifo-modal-nuevo-title"
-          className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]"
+          className="text-lg font-bold text-tinta"
         >
           Nuevo lote
         </h2>
@@ -40,7 +40,7 @@ export default function LoteModal({
           <div>
             <label
               htmlFor="nl-articulo"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Artículo *
             </label>
@@ -63,7 +63,7 @@ export default function LoteModal({
           <div>
             <label
               htmlFor="nl-cantidad"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Cantidad *
             </label>
@@ -82,7 +82,7 @@ export default function LoteModal({
           <div>
             <label
               htmlFor="nl-coste"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Coste unitario *
             </label>
@@ -104,7 +104,7 @@ export default function LoteModal({
           <div>
             <label
               htmlFor="nl-cad"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Fecha caducidad
             </label>
@@ -124,7 +124,7 @@ export default function LoteModal({
           <div>
             <label
               htmlFor="nl-num"
-              className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+              className="mb-1 block text-xs font-medium text-suave"
             >
               Número de lote
             </label>
@@ -140,7 +140,7 @@ export default function LoteModal({
           </div>
         </div>
         {modalNuevoErr ? (
-          <p className="mt-3 text-sm text-red-600 dark:text-red-400">
+          <p className="mt-3 text-sm text-rojo">
             {modalNuevoErr}
           </p>
         ) : null}
@@ -157,7 +157,7 @@ export default function LoteModal({
             type="button"
             onClick={guardarNuevoLote}
             disabled={savingNuevo}
-            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-amber-500 px-4 text-[15px] font-semibold text-black hover:bg-amber-600 disabled:opacity-40 sm:w-auto"
+            className="inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg bg-verde px-4 text-[15px] font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40 sm:w-auto"
           >
             {savingNuevo ? 'Guardando…' : 'Guardar'}
           </button>

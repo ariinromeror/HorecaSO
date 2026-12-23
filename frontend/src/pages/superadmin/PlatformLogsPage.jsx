@@ -91,26 +91,26 @@ export default function PlatformLogsPage() {
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <ScrollText
-            className="text-amber-500"
+            className="text-verde"
             size={28}
             strokeWidth={1.5}
           />
           <div>
-            <h2 className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+            <h2 className="text-lg font-bold text-tinta">
               Logs de plataforma
             </h2>
-            <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-sm text-suave">
               Auditoría superadmin
             </p>
           </div>
         </div>
       </div>
 
-      <div className="mb-4 flex flex-col gap-3 rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:flex-row sm:flex-wrap sm:items-end">
+      <div className="mb-4 flex flex-col gap-3 rounded-xl border border-linea bg-hoja p-4 sm:flex-row sm:flex-wrap sm:items-end">
         <div className="flex min-w-[140px] flex-1 flex-col gap-1">
           <label
             htmlFor="log-desde"
-            className="text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+            className="text-xs font-medium text-suave"
           >
             Desde
           </label>
@@ -119,13 +119,13 @@ export default function PlatformLogsPage() {
             type="date"
             value={fechaDesde}
             onChange={(e) => setFechaDesde(e.target.value)}
-            className="rounded-lg border border-[#e2e5ed] bg-[#f9fafb] px-3 py-2 text-sm text-[#111827] dark:border-[#2e3347] dark:bg-[#14161f] dark:text-[#e8eaf0]"
+            className="rounded-lg border border-linea bg-campo px-3 py-2 text-sm text-tinta"
           />
         </div>
         <div className="flex min-w-[140px] flex-1 flex-col gap-1">
           <label
             htmlFor="log-hasta"
-            className="text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]"
+            className="text-xs font-medium text-suave"
           >
             Hasta
           </label>
@@ -134,13 +134,13 @@ export default function PlatformLogsPage() {
             type="date"
             value={fechaHasta}
             onChange={(e) => setFechaHasta(e.target.value)}
-            className="rounded-lg border border-[#e2e5ed] bg-[#f9fafb] px-3 py-2 text-sm text-[#111827] dark:border-[#2e3347] dark:bg-[#14161f] dark:text-[#e8eaf0]"
+            className="rounded-lg border border-linea bg-campo px-3 py-2 text-sm text-tinta"
           />
         </div>
         <button
           type="button"
           onClick={applyFilters}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-[#111827] hover:bg-amber-400"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-verde px-4 py-2 text-sm font-medium text-white hover:bg-verde-fuerte"
         >
           <Filter size={18} strokeWidth={1.5} />
           Aplicar filtros
@@ -149,7 +149,7 @@ export default function PlatformLogsPage() {
 
       {error ? (
         <div
-          className="mb-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-400"
+          className="mb-4 flex items-center gap-2 rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-sm text-rojo"
           role="alert"
         >
           <AlertTriangle size={18} strokeWidth={1.5} />
@@ -157,21 +157,21 @@ export default function PlatformLogsPage() {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="overflow-hidden rounded-xl border border-linea bg-hoja">
         <div className="overflow-x-auto">
           <table className="horeca-body-text w-full min-w-[720px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[#e2e5ed] bg-[#f9fafb] dark:border-[#2e3347] dark:bg-[#14161f]">
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+              <tr className="border-b border-linea bg-campo">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Fecha
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Actor
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Acción
                 </th>
-                <th className="px-4 py-3 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-3 font-semibold text-tinta">
                   Detalle
                 </th>
               </tr>
@@ -181,7 +181,7 @@ export default function PlatformLogsPage() {
                 <tr>
                   <td
                     colSpan={4}
-                    className="px-4 py-8 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-4 py-8 text-center text-suave"
                   >
                     Cargando…
                   </td>
@@ -190,7 +190,7 @@ export default function PlatformLogsPage() {
                 <tr>
                   <td
                     colSpan={4}
-                    className="px-4 py-8 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-4 py-8 text-center text-suave"
                   >
                     No hay registros
                   </td>
@@ -199,19 +199,19 @@ export default function PlatformLogsPage() {
                 data.items.map((row) => (
                   <tr
                     key={row.id}
-                    className="border-b border-[#e2e5ed] last:border-0 dark:border-[#2e3347]"
+                    className="border-b border-linea last:border-0"
                   >
-                    <td className="whitespace-nowrap px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="whitespace-nowrap px-4 py-3 text-suave">
                       {formatDate(row.created_at)}
                     </td>
-                    <td className="max-w-[140px] truncate px-4 py-3 font-mono text-xs text-[#111827] dark:text-[#e8eaf0]">
+                    <td className="max-w-[140px] truncate px-4 py-3 font-mono text-xs text-tinta">
                       {row.usuario_id || '—'}
                     </td>
-                    <td className="px-4 py-3 text-[#111827] dark:text-[#e8eaf0]">
+                    <td className="px-4 py-3 text-tinta">
                       {row.accion || row.modulo || '—'}
                     </td>
                     <td
-                      className="max-w-[280px] truncate px-4 py-3 text-[#6b7280] dark:text-[#8b90a7]"
+                      className="max-w-[280px] truncate px-4 py-3 text-suave"
                       title={formatDetalle(row.detalle)}
                     >
                       {formatDetalle(row.detalle)}
@@ -224,8 +224,8 @@ export default function PlatformLogsPage() {
         </div>
 
         {!loading && data.items.length > 0 ? (
-          <div className="flex flex-col items-stretch justify-between gap-3 border-t border-[#e2e5ed] px-4 py-3 dark:border-[#2e3347] sm:flex-row sm:items-center">
-            <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <div className="flex flex-col items-stretch justify-between gap-3 border-t border-linea px-4 py-3 sm:flex-row sm:items-center">
+            <p className="text-sm text-suave">
               Página {page} de {totalPages} · {data.total} registros
             </p>
             <div className="flex items-center gap-2">
@@ -233,7 +233,7 @@ export default function PlatformLogsPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2e5ed] px-3 py-1.5 text-sm font-medium text-[#374151] transition-colors enabled:hover:bg-[#f4f6f9] disabled:opacity-40 dark:border-[#2e3347] dark:text-[#c4c9d4] dark:enabled:hover:bg-[#222536]"
+                className="inline-flex items-center gap-1 rounded-lg border border-linea px-3 py-1.5 text-sm font-medium text-tinta transition-colors enabled:hover:bg-toque disabled:opacity-40"
               >
                 <ChevronLeft size={18} strokeWidth={1.5} />
                 Anterior
@@ -242,7 +242,7 @@ export default function PlatformLogsPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2e5ed] px-3 py-1.5 text-sm font-medium text-[#374151] transition-colors enabled:hover:bg-[#f4f6f9] disabled:opacity-40 dark:border-[#2e3347] dark:text-[#c4c9d4] dark:enabled:hover:bg-[#222536]"
+                className="inline-flex items-center gap-1 rounded-lg border border-linea px-3 py-1.5 text-sm font-medium text-tinta transition-colors enabled:hover:bg-toque disabled:opacity-40"
               >
                 Siguiente
                 <ChevronRight size={18} strokeWidth={1.5} />

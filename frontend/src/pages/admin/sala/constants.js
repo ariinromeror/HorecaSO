@@ -1,13 +1,13 @@
 export const INPUT =
-  'w-full min-w-0 max-w-full bg-[#f0f2f5] dark:bg-[#222536] border border-[#e2e5ed] dark:border-[#2e3347] rounded-lg px-4 py-3 text-[15px] text-[#111827] dark:text-[#e8eaf0] focus:outline-none focus:border-amber-500'
+  'w-full min-w-0 max-w-full bg-campo border border-linea rounded-lg px-4 py-3 text-[15px] text-tinta focus:outline-none focus:border-verde'
 export const CARD_BASE =
-  'bg-white dark:bg-[#1a1d27] border border-[#e2e5ed] dark:border-[#2e3347] rounded-xl'
+  'bg-hoja border border-linea rounded-xl'
 export const BTN_PRIMARY =
-  'h-12 px-6 bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
+  'h-12 px-6 bg-verde hover:bg-verde-fuerte text-white font-semibold rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2'
 export const BTN_SECONDARY =
-  'h-10 px-4 rounded-lg bg-[#f0f2f5] dark:bg-[#222536] border border-[#e2e5ed] dark:border-[#2e3347] text-[#111827] dark:text-[#e8eaf0] font-medium transition-colors inline-flex items-center justify-center gap-2'
+  'h-10 px-4 rounded-lg bg-campo border border-linea text-tinta font-medium transition-colors inline-flex items-center justify-center gap-2'
 export const BTN_DANGER =
-  'h-10 px-4 rounded-lg bg-red-500/10 text-red-500 border border-red-500/20 font-medium transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed'
+  'h-10 px-4 rounded-lg bg-rojo-fondo text-rojo border border-rojo font-medium transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed'
 
 export const ICON = { strokeWidth: 1.5, className: 'shrink-0' }
 
@@ -28,25 +28,25 @@ export function normZona(z) {
 export function zonaBadgeClass(z) {
   const zl = normZona(z)
   if (zl === 'interior' || zl === 'sala')
-    return 'bg-blue-500/10 text-blue-500 dark:text-blue-400'
+    return 'bg-info-fondo text-info'
   if (zl === 'terraza')
-    return 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400'
+    return 'bg-toque text-verde'
   if (zl === 'barra')
-    return 'bg-amber-500/10 text-amber-500 dark:text-amber-400'
-  return 'bg-gray-500/10 text-gray-500 dark:text-gray-400'
+    return 'bg-aviso-fondo text-aviso'
+  return 'bg-campo text-suave'
 }
 
 export function estadoBadgeClass(estado) {
   const e = String(estado || '').toLowerCase()
   if (e === 'libre')
-    return 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400'
+    return 'bg-toque text-verde'
   if (e === 'ocupada')
-    return 'bg-red-500/10 text-red-500 dark:text-red-400'
+    return 'bg-rojo-fondo text-rojo'
   if (e === 'reservada')
-    return 'bg-amber-500/10 text-amber-500 dark:text-amber-400'
+    return 'bg-aviso-fondo text-aviso'
   if (e === 'bloqueada')
-    return 'bg-gray-500/10 text-gray-500 dark:text-gray-400'
-  return 'bg-gray-500/10 text-gray-500 dark:text-gray-400'
+    return 'bg-campo text-suave'
+  return 'bg-campo text-suave'
 }
 
 export function estadoLabel(estado) {

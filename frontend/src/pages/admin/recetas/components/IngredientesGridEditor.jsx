@@ -20,11 +20,11 @@ import {
 } from '../ingredientesImportUtils'
 
 const INPUT_SM =
-  'w-full min-w-0 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-2 py-2 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 rounded-lg border border-linea bg-campo px-2 py-2 text-[15px] text-tinta focus:border-verde focus:outline-none'
 const BTN_SEC =
-  'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 text-sm font-medium text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-linea bg-campo px-3 text-sm font-medium text-tinta'
 const BTN_PRIMARY =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-verde px-4 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 
 function ensureTrailingEmpty(rows) {
   const list = Array.isArray(rows) ? [...rows] : []
@@ -199,7 +199,7 @@ export default function IngredientesGridEditor({
   return (
     <div className="space-y-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="text-xs text-suave">
           Escribe filas como en Excel, o importa un archivo. Busca por nombre o
           SKU del inventario.
         </p>
@@ -235,25 +235,25 @@ export default function IngredientesGridEditor({
       </div>
 
       {error ? (
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400">
+        <div className="rounded-lg border border-rojo bg-rojo-fondo px-3 py-2 text-sm text-rojo">
           {error}
         </div>
       ) : null}
 
-      <div className="overflow-x-auto rounded-xl border border-[#e2e5ed] dark:border-[#2e3347]">
+      <div className="overflow-x-auto rounded-xl border border-linea">
         <table className="horeca-body-text w-full min-w-[640px] text-left text-[15px]">
           <thead>
-            <tr className="border-b border-[#e2e5ed] bg-[#f0f2f5] dark:border-[#2e3347] dark:bg-[#222536]">
-              <th className="px-2 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+            <tr className="border-b border-linea bg-campo">
+              <th className="px-2 py-2 font-semibold text-suave">
                 Artículo
               </th>
-              <th className="w-28 px-2 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+              <th className="w-28 px-2 py-2 font-semibold text-suave">
                 Cantidad
               </th>
-              <th className="w-24 px-2 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+              <th className="w-24 px-2 py-2 font-semibold text-suave">
                 Merma %
               </th>
-              <th className="w-24 px-2 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+              <th className="w-24 px-2 py-2 font-semibold text-suave">
                 Unidad
               </th>
               <th className="w-12 px-2 py-2" />
@@ -272,7 +272,7 @@ export default function IngredientesGridEditor({
               return (
                 <tr
                   key={row.key}
-                  className="border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80"
+                  className="border-b border-linea"
                 >
                   <td className="relative px-2 py-1.5 align-top">
                     <input
@@ -298,19 +298,19 @@ export default function IngredientesGridEditor({
                       }}
                     />
                     {sugg.length > 0 ? (
-                      <ul className="absolute z-20 mt-1 max-h-48 w-full min-w-[220px] overflow-y-auto rounded-lg border border-[#e2e5ed] bg-white shadow-lg dark:border-[#2e3347] dark:bg-[#1a1d27]">
+                      <ul className="absolute z-20 mt-1 max-h-48 w-full min-w-[220px] overflow-y-auto rounded-lg border border-linea bg-hoja shadow-lg">
                         {sugg.map((a) => (
                           <li key={a.id}>
                             <button
                               type="button"
-                              className="flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-amber-500/15"
+                              className="flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-toque"
                               onMouseDown={(e) => e.preventDefault()}
                               onClick={() => selectArticulo(row.key, a)}
                             >
-                              <span className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+                              <span className="font-medium text-tinta">
                                 {a.nombre}
                               </span>
-                              <span className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                              <span className="text-xs text-suave">
                                 {a.sku ? `${a.sku} · ` : ''}
                                 {etiquetaUnidad(
                                   unidadLineaPorDefecto(a.unidad_medida) ||
@@ -323,7 +323,7 @@ export default function IngredientesGridEditor({
                       </ul>
                     ) : null}
                     {row.articulo_query && !row.articulo_id ? (
-                      <p className="mt-0.5 text-xs text-amber-600 dark:text-amber-400">
+                      <p className="mt-0.5 text-xs text-verde">
                         Elige un artículo de la lista
                       </p>
                     ) : null}
@@ -365,7 +365,7 @@ export default function IngredientesGridEditor({
                   <td className="px-2 py-1.5 align-top">
                     {!row.articulo_id ? (
                       <div
-                        className={`${INPUT_SM} flex items-center text-[#6b7280] dark:text-[#8b90a7]`}
+                        className={`${INPUT_SM} flex items-center text-suave`}
                       >
                         —
                       </div>
@@ -406,7 +406,7 @@ export default function IngredientesGridEditor({
                     ) ? (
                       <button
                         type="button"
-                        className="rounded p-2 text-red-500 hover:bg-red-500/10"
+                        className="rounded p-2 text-rojo hover:bg-rojo-fondo"
                         aria-label="Quitar fila"
                         onClick={() => removeRow(row.key)}
                       >
@@ -424,7 +424,7 @@ export default function IngredientesGridEditor({
         </table>
       </div>
 
-      <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="text-xs text-suave">
         La unidad sale del Inventario. En líquidos puedes usar l o ml (ej. leche
         200 ml). En sólidos, kg o g.
       </p>
@@ -438,7 +438,7 @@ export default function IngredientesGridEditor({
           <Plus size={16} strokeWidth={1.5} />
           Añadir fila
         </button>
-        <span className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <span className="text-sm text-suave">
           {validCount} línea{validCount === 1 ? '' : 's'} lista
           {validCount === 1 ? '' : 's'}
         </span>
@@ -456,15 +456,15 @@ export default function IngredientesGridEditor({
       </div>
 
       {importOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-xl border border-[#e2e5ed] bg-white shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
-            <div className="flex items-center justify-between border-b border-[#e2e5ed] px-4 py-3 dark:border-[#2e3347]">
-              <h3 className="text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-xl border border-linea bg-hoja shadow-xl">
+            <div className="flex items-center justify-between border-b border-linea px-4 py-3">
+              <h3 className="text-lg font-semibold text-tinta">
                 Vista previa importación
               </h3>
               <button
                 type="button"
-                className="rounded-lg p-2 hover:bg-[#f0f2f5] dark:hover:bg-[#222536]"
+                className="rounded-lg p-2 hover:bg-toque"
                 onClick={() => setImportOpen(false)}
                 aria-label="Cerrar"
               >
@@ -473,18 +473,18 @@ export default function IngredientesGridEditor({
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-4">
               {importErr ? (
-                <p className="mb-3 text-sm text-red-600 dark:text-red-400">
+                <p className="mb-3 text-sm text-rojo">
                   {importErr}
                 </p>
               ) : null}
-              <p className="mb-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <p className="mb-3 text-sm text-suave">
                 {okImport} fila{okImport === 1 ? '' : 's'} listas para añadir
                 {importResolved.length
                   ? ` · ${importResolved.length} leídas`
                   : ''}
               </p>
               {importResolved.length === 0 && !importErr ? (
-                <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="text-sm text-suave">
                   No hay filas de datos en el archivo.
                 </p>
               ) : (
@@ -494,10 +494,10 @@ export default function IngredientesGridEditor({
                       key={`${r.rowIndex}-${r.sku}-${r.nombre}`}
                       className={`rounded-lg border px-3 py-2 ${
                         r.status === 'ok'
-                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                          ? 'border-verde bg-toque text-verde'
                           : r.status === 'duplicate'
-                            ? 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400'
-                            : 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
+                            ? 'border-aviso bg-aviso-fondo text-aviso'
+                            : 'border-rojo bg-rojo-fondo text-rojo'
                       }`}
                     >
                       <span className="font-medium">
@@ -518,7 +518,7 @@ export default function IngredientesGridEditor({
                 </ul>
               )}
             </div>
-            <div className="flex flex-wrap justify-end gap-2 border-t border-[#e2e5ed] px-4 py-3 dark:border-[#2e3347]">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-linea px-4 py-3">
               <button
                 type="button"
                 className={BTN_SEC}

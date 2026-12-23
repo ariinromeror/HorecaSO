@@ -1,7 +1,7 @@
 import { Loader2 } from 'lucide-react'
 
 const SURFACE =
-  'rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja'
 
 /**
  * Vista previa compartida: cards en móvil, tabla en md+.
@@ -19,7 +19,7 @@ export default function ReportesPreviewTable({
   if (loading) {
     return (
       <div
-        className={`${SURFACE} flex items-center justify-center gap-2 p-8 text-[15px] text-[#6b7280] dark:text-[#8b90a7]`}
+        className={`${SURFACE} flex items-center justify-center gap-2 p-8 text-[15px] text-suave`}
       >
         <Loader2 className="animate-spin" size={18} strokeWidth={1.5} />
         Cargando…
@@ -30,7 +30,7 @@ export default function ReportesPreviewTable({
   if (!rows || rows.length === 0) {
     return (
       <div
-        className={`${SURFACE} p-6 text-[15px] text-[#6b7280] dark:text-[#8b90a7]`}
+        className={`${SURFACE} p-6 text-[15px] text-suave`}
       >
         {emptyMessage}
       </div>
@@ -47,21 +47,21 @@ export default function ReportesPreviewTable({
   return (
     <div className={`${SURFACE} overflow-hidden`}>
       {title ? (
-        <div className="border-b border-[#e2e5ed] px-4 py-3 dark:border-[#2e3347]">
-          <h3 className="text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="border-b border-linea px-4 py-3">
+          <h3 className="text-[15px] font-semibold text-tinta">
             {title}
           </h3>
         </div>
       ) : null}
 
       {summary ? (
-        <div className="border-b border-[#e2e5ed] bg-[#f4f6f9] px-4 py-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#0f1117] dark:text-[#e8eaf0]">
+        <div className="border-b border-linea bg-fondo px-4 py-3 text-[15px] text-tinta">
           {summary}
         </div>
       ) : null}
 
       {/* Móvil: cards */}
-      <ul className="divide-y divide-[#e2e5ed] md:hidden dark:divide-[#2e3347]">
+      <ul className="divide-y divide-linea md:hidden">
         {rows.map((row, i) => (
           <li key={row.id || row._key || i} className="space-y-1.5 p-4">
             {columns.map((col) => (
@@ -69,11 +69,11 @@ export default function ReportesPreviewTable({
                 key={col.key}
                 className="flex items-start justify-between gap-3 text-[15px]"
               >
-                <span className="shrink-0 text-[#6b7280] dark:text-[#8b90a7]">
+                <span className="shrink-0 text-suave">
                   {col.label}
                 </span>
                 <span
-                  className={`min-w-0 text-right font-medium text-[#111827] dark:text-[#e8eaf0] ${
+                  className={`min-w-0 text-right font-medium text-tinta ${
                     col.align === 'right' ? '' : ''
                   }`}
                 >
@@ -89,11 +89,11 @@ export default function ReportesPreviewTable({
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[480px] text-left text-[15px]">
           <thead>
-            <tr className="border-b border-[#e2e5ed] bg-[#f4f6f9] dark:border-[#2e3347] dark:bg-[#0f1117]">
+            <tr className="border-b border-linea bg-fondo">
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7] ${
+                  className={`px-4 py-3 font-semibold text-suave ${
                     col.align === 'right' ? 'text-right' : ''
                   }`}
                 >
@@ -106,12 +106,12 @@ export default function ReportesPreviewTable({
             {rows.map((row, i) => (
               <tr
                 key={row.id || row._key || i}
-                className="border-b border-[#e2e5ed] last:border-0 dark:border-[#2e3347]"
+                className="border-b border-linea last:border-0"
               >
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`px-4 py-3 text-[#111827] dark:text-[#e8eaf0] ${
+                    className={`px-4 py-3 text-tinta ${
                       col.align === 'right' ? 'text-right tabular-nums' : ''
                     }`}
                   >
@@ -128,9 +128,9 @@ export default function ReportesPreviewTable({
 }
 
 export const BTN_PRIMARY =
-  'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-amber-500 px-6 font-semibold text-black transition-colors hover:bg-amber-600 disabled:opacity-40 sm:flex-none'
+  'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-verde px-6 font-semibold text-white transition-colors hover:bg-verde-fuerte disabled:opacity-40 sm:flex-none'
 export const BTN_SECONDARY =
-  'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-6 font-semibold text-[#111827] transition-colors hover:border-amber-500 disabled:opacity-40 dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0] sm:flex-none'
+  'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-linea bg-campo px-6 font-semibold text-tinta transition-colors hover:border-verde-fuerte disabled:opacity-40 sm:flex-none'
 
 export function euro(v) {
   if (v == null || Number.isNaN(Number(v))) return '—'

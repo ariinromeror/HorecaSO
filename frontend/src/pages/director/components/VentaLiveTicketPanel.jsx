@@ -25,24 +25,24 @@ export default function VentaLiveTicketPanel({
     <>
       <button
         type="button"
-        className="fixed inset-0 z-40 bg-black/40"
+        className="fixed inset-0 z-40 bg-tinta/40"
         aria-label="Cerrar panel"
         onClick={cerrarPanel}
       />
       <aside
         className={[
-          'fixed right-0 top-0 z-50 flex h-full w-full flex-col overflow-hidden border-l border-[#e2e5ed] bg-white shadow-xl transition-transform duration-200 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:w-80 md:w-96',
+          'fixed right-0 top-0 z-50 flex h-full w-full flex-col overflow-hidden border-l border-linea bg-hoja shadow-xl transition-transform duration-200 sm:w-80 md:w-96',
           panelAnimIn ? 'translate-x-0' : 'translate-x-full',
         ].join(' ')}
         role="dialog"
         aria-modal="true"
         aria-labelledby="venta-live-panel-title"
       >
-        <div className="flex shrink-0 items-start justify-between gap-2 border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
+        <div className="flex shrink-0 items-start justify-between gap-2 border-b border-linea p-4">
           <div className="min-w-0">
             <h2
               id="venta-live-panel-title"
-              className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]"
+              className="text-lg font-bold text-tinta"
             >
               Ticket #
               {ticketDetalle
@@ -60,7 +60,7 @@ export default function VentaLiveTicketPanel({
           <button
             type="button"
             onClick={cerrarPanel}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X size={20} strokeWidth={1.5} />
@@ -73,14 +73,14 @@ export default function VentaLiveTicketPanel({
               <Loader />
             </div>
           ) : detalleError ? (
-            <p className="text-sm text-red-600 dark:text-red-400">
+            <p className="text-sm text-rojo">
               {detalleError}
             </p>
           ) : ticketDetalle ? (
             <>
-              <section className="mb-6 space-y-2 text-sm text-[#111827] dark:text-[#e8eaf0]">
+              <section className="mb-6 space-y-2 text-sm text-tinta">
                 <p>
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="text-suave">
                     Mesa:{' '}
                   </span>
                   {ticketDetalle.mesa_numero != null &&
@@ -89,19 +89,19 @@ export default function VentaLiveTicketPanel({
                     : 'Sin mesa'}
                 </p>
                 <p>
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="text-suave">
                     Camarero:{' '}
                   </span>
                   {ticketDetalle.camarero_nombre || '—'}
                 </p>
                 <p>
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="text-suave">
                     Hora apertura:{' '}
                   </span>
                   {fechaHoraDesdeIso(ticketDetalle.created_at)}
                 </p>
                 <p>
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="text-suave">
                     Hora cobro:{' '}
                   </span>
                   {ticketDetalle.cobrado_at
@@ -109,7 +109,7 @@ export default function VentaLiveTicketPanel({
                     : '—'}
                 </p>
                 <p>
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="text-suave">
                     Tiempo ocupación:{' '}
                   </span>
                   {ticketDetalle.tiempo_ocupacion != null
@@ -117,7 +117,7 @@ export default function VentaLiveTicketPanel({
                     : '—'}
                 </p>
                 <p>
-                  <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                  <span className="text-suave">
                     Comensales:{' '}
                   </span>
                   {ticketDetalle.num_comensales ?? '—'}
@@ -127,17 +127,17 @@ export default function VentaLiveTicketPanel({
               <section className="mb-6">
                 <table className="horeca-body-text w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                      <th className="py-1.5 pr-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                    <tr className="border-b border-linea">
+                      <th className="py-1.5 pr-2 font-semibold text-suave">
                         Producto
                       </th>
-                      <th className="py-1.5 pr-2 text-right font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                      <th className="py-1.5 pr-2 text-right font-semibold text-suave">
                         Cant.
                       </th>
-                      <th className="py-1.5 pr-2 text-right font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                      <th className="py-1.5 pr-2 text-right font-semibold text-suave">
                         P. Unit
                       </th>
-                      <th className="py-1.5 text-right font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                      <th className="py-1.5 text-right font-semibold text-suave">
                         Subtotal
                       </th>
                     </tr>
@@ -146,7 +146,7 @@ export default function VentaLiveTicketPanel({
                     {(ticketDetalle.lineas || []).map((ln) => (
                       <tr
                         key={ln.id}
-                        className="border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80"
+                        className="border-b border-linea"
                       >
                         <td className="max-w-[10rem] truncate py-1.5 pr-2">
                           {ln.producto_nombre || '—'}
@@ -165,7 +165,7 @@ export default function VentaLiveTicketPanel({
                     <tr className="font-bold">
                       <td
                         colSpan={3}
-                        className="py-2 pr-2 text-right text-[#6b7280] dark:text-[#8b90a7]"
+                        className="py-2 pr-2 text-right text-suave"
                       >
                         Total líneas
                       </td>
@@ -179,14 +179,14 @@ export default function VentaLiveTicketPanel({
 
               {mostrarPagosRegistrados ? (
                 <section className="mb-6">
-                  <h3 className="mb-2 text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                  <h3 className="mb-2 text-sm font-semibold text-tinta">
                     Pagos registrados
                   </h3>
-                  <ul className="space-y-1.5 text-sm text-[#111827] dark:text-[#e8eaf0]">
+                  <ul className="space-y-1.5 text-sm text-tinta">
                     {ticketDetalle.pagos.map((p) => (
                       <li
                         key={p.id}
-                        className="flex justify-between gap-2 border-b border-[#e2e5ed] py-1 dark:border-[#2e3347]"
+                        className="flex justify-between gap-2 border-b border-linea py-1"
                       >
                         <span>{metodoEtiqueta(p.metodo_pago)}</span>
                         <span className="font-medium">
@@ -198,7 +198,7 @@ export default function VentaLiveTicketPanel({
                 </section>
               ) : null}
 
-              <p className="text-xl font-bold text-amber-500">
+              <p className="text-xl font-bold text-verde">
                 Total: {formatEuro(ticketDetalle.total)}
               </p>
             </>

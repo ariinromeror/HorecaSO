@@ -9,7 +9,7 @@ export default function TpvMesaOcupadaAlert({
 }) {
   return (
     <div
-      className="border-b border-red-500/20 bg-red-500/10 px-4 py-3 text-center text-sm text-red-600 dark:text-red-400"
+      className="border-b border-rojo bg-rojo-fondo px-4 py-3 text-center text-sm text-rojo"
       role="alert"
     >
       <p>{message}</p>
@@ -18,14 +18,14 @@ export default function TpvMesaOcupadaAlert({
           type="button"
           disabled={liberarMesaLoading}
           onClick={onLiberarMesa}
-          className="flex h-12 items-center rounded-lg bg-amber-500 px-4 text-[15px] font-medium text-[#111827] disabled:opacity-50"
+          className="flex h-12 items-center rounded-lg bg-verde px-4 text-[15px] font-medium text-white disabled:opacity-50"
         >
           {liberarMesaLoading ? 'Liberando…' : 'Liberar mesa'}
         </button>
         <button
           type="button"
           onClick={onVolverSala}
-          className="flex h-12 items-center rounded-lg border border-[#e2e5ed] bg-white px-4 text-[15px] font-medium text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0]"
+          className="flex h-12 items-center rounded-lg border border-linea bg-hoja px-4 text-[15px] font-medium text-tinta"
         >
           Volver a sala
         </button>

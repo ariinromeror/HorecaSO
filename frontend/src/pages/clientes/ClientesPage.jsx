@@ -55,7 +55,7 @@ export default function ClientesPage() {
   }
 
   return (
-    <div className={`${PAGE_BG} text-[15px] text-[#111827] dark:text-[#e8eaf0]`}>
+    <div className={`${PAGE_BG} text-[15px] text-tinta`}>
       <header className="mb-6 flex justify-end">
         <button
           type="button"

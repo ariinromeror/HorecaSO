@@ -36,7 +36,7 @@ export default function NominaCalcularModal({
 }) {
   return (
     <div className={`min-w-0 ${NOMINAS_SURFACE} p-4 md:p-6`}>
-      <h2 className="mb-4 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+      <h2 className="mb-4 text-lg font-semibold text-tinta">
         Calculadora
       </h2>
 
@@ -45,7 +45,7 @@ export default function NominaCalcularModal({
       ) : (
         <>
           <label className="mb-4 block min-w-0">
-            <span className="mb-1 block text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+            <span className="mb-1 block text-[15px] text-tinta">
               Empleado
             </span>
             <select
@@ -65,28 +65,28 @@ export default function NominaCalcularModal({
           {empleadoSel ? (
             <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
               <div className={NOMINAS_CARD_SM}>
-                <p className="text-[12px] text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="text-xs text-suave">
                   Salario bruto
                 </p>
-                <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                <p className="font-semibold text-tinta">
                   {eur(empleadoSel.salario_bruto_mensual)}
                 </p>
               </div>
               <div className={NOMINAS_CARD_SM}>
-                <p className="text-[12px] text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="text-xs text-suave">
                   Jornada (h/sem)
                 </p>
-                <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                <p className="font-semibold text-tinta">
                   {empleadoSel.jornada_horas != null
                     ? `${empleadoSel.jornada_horas} h`
                     : '—'}
                 </p>
               </div>
               <div className={NOMINAS_CARD_SM}>
-                <p className="text-[12px] text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="text-xs text-suave">
                   IRPF %
                 </p>
-                <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                <p className="font-semibold text-tinta">
                   {empleadoSel.irpf_porcentaje != null
                     ? `${Number(empleadoSel.irpf_porcentaje).toFixed(2)} %`
                     : '—'}
@@ -126,9 +126,9 @@ export default function NominaCalcularModal({
           <button
             type="button"
             onClick={() => setExtrasOpen((o) => !o)}
-            className="mb-3 flex w-full min-h-[48px] items-center justify-between rounded-lg border border-[#e2e5ed] px-3 py-2 text-left text-[15px] dark:border-[#2e3347]"
+            className="mb-3 flex w-full min-h-[48px] items-center justify-between rounded-lg border border-linea px-3 py-2 text-left text-[15px]"
           >
-            <span className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <span className="font-medium text-tinta">
               Conceptos extra
             </span>
             {extrasOpen ? (
@@ -141,7 +141,7 @@ export default function NominaCalcularModal({
           {extrasOpen ? (
             <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1 block text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                <span className="mb-1 block text-xs text-suave">
                   Horas extra (cantidad)
                 </span>
                 <input
@@ -154,7 +154,7 @@ export default function NominaCalcularModal({
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                <span className="mb-1 block text-xs text-suave">
                   Plus festivos (€)
                 </span>
                 <input
@@ -167,7 +167,7 @@ export default function NominaCalcularModal({
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                <span className="mb-1 block text-xs text-suave">
                   Otros devengos (€)
                 </span>
                 <input
@@ -180,7 +180,7 @@ export default function NominaCalcularModal({
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                <span className="mb-1 block text-xs text-suave">
                   Otras deducciones (€)
                 </span>
                 <input
@@ -196,7 +196,7 @@ export default function NominaCalcularModal({
           ) : null}
 
           {calcError ? (
-            <p className="mb-3 text-[15px] text-red-600 dark:text-red-400">
+            <p className="mb-3 text-[15px] text-rojo">
               {calcError}
             </p>
           ) : null}

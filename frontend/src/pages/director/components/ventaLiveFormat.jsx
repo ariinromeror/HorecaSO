@@ -61,27 +61,27 @@ export function EstadoBadge({ estado }) {
   const e = String(estado || '').toLowerCase()
   if (e === 'abierto') {
     return (
-      <span className="inline-flex rounded-md bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-500">
+      <span className="inline-flex rounded-md bg-toque px-2 py-0.5 text-xs font-semibold text-verde">
         Abierto
       </span>
     )
   }
   if (e === 'cobrado') {
     return (
-      <span className="inline-flex rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-500">
+      <span className="inline-flex rounded-md bg-toque px-2 py-0.5 text-xs font-semibold text-verde">
         Cobrado
       </span>
     )
   }
   if (e === 'anulado') {
     return (
-      <span className="inline-flex rounded-md bg-red-500/10 px-2 py-0.5 text-xs font-semibold text-red-500">
+      <span className="inline-flex rounded-md bg-rojo-fondo px-2 py-0.5 text-xs font-semibold text-rojo">
         Anulado
       </span>
     )
   }
   return (
-    <span className="inline-flex rounded-md bg-[#e2e5ed] px-2 py-0.5 text-xs font-semibold text-[#6b7280] dark:bg-[#2e3347] dark:text-[#9ca3af]">
+    <span className="inline-flex rounded-md bg-linea px-2 py-0.5 text-xs font-semibold text-suave">
       {estado || '—'}
     </span>
   )
@@ -89,17 +89,17 @@ export function EstadoBadge({ estado }) {
 
 export function MetodoBadgeTabla({ metodoPago }) {
   if (metodoPago == null) {
-    return <span className="text-sm text-[#6b7280] dark:text-[#8b90a7]">—</span>
+    return <span className="text-sm text-suave">—</span>
   }
   if (String(metodoPago).toLowerCase() === 'mixto') {
     return (
-      <span className="inline-flex rounded-md border border-violet-500/40 bg-violet-500/10 px-2 py-0.5 text-[11px] font-semibold text-violet-600 dark:text-violet-400">
+      <span className="inline-flex rounded-md border border-info bg-info-fondo px-2 py-0.5 text-xs font-semibold text-info">
         Dividido
       </span>
     )
   }
   return (
-    <span className="inline-flex rounded-md border border-[#e2e5ed] bg-[#f0f2f5] px-2 py-0.5 text-[11px] font-medium text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]">
+    <span className="inline-flex rounded-md border border-linea bg-campo px-2 py-0.5 text-xs font-medium text-tinta">
       {metodoEtiqueta(metodoPago)}
     </span>
   )

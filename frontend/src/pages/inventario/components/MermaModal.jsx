@@ -29,23 +29,23 @@ export default function MermaModal({
   if (!modalMerma) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e2e5ed] bg-white p-6 dark:border-[#2e3347] dark:bg-[#1a1d27]"
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-linea bg-hoja p-6"
         role="dialog"
         aria-labelledby="merma-modal-title"
       >
         <div className="mb-4 flex items-center justify-between">
           <h2
             id="merma-modal-title"
-            className="text-lg font-bold text-[#111827] dark:text-[#f5f5f5]"
+            className="text-lg font-bold text-tinta"
           >
             Registrar merma
           </h2>
           <button
             type="button"
             onClick={() => setModalMerma(false)}
-            className="rounded-lg p-2 text-[#6b7280] hover:bg-black/5 dark:hover:bg-white/5"
+            className="rounded-lg p-2 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X {...ICON_MERMAS} className="h-5 w-5" />
@@ -54,13 +54,13 @@ export default function MermaModal({
 
         <div className="space-y-4">
           <div className="relative" ref={comboArticuloRef}>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Artículo *
             </label>
             <div className="relative">
               <Search
                 {...ICON_MERMAS}
-                className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#9ca3af]"
+                className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-suave"
               />
               <input
                 type="text"
@@ -82,13 +82,13 @@ export default function MermaModal({
                 autoComplete="off"
               />
               {listaAbierta && articulosFiltrados.length > 0 ? (
-                <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-auto rounded-lg border border-[#e2e5ed] bg-white py-1 shadow-lg dark:border-[#2e3347] dark:bg-[#222536]">
+                <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-auto rounded-lg border border-linea bg-hoja py-1 shadow-lg">
                   {articulosFiltrados.slice(0, 50).map((a) => (
                     <li key={a.id}>
                       <button
                         type="button"
                         onClick={() => seleccionarArticulo(a)}
-                        className="w-full px-4 py-2 text-left text-sm text-[#111827] hover:bg-[#f0f2f5] dark:text-[#e8eaf0] dark:hover:bg-[#2e3347]"
+                        className="w-full px-4 py-2 text-left text-sm text-tinta hover:bg-toque"
                       >
                         {a.nombre} — stock actual:{' '}
                         {new Intl.NumberFormat('es-ES', {
@@ -106,8 +106,8 @@ export default function MermaModal({
                 className={`mt-2 text-xs ${
                   Number(articuloSeleccionado.stock_actual) <=
                   Number(articuloSeleccionado.stock_minimo || 0)
-                    ? 'text-amber-500'
-                    : 'text-[#6b7280] dark:text-[#9ca3af]'
+                    ? 'text-aviso'
+                    : 'text-suave'
                 }`}
               >
                 Stock disponible:{' '}
@@ -130,7 +130,7 @@ export default function MermaModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Cantidad *
             </label>
             <input
@@ -147,12 +147,12 @@ export default function MermaModal({
               className={INPUT_MERMAS}
             />
             {cantidadError ? (
-              <p className="mt-1 text-sm text-red-500">{cantidadError}</p>
+              <p className="mt-1 text-sm text-rojo">{cantidadError}</p>
             ) : null}
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Motivo *
             </label>
             <select
@@ -171,7 +171,7 @@ export default function MermaModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Detalle
             </label>
             <input
@@ -188,7 +188,7 @@ export default function MermaModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#374151] dark:text-[#9ca3af]">
+            <label className="mb-1 block text-sm font-medium text-tinta">
               Coste unitario (€) — dejar vacío para usar el del artículo
             </label>
             <input

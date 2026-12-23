@@ -10,15 +10,15 @@ export default function DesglosePanel({ titulo, desglose, nominaBase }) {
 
   return (
     <div className={`${NOMINAS_SURFACE} p-4 md:p-6`}>
-      <h2 className="mb-6 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+      <h2 className="mb-6 text-lg font-bold text-tinta">
         {titulo}
       </h2>
 
       <section className="mb-6">
-        <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-suave">
           Devengos
         </h3>
-        <ul className="space-y-2 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+        <ul className="space-y-2 text-[15px] text-tinta">
           <li className="flex justify-between gap-2">
             <span>Salario base</span>
             <span>{eur(d.salario_bruto_mensual_base ?? nb.salario_bruto)}</span>
@@ -36,18 +36,18 @@ export default function DesglosePanel({ titulo, desglose, nominaBase }) {
             <span>{eur(d.otros_devengos ?? nb.otros_devengos)}</span>
           </li>
         </ul>
-        <div className="my-3 border-t border-[#e2e5ed] dark:border-[#2e3347]" />
-        <div className="flex justify-between gap-2 text-[17px] font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="my-3 border-t border-linea" />
+        <div className="flex justify-between gap-2 text-[17px] font-bold text-tinta">
           <span>TOTAL DEVENGOS</span>
           <span>{eur(d.total_devengos ?? nb.total_devengos)}</span>
         </div>
       </section>
 
       <section className="mb-6">
-        <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-suave">
           Deducciones
         </h3>
-        <ul className="space-y-2 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+        <ul className="space-y-2 text-[15px] text-tinta">
           <li className="flex justify-between gap-2">
             <span>
               SS empleado (
@@ -68,24 +68,24 @@ export default function DesglosePanel({ titulo, desglose, nominaBase }) {
             <span>{eur(d.otras_deducciones ?? nb.otras_deducciones)}</span>
           </li>
         </ul>
-        <div className="my-3 border-t border-[#e2e5ed] dark:border-[#2e3347]" />
-        <div className="flex justify-between gap-2 text-[17px] font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="my-3 border-t border-linea" />
+        <div className="flex justify-between gap-2 text-[17px] font-bold text-tinta">
           <span>TOTAL DEDUCCIONES</span>
           <span>{eur(d.total_deducciones ?? nb.total_deducciones)}</span>
         </div>
       </section>
 
-      <div className="mb-6 rounded-lg border border-amber-500/40 bg-amber-500/5 px-4 py-4">
-        <p className="text-[13px] font-medium uppercase text-[#6b7280] dark:text-[#8b90a7]">
+      <div className="mb-6 rounded-lg border border-verde bg-toque px-4 py-4">
+        <p className="text-xs font-medium uppercase text-suave">
           Líquido a percibir
         </p>
-        <p className="mt-1 text-3xl font-bold text-amber-500 md:text-4xl">
+        <p className="mt-1 text-3xl font-bold text-verde md:text-4xl">
           {eur(d.liquido ?? nb.liquido)}
         </p>
       </div>
 
-      <section className="rounded-lg bg-[#f4f6f9] px-3 py-3 text-[13px] text-[#6b7280] dark:bg-[#0f1117] dark:text-[#8b90a7]">
-        <h3 className="mb-2 font-semibold text-[#111827] dark:text-[#e8eaf0]">
+      <section className="rounded-lg bg-fondo px-3 py-3 text-xs text-suave">
+        <h3 className="mb-2 font-semibold text-tinta">
           Coste empresa
         </h3>
         <ul className="space-y-1">
@@ -94,11 +94,11 @@ export default function DesglosePanel({ titulo, desglose, nominaBase }) {
               SS empresa (
               {(d.ss_empresa_pct ?? 29.9).toFixed(1).replace(/\.0$/, '')}%)
             </span>
-            <span className="text-[#111827] dark:text-[#e8eaf0]">
+            <span className="text-tinta">
               {eur(d.ss_empresa ?? nb.ss_empresa)}
             </span>
           </li>
-          <li className="flex justify-between gap-2 font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <li className="flex justify-between gap-2 font-medium text-tinta">
             <span>Coste total empresa</span>
             <span>{eur(d.coste_total_empresa ?? nb.coste_total_empresa)}</span>
           </li>

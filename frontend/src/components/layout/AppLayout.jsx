@@ -6,7 +6,7 @@ export default function AppLayout() {
   const isHub = location.pathname === '/menu'
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#f4f6f9] dark:bg-[#0f1117]">
+    <div className="flex h-screen flex-col overflow-hidden bg-fondo">
       {isHub ? null : <ModuleTopBar />}
       <main
         className={`pb-safe min-h-0 flex-1 overflow-y-auto ${

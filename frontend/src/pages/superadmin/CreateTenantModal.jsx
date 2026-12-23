@@ -8,8 +8,8 @@ import {
 } from './modulosCatalog'
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
-const labelClass = 'text-xs font-medium text-[#6b7280] dark:text-[#8b90a7]'
+  'mt-1 w-full rounded-lg border border-linea bg-campo px-4 py-3 text-[15px] text-tinta focus:border-verde focus:outline-none'
+const labelClass = 'text-xs font-medium text-suave'
 
 const emptyForm = () => ({
   nombre: '',
@@ -42,7 +42,7 @@ function ReqLabel({ children, required }) {
   return (
     <span className={labelClass}>
       {children}
-      {required ? <span className="text-amber-500"> *</span> : null}
+      {required ? <span className="text-verde"> *</span> : null}
     </span>
   )
 }
@@ -134,7 +134,7 @@ export default function CreateTenantModal({ onClose, onCreated }) {
   const errorBox = error ? (
     <p
       ref={errorTopRef}
-      className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+      className="rounded-lg border border-rojo bg-rojo-fondo px-3 py-2 text-sm text-rojo"
       role="alert"
     >
       {error}
@@ -143,21 +143,21 @@ export default function CreateTenantModal({ onClose, onCreated }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-tinta/60 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-tenant-title"
     >
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#e2e5ed] bg-white shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
-        <div className="flex items-start justify-between gap-2 border-b border-[#e2e5ed] px-5 py-4 dark:border-[#2e3347]">
+      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-linea bg-hoja shadow-xl">
+        <div className="flex items-start justify-between gap-2 border-b border-linea px-5 py-4">
           <div>
             <h2
               id="create-tenant-title"
-              className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]"
+              className="text-lg font-bold text-tinta"
             >
               Crear local
             </h2>
-            <p className="mt-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-1 text-sm text-suave">
               Datos fiscales, slug de email y módulos autorizados. Campos con *
               obligatorios.
             </p>
@@ -165,7 +165,7 @@ export default function CreateTenantModal({ onClose, onCreated }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+            className="rounded-lg p-1 text-suave hover:bg-toque"
             aria-label="Cerrar"
           >
             <X size={22} strokeWidth={1.5} />
@@ -179,7 +179,7 @@ export default function CreateTenantModal({ onClose, onCreated }) {
           {errorBox}
 
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+            <h3 className="text-sm font-semibold text-tinta">
               Local
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -303,7 +303,7 @@ export default function CreateTenantModal({ onClose, onCreated }) {
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+            <h3 className="text-sm font-semibold text-tinta">
               Admin del local
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -317,14 +317,14 @@ export default function CreateTenantModal({ onClose, onCreated }) {
               </label>
               <label className="flex flex-col sm:col-span-2">
                 <ReqLabel required>Usuario login</ReqLabel>
-                <div className="mt-1 flex overflow-hidden rounded-lg border border-[#e2e5ed] dark:border-[#2e3347]">
+                <div className="mt-1 flex overflow-hidden rounded-lg border border-linea">
                   <input
                     value={form.admin_localpart}
                     onChange={(e) => setField('admin_localpart', e.target.value)}
-                    className="min-w-0 flex-1 bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] focus:outline-none dark:bg-[#222536] dark:text-[#e8eaf0]"
+                    className="min-w-0 flex-1 bg-campo px-4 py-3 text-[15px] text-tinta focus:outline-none"
                     placeholder="admin"
                   />
-                  <span className="flex items-center bg-[#f9fafb] px-3 text-sm text-[#6b7280] dark:bg-[#14161f] dark:text-[#8b90a7]">
+                  <span className="flex items-center bg-campo px-3 text-sm text-suave">
                     {slugPreview}
                   </span>
                 </div>
@@ -343,25 +343,25 @@ export default function CreateTenantModal({ onClose, onCreated }) {
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+            <h3 className="text-sm font-semibold text-tinta">
               Módulos autorizados
             </h3>
-            <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-sm text-suave">
               Solo lo marcado aparecerá en el menú del local (según rol).
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
               {MODULO_LABELS.map(({ key, label }) => (
                 <label
                   key={key}
-                  className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#e2e5ed] px-3 py-2 dark:border-[#2e3347]"
+                  className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-linea px-3 py-2"
                 >
                   <input
                     type="checkbox"
                     checked={!!form.modulos[key]}
                     onChange={() => toggleModulo(key)}
-                    className="h-4 w-4 accent-amber-500"
+                    className="h-4 w-4 accent-verde"
                   />
-                  <span className="text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+                  <span className="text-[15px] text-tinta">
                     {label}
                   </span>
                 </label>
@@ -370,10 +370,10 @@ export default function CreateTenantModal({ onClose, onCreated }) {
           </section>
         </div>
 
-        <div className="space-y-3 border-t border-[#e2e5ed] px-5 py-4 dark:border-[#2e3347]">
+        <div className="space-y-3 border-t border-linea px-5 py-4">
           {error ? (
             <p
-              className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400"
+              className="rounded-lg border border-rojo bg-rojo-fondo px-3 py-2 text-sm text-rojo"
               role="alert"
             >
               {error}
@@ -384,7 +384,7 @@ export default function CreateTenantModal({ onClose, onCreated }) {
               type="button"
               disabled={submitting}
               onClick={onClose}
-              className="h-12 rounded-lg border border-[#e2e5ed] px-4 text-sm font-medium text-[#374151] hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:text-[#c4c9d4] dark:hover:bg-[#222536]"
+              className="h-12 rounded-lg border border-linea px-4 text-sm font-medium text-tinta hover:bg-toque"
             >
               Cancelar
             </button>
@@ -392,7 +392,7 @@ export default function CreateTenantModal({ onClose, onCreated }) {
               type="button"
               disabled={submitting}
               onClick={handleCreate}
-              className="h-12 rounded-lg bg-amber-500 px-6 text-sm font-semibold text-black hover:bg-amber-600 disabled:opacity-40"
+              className="h-12 rounded-lg bg-verde px-6 text-sm font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40"
             >
               {submitting ? 'Creando…' : 'Crear local'}
             </button>

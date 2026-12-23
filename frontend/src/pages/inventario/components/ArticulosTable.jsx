@@ -47,7 +47,7 @@ export default function ArticulosTable({
         <div className="relative min-w-[200px] flex-1">
           <Search
             {...ICON_PROPS}
-            className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#9ca3af]"
+            className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-suave"
           />
           <input
             type="search"
@@ -71,7 +71,7 @@ export default function ArticulosTable({
         <button
           type="button"
           onClick={() => setSoloAlertas((s) => !s)}
-          className={`${BTN_SECONDARY} ${soloAlertas ? 'border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400' : ''}`}
+          className={`${BTN_SECONDARY} ${soloAlertas ? 'border-verde bg-toque text-verde' : ''}`}
         >
           <Filter {...ICON_PROPS} className="h-4 w-4" />
           Solo alertas
@@ -107,7 +107,7 @@ export default function ArticulosTable({
           <div className={`hidden overflow-x-auto md:block ${CARD_BASE}`}>
             <table className="horeca-body-text w-full min-w-[900px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347] text-[#6b7280] dark:text-[#9ca3af]">
+                <tr className="border-b border-linea text-suave">
                   <th className="px-4 py-3 font-medium">Nombre</th>
                   <th className="px-4 py-3 font-medium">SKU</th>
                   <th className="px-4 py-3 font-medium">Unidad</th>
@@ -133,24 +133,24 @@ export default function ArticulosTable({
                 {articulos.map((a) => (
                   <tr
                     key={a.id}
-                    className={`border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80 ${
+                    className={`border-b border-linea ${
                       a.alerta_stock
-                        ? 'bg-red-500/5'
+                        ? 'bg-rojo-fondo'
                         : ''
                     }`}
                   >
-                    <td className="px-4 py-3 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                    <td className="px-4 py-3 font-medium text-tinta">
                       {a.nombre}
                     </td>
-                    <td className="px-4 py-3 text-[#6b7280] dark:text-[#9ca3af]">
+                    <td className="px-4 py-3 text-suave">
                       {a.sku || '—'}
                     </td>
                     <td className="px-4 py-3">{a.unidad_medida}</td>
                     <td
                       className={`px-4 py-3 font-medium ${
                         a.alerta_stock
-                          ? 'text-red-500'
-                          : 'text-[#111827] dark:text-[#e8eaf0]'
+                          ? 'text-rojo'
+                          : 'text-tinta'
                       }`}
                     >
                       {formatStock(a.stock_actual, a.unidad_medida)}
@@ -177,7 +177,7 @@ export default function ArticulosTable({
                           <button
                             type="button"
                             onClick={() => openEditarArticulo(a)}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-amber-600 hover:bg-amber-500/10 dark:text-amber-400"
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-verde hover:bg-toque"
                           >
                             <Edit {...ICON_PROPS} className="h-3.5 w-3.5" />
                             Editar
@@ -190,7 +190,7 @@ export default function ArticulosTable({
                               onClick={() =>
                                 openMovimiento(a, 'entrada')
                               }
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-emerald-600 hover:bg-emerald-500/10 dark:text-emerald-400"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-verde hover:bg-toque"
                             >
                               <ArrowDownCircle
                                 {...ICON_PROPS}
@@ -203,7 +203,7 @@ export default function ArticulosTable({
                               onClick={() =>
                                 openMovimiento(a, 'salida')
                               }
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-red-500 hover:bg-red-500/10"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-rojo hover:bg-rojo-fondo"
                             >
                               <ArrowUpCircle
                                 {...ICON_PROPS}
@@ -226,15 +226,15 @@ export default function ArticulosTable({
               <div
                 key={a.id}
                 className={`p-4 ${CARD_BASE} ${
-                  a.alerta_stock ? 'ring-1 ring-red-500/30' : ''
+                  a.alerta_stock ? 'ring-1 ring-rojo' : ''
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                    <p className="font-semibold text-tinta">
                       {a.nombre}
                     </p>
-                    <p className="text-xs text-[#6b7280] dark:text-[#9ca3af]">
+                    <p className="text-xs text-suave">
                       SKU: {a.sku || '—'}
                     </p>
                   </div>
@@ -248,21 +248,21 @@ export default function ArticulosTable({
                 </div>
                 <dl className="horeca-body-text mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                    <dt className="text-suave">
                       Stock
                     </dt>
                     <dd
                       className={
                         a.alerta_stock
-                          ? 'font-semibold text-red-500'
-                          : 'font-medium text-[#111827] dark:text-[#e8eaf0]'
+                          ? 'font-semibold text-rojo'
+                          : 'font-medium text-tinta'
                       }
                     >
                       {formatStock(a.stock_actual, a.unidad_medida)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                    <dt className="text-suave">
                       Mínimo
                     </dt>
                     <dd className="font-medium">
@@ -270,13 +270,13 @@ export default function ArticulosTable({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                    <dt className="text-suave">
                       Coste/u
                     </dt>
                     <dd>{formatEuro(a.coste_unitario)}</dd>
                   </div>
                   <div>
-                    <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                    <dt className="text-suave">
                       Categoría
                     </dt>
                     <dd className="capitalize">
@@ -284,7 +284,7 @@ export default function ArticulosTable({
                     </dd>
                   </div>
                 </dl>
-                <div className="mt-3 flex flex-wrap gap-2 border-t border-[#e2e5ed] dark:border-[#2e3347] pt-3">
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-linea pt-3">
                   {canEditArticulo ? (
                     <button
                       type="button"
@@ -300,7 +300,7 @@ export default function ArticulosTable({
                       <button
                         type="button"
                         onClick={() => openMovimiento(a, 'entrada')}
-                        className={`${BTN_SECONDARY} text-emerald-600 dark:text-emerald-400`}
+                        className={`${BTN_SECONDARY} text-verde`}
                       >
                         <ArrowDownCircle
                           {...ICON_PROPS}

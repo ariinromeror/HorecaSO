@@ -8,7 +8,7 @@ export default function PagoFacturaModal({
     <button
       type="button"
       onClick={onMarcarPagada}
-      className="mt-4 w-full rounded-lg bg-emerald-600 py-2.5 text-sm font-semibold text-white dark:bg-emerald-700"
+      className="mt-4 w-full rounded-lg bg-verde py-2.5 text-sm font-semibold text-white"
     >
       Marcar como pagada
     </button>

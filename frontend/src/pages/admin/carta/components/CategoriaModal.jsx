@@ -21,8 +21,8 @@ export default function CategoriaModal({
         <div
           className={`mb-4 rounded-lg border px-3 py-2 text-sm ${
             modalMsg.type === 'error'
-              ? 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
-              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+              ? 'border-rojo bg-rojo-fondo text-rojo'
+              : 'border-verde bg-toque text-verde'
           }`}
         >
           {modalMsg.text}
@@ -30,7 +30,7 @@ export default function CategoriaModal({
       ) : null}
       <div className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Nombre
           </label>
           <input
@@ -43,7 +43,7 @@ export default function CategoriaModal({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Icono (texto / referencia)
           </label>
           <input
@@ -57,7 +57,7 @@ export default function CategoriaModal({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Color
           </label>
           <div className="mb-2 flex flex-wrap gap-2">
@@ -68,7 +68,7 @@ export default function CategoriaModal({
                 onClick={() => setCatForm((s) => ({ ...s, color: hex }))}
                 className={`h-9 w-9 rounded-lg border-2 ${
                   catForm.color === hex
-                    ? 'border-amber-500 ring-2 ring-amber-500/30'
+                    ? 'border-verde ring-2 ring-verde'
                     : 'border-transparent'
                 }`}
                 style={{ backgroundColor: hex }}
@@ -82,11 +82,11 @@ export default function CategoriaModal({
             onChange={(e) =>
               setCatForm((s) => ({ ...s, color: e.target.value }))
             }
-            className="h-12 w-full max-w-[120px] cursor-pointer rounded-lg border border-[#e2e5ed] dark:border-[#2e3347]"
+            className="h-12 w-full max-w-[120px] cursor-pointer rounded-lg border border-linea"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Orden
           </label>
           <input
@@ -105,7 +105,7 @@ export default function CategoriaModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-12 rounded-lg border border-[#e2e5ed] px-6 font-semibold text-[#111827] dark:border-[#2e3347] dark:text-[#e8eaf0]"
+            className="h-12 rounded-lg border border-linea px-6 font-semibold text-tinta"
           >
             Cancelar
           </button>

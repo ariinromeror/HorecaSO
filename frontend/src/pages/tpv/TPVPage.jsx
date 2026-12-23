@@ -128,7 +128,7 @@ export default function TPVPage() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#f4f6f9] dark:bg-[#0f1117]">
+    <div className="flex h-screen flex-col overflow-hidden bg-fondo">
       <TicketPrintView
         type={printType}
         mesaLabel={mesaLabel}
@@ -142,19 +142,19 @@ export default function TPVPage() {
         anchoMm={80}
       />
 
-      <header className="h-header-safe sticky top-0 z-20 grid shrink-0 grid-cols-[3rem_1fr_3rem] items-center border-b border-[#e2e5ed] bg-white px-2 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:px-3">
+      <header className="h-header-safe sticky top-0 z-20 grid shrink-0 grid-cols-[3rem_1fr_3rem] items-center border-b border-linea bg-hoja px-2 sm:px-3">
         <div className="flex justify-start">
           <button
             type="button"
             onClick={() => navigate('/mesas')}
-            className="flex h-12 w-12 items-center justify-center rounded-lg text-[#6b7280] hover:bg-[#f0f2f5] hover:text-[#111827] dark:text-[#8b90a7] dark:hover:bg-[#222536] dark:hover:text-[#e8eaf0]"
+            className="flex h-12 w-12 items-center justify-center rounded-lg text-suave hover:bg-toque hover:text-tinta"
             aria-label="Volver a sala"
           >
             <ArrowLeft size={20} strokeWidth={1.5} />
             <span className="sr-only">Sala</span>
           </button>
         </div>
-        <span className="min-w-0 truncate px-1 text-center text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <span className="min-w-0 truncate px-1 text-center text-[15px] font-semibold text-tinta">
           TPV · Mesa {mesaLabel}
         </span>
         <div className="w-12" aria-hidden />
@@ -170,7 +170,7 @@ export default function TPVPage() {
           />
         ) : (
           <div
-            className="border-b border-red-500/20 bg-red-500/10 px-4 py-2 text-center text-sm text-red-600 dark:text-red-400"
+            className="border-b border-rojo bg-rojo-fondo px-4 py-2 text-center text-sm text-rojo"
             role="alert"
           >
             {error}
@@ -180,21 +180,21 @@ export default function TPVPage() {
 
       {feedback ? (
         <div
-          className="border-b border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-center text-sm font-medium text-emerald-600 dark:text-emerald-400"
+          className="border-b border-verde bg-toque px-4 py-2 text-center text-sm font-medium text-verde"
           role="status"
         >
           {feedback}
         </div>
       ) : null}
 
-      <div className="flex h-12 shrink-0 border-b border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27] md:hidden">
+      <div className="flex h-12 shrink-0 border-b border-linea bg-hoja md:hidden">
         <button
           type="button"
           onClick={() => setActiveTab('carta')}
-          className={`flex flex-1 items-center justify-center gap-2 text-[14px] font-medium ${
+          className={`flex flex-1 items-center justify-center gap-2 text-xs font-medium ${
             activeTab === 'carta'
-              ? 'border-b-2 border-amber-500 text-amber-500'
-              : 'text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-b-2 border-verde text-verde'
+              : 'text-suave'
           }`}
         >
           <ChefHat size={16} strokeWidth={1.5} />
@@ -203,10 +203,10 @@ export default function TPVPage() {
         <button
           type="button"
           onClick={() => setActiveTab('ticket')}
-          className={`flex flex-1 items-center justify-center gap-2 text-[14px] font-medium ${
+          className={`flex flex-1 items-center justify-center gap-2 text-xs font-medium ${
             activeTab === 'ticket'
-              ? 'border-b-2 border-amber-500 text-amber-500'
-              : 'text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-b-2 border-verde text-verde'
+              : 'text-suave'
           }`}
         >
           <ShoppingCart size={16} strokeWidth={1.5} />
@@ -216,7 +216,7 @@ export default function TPVPage() {
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
         <div
-          className={`flex min-h-0 flex-1 flex-col overflow-hidden bg-white dark:bg-[#1a1d27] ${
+          className={`flex min-h-0 flex-1 flex-col overflow-hidden bg-hoja ${
             activeTab === 'carta' ? 'flex' : 'hidden md:flex'
           }`}
         >
@@ -232,15 +232,15 @@ export default function TPVPage() {
         </div>
 
         <div
-          className={`flex min-h-0 w-full flex-1 flex-col overflow-hidden border-l border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27] md:h-full md:w-80 md:shrink-0 md:flex-none lg:w-96 ${
+          className={`flex min-h-0 w-full flex-1 flex-col overflow-hidden border-l border-linea bg-hoja md:h-full md:w-80 md:shrink-0 md:flex-none lg:w-96 ${
             activeTab === 'ticket' ? 'flex' : 'hidden md:flex'
           }`}
         >
-          <div className="shrink-0 border-b border-[#e2e5ed] p-4 dark:border-[#2e3347]">
-            <h2 className="text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+          <div className="shrink-0 border-b border-linea p-4">
+            <h2 className="text-[15px] font-semibold text-tinta">
               Comanda
             </h2>
-            <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-1 text-xs text-suave">
               Icono de nota: «sin azúcar», alergias… Se imprime en la comanda.
             </p>
           </div>
@@ -253,18 +253,18 @@ export default function TPVPage() {
               handleRestarUnidadGrupo={handleRestarUnidadGrupo}
               handlePatchNotaLinea={handlePatchNotaLinea}
             />
-            <div className="shrink-0 border-t border-[#e2e5ed] p-4 dark:border-[#2e3347]">
+            <div className="shrink-0 border-t border-linea p-4">
               <button
                 type="button"
                 disabled={!lineas.length}
                 onClick={() => runPrint('comanda')}
-                className="mb-3 flex h-auto min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg border border-[#e2e5ed] bg-white px-3 py-2 text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0] disabled:opacity-40"
+                className="mb-3 flex h-auto min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-lg border border-linea bg-hoja px-3 py-2 text-tinta disabled:opacity-40"
               >
                 <span className="flex items-center gap-2 text-sm font-semibold">
                   <Printer size={18} strokeWidth={1.5} />
                   Comanda cocina
                 </span>
-                <span className="text-xs font-normal text-[#6b7280] dark:text-[#8b90a7]">
+                <span className="text-xs font-normal text-suave">
                   Sin precios · cocina/barra
                 </span>
               </button>

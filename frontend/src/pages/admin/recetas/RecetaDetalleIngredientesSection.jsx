@@ -12,11 +12,11 @@ import {
 } from './ingredientesImportUtils'
 
 const INPUT_SM =
-  'w-full min-w-0 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-2 py-2 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 rounded-lg border border-linea bg-campo px-2 py-2 text-[15px] text-tinta focus:border-verde focus:outline-none'
 const BTN_DANGER =
-  'h-9 px-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 rounded-lg text-sm transition-colors'
+  'h-9 px-3 bg-rojo-fondo hover:bg-rojo-fondo text-rojo border border-rojo rounded-lg text-sm transition-colors'
 const BTN_SAVE =
-  'inline-flex h-9 items-center gap-1 rounded-lg bg-amber-500 px-3 text-sm font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-9 items-center gap-1 rounded-lg bg-verde px-3 text-sm font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 
 const TIP_MERMA =
   'Pérdida al limpiar o cocinar (ej. 10). Sube un poco el coste. Déjalo en 0 si no aplica.'
@@ -112,40 +112,40 @@ export default function RecetaDetalleIngredientesSection({
   return (
     <>
       <div className="mb-2 flex items-center gap-2">
-        <BookOpen size={20} strokeWidth={1.5} className="text-amber-500" />
+        <BookOpen size={20} strokeWidth={1.5} className="text-verde" />
         <h3 className="text-lg font-semibold">Coste de esta receta</h3>
         <button
           type="button"
           onClick={() => onReloadCoste(recetaDetalle.receta_id)}
-          className="ml-auto rounded-lg p-2 text-[#6b7280] hover:bg-[#f0f2f5] dark:text-[#8b90a7] dark:hover:bg-[#222536]"
+          className="ml-auto rounded-lg p-2 text-suave hover:bg-toque"
           title="Actualizar costes desde inventario"
         >
           <RefreshCw size={18} strokeWidth={1.5} />
         </button>
       </div>
-      <p className="mb-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="mb-4 text-sm text-suave">
         Indica cuánto echas de cada artículo del inventario (ej. 50 g de azúcar).
         El precio de compra del almacén calcula el coste solo.
       </p>
 
-      <div className="mb-6 overflow-x-auto rounded-xl border border-[#e2e5ed] dark:border-[#2e3347]">
+      <div className="mb-6 overflow-x-auto rounded-xl border border-linea">
         <table className="horeca-body-text w-full min-w-[720px] text-left text-[15px]">
           <thead>
-            <tr className="border-b border-[#e2e5ed] bg-[#f0f2f5] dark:border-[#2e3347] dark:bg-[#222536]">
-              <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+            <tr className="border-b border-linea bg-campo">
+              <th className="px-3 py-2 font-semibold text-suave">
                 Artículo
               </th>
-              <th className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+              <th className="px-3 py-2 font-semibold text-suave">
                 Cantidad
               </th>
               <th
-                className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]"
+                className="px-3 py-2 font-semibold text-suave"
                 title={TIP_MERMA}
               >
                 Merma %
               </th>
               <th
-                className="px-3 py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]"
+                className="px-3 py-2 font-semibold text-suave"
                 title="Coste de esta línea según precio del artículo en inventario."
               >
                 Coste línea
@@ -158,7 +158,7 @@ export default function RecetaDetalleIngredientesSection({
               <tr>
                 <td
                   colSpan={5}
-                  className="px-3 py-6 text-center text-sm text-[#6b7280] dark:text-[#8b90a7]"
+                  className="px-3 py-6 text-center text-sm text-suave"
                 >
                   Aún no hay ingredientes. Usa la tabla de abajo o importa un
                   Excel.
@@ -180,18 +180,18 @@ export default function RecetaDetalleIngredientesSection({
                 return (
                   <tr
                     key={ing.id}
-                    className="border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80"
+                    className="border-b border-linea"
                   >
                     <td className="px-3 py-2">
-                      <span className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+                      <span className="font-medium text-tinta">
                         {ing.articulo_nombre || '—'}
                       </span>
                       {esSub ? (
-                        <span className="ml-2 text-xs text-sky-600 dark:text-sky-400">
+                        <span className="ml-2 text-xs text-info">
                           sub-receta
                         </span>
                       ) : null}
-                      <div className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                      <div className="text-xs text-suave">
                         {ing.unidad || ''}
                       </div>
                     </td>
@@ -225,7 +225,7 @@ export default function RecetaDetalleIngredientesSection({
                         }
                       />
                     </td>
-                    <td className="px-3 py-2 font-medium text-amber-600 dark:text-amber-400">
+                    <td className="px-3 py-2 font-medium text-verde">
                       {formatEuro(cLine)}
                     </td>
                     <td className="px-3 py-2">
@@ -262,14 +262,14 @@ export default function RecetaDetalleIngredientesSection({
             )}
           </tbody>
           <tfoot>
-            <tr className="bg-[#f0f2f5] font-bold dark:bg-[#222536]">
+            <tr className="bg-campo font-bold">
               <td
                 colSpan={3}
-                className="px-3 py-3 text-[#111827] dark:text-[#e8eaf0]"
+                className="px-3 py-3 text-tinta"
               >
                 Coste total de la receta
               </td>
-              <td className="px-3 py-3 text-amber-600 dark:text-amber-500">
+              <td className="px-3 py-3 text-verde">
                 {formatEuro(totalIng)}
               </td>
               <td />
@@ -278,7 +278,7 @@ export default function RecetaDetalleIngredientesSection({
         </table>
       </div>
 
-      <div className="mb-6 rounded-xl border border-[#e2e5ed] p-4 dark:border-[#2e3347]">
+      <div className="mb-6 rounded-xl border border-linea p-4">
         <h4 className="mb-3 text-[15px] font-semibold">
           Añadir ingredientes (tabla o Excel)
         </h4>

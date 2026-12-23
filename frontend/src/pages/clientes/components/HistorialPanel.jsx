@@ -23,47 +23,47 @@ export default function HistorialPanel({
     : []
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4">
       <div
-        className={`${SURFACE} max-h-[90vh] w-full max-w-3xl overflow-y-auto p-6 shadow-xl dark:bg-[#1a1d27]`}
+        className={`${SURFACE} max-h-[90vh] w-full max-w-3xl overflow-y-auto p-6 shadow-xl`}
       >
-        <h2 className="mb-4 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-4 text-lg font-bold text-tinta">
           Historial — {modalHistorial.nombre}
         </h2>
         {historialLoading ? (
           <Loader />
         ) : historialError ? (
-          <p className="text-red-600 dark:text-red-400">{historialError}</p>
+          <p className="text-rojo">{historialError}</p>
         ) : (
           <>
             {clienteHistorial ? (
               <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] p-3 dark:border-[#2e3347] dark:bg-[#0f1117]">
-                  <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <div className="rounded-lg border border-linea bg-fondo p-3">
+                  <p className="text-xs text-suave">
                     Visitas
                   </p>
                   <p className="text-lg font-bold">
                     {clienteHistorial.total_visitas ?? 0}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] p-3 dark:border-[#2e3347] dark:bg-[#0f1117]">
-                  <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <div className="rounded-lg border border-linea bg-fondo p-3">
+                  <p className="text-xs text-suave">
                     Gasto total
                   </p>
                   <p className="text-lg font-bold">
                     {formatEuroFromApi(clienteHistorial.gasto_total)}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] p-3 dark:border-[#2e3347] dark:bg-[#0f1117]">
-                  <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <div className="rounded-lg border border-linea bg-fondo p-3">
+                  <p className="text-xs text-suave">
                     Gasto medio
                   </p>
                   <p className="text-lg font-bold">
                     {formatEuroFromApi(clienteHistorial.gasto_medio)}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] p-3 dark:border-[#2e3347] dark:bg-[#0f1117]">
-                  <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <div className="rounded-lg border border-linea bg-fondo p-3">
+                  <p className="text-xs text-suave">
                     Última visita
                   </p>
                   <p className="text-sm font-bold leading-tight">
@@ -79,17 +79,17 @@ export default function HistorialPanel({
               <div className="overflow-x-auto">
                 <table className="horeca-body-text w-full min-w-[520px] text-left text-[15px]">
                   <thead>
-                    <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                      <th className="py-2 pr-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                    <tr className="border-b border-linea">
+                      <th className="py-2 pr-3 font-semibold text-suave">
                         Fecha
                       </th>
-                      <th className="py-2 pr-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                      <th className="py-2 pr-3 font-semibold text-suave">
                         Total
                       </th>
-                      <th className="py-2 pr-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                      <th className="py-2 pr-3 font-semibold text-suave">
                         Método pago
                       </th>
-                      <th className="py-2 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                      <th className="py-2 font-semibold text-suave">
                         Comensales
                       </th>
                     </tr>
@@ -98,7 +98,7 @@ export default function HistorialPanel({
                     {ticketsHistorial.map((t) => (
                       <tr
                         key={t.id}
-                        className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                        className="border-b border-linea"
                       >
                         <td className="py-2 pr-3">
                           {formatFechaTicket(t.cobrado_at || t.created_at)}

@@ -21,18 +21,18 @@ export default function EmpleadoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-tinta/60 p-0 sm:items-center sm:p-4"
       role="presentation"
     >
       <div
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-xl border border-[#e2e5ed] bg-white p-5 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:rounded-xl"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-xl border border-linea bg-hoja p-5 sm:rounded-xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="empleado-modal-title"
       >
         <h2
           id="empleado-modal-title"
-          className="mb-4 text-xl font-bold text-[#111827] dark:text-[#e8eaf0]"
+          className="mb-4 text-xl font-bold text-tinta"
         >
           {modal.modo === 'nuevo' ? 'Nuevo empleado' : 'Editar empleado'}
         </h2>
@@ -42,15 +42,15 @@ export default function EmpleadoModal({
         ) : (
           <>
             {modalError ? (
-              <p className="mb-4 text-[15px] text-red-600 dark:text-red-400">
+              <p className="mb-4 text-[15px] text-rojo">
                 {modalError}
               </p>
             ) : null}
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 <span>
-                  Nombre completo <span className="text-red-500">*</span>
+                  Nombre completo <span className="text-rojo">*</span>
                 </span>
                 <input
                   type="text"
@@ -64,7 +64,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 DNI
                 <input
                   type="text"
@@ -75,7 +75,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 NSS
                 <input
                   type="text"
@@ -86,7 +86,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 Cargo
                 <input
                   type="text"
@@ -97,7 +97,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 Contrato
                 <select
                   value={form.contrato}
@@ -113,7 +113,7 @@ export default function EmpleadoModal({
                   ))}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 Jornada (h/semana)
                 <input
                   type="number"
@@ -129,7 +129,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 Salario bruto mensual
                 <input
                   type="number"
@@ -145,7 +145,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 IRPF % (0–45)
                 <input
                   type="number"
@@ -162,7 +162,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta">
                 Fecha inicio
                 <input
                   type="date"
@@ -176,7 +176,7 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex flex-col gap-1 text-[15px] text-[#111827] dark:text-[#e8eaf0] md:col-span-2">
+              <label className="flex flex-col gap-1 text-[15px] text-tinta md:col-span-2">
                 IBAN
                 <input
                   type="text"
@@ -187,14 +187,14 @@ export default function EmpleadoModal({
                   className={`${EMPLEADOS_INPUT} min-h-[48px]`}
                 />
               </label>
-              <label className="flex min-h-[48px] cursor-pointer items-center gap-3 text-[15px] text-[#111827] dark:text-[#e8eaf0] md:col-span-2">
+              <label className="flex min-h-[48px] cursor-pointer items-center gap-3 text-[15px] text-tinta md:col-span-2">
                 <input
                   type="checkbox"
                   checked={form.activo}
                   onChange={(e) =>
                     setForm((f) => ({ ...f, activo: e.target.checked }))
                   }
-                  className="h-5 w-5 rounded border-[#e2e5ed] text-amber-500 focus:ring-amber-500 dark:border-[#2e3347]"
+                  className="h-5 w-5 rounded border-linea text-verde focus:ring-verde"
                 />
                 Activo
               </label>

@@ -82,7 +82,7 @@ export default function MovimientosTable({
           <div className={`hidden overflow-x-auto md:block ${CARD_BASE}`}>
             <table className="horeca-body-text w-full min-w-[800px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347] text-[#6b7280] dark:text-[#9ca3af]">
+                <tr className="border-b border-linea text-suave">
                   <th className="px-4 py-3 font-medium">Fecha</th>
                   <th className="px-4 py-3 font-medium">Artículo</th>
                   <th className="px-4 py-3 font-medium">Tipo</th>
@@ -104,12 +104,12 @@ export default function MovimientosTable({
                   return (
                     <tr
                       key={m.id}
-                      className="border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80"
+                      className="border-b border-linea"
                     >
-                      <td className="px-4 py-3 text-[#6b7280] dark:text-[#9ca3af]">
+                      <td className="px-4 py-3 text-suave">
                         {fecha}
                       </td>
-                      <td className="px-4 py-3 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                      <td className="px-4 py-3 font-medium text-tinta">
                         {m.articulo_nombre}
                       </td>
                       <td className="px-4 py-3">
@@ -127,10 +127,10 @@ export default function MovimientosTable({
                       <td className="px-4 py-3">
                         {formatEuro(m.coste_unitario)}
                       </td>
-                      <td className="max-w-[200px] truncate px-4 py-3 text-[#6b7280] dark:text-[#9ca3af]">
+                      <td className="max-w-[200px] truncate px-4 py-3 text-suave">
                         {m.motivo || '—'}
                       </td>
-                      <td className="px-4 py-3 text-[#6b7280] dark:text-[#9ca3af]">
+                      <td className="px-4 py-3 text-suave">
                         {m.usuario_nombre || '—'}
                       </td>
                     </tr>
@@ -153,10 +153,10 @@ export default function MovimientosTable({
                 <div key={m.id} className={`p-4 ${CARD_BASE}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                      <p className="font-semibold text-tinta">
                         {m.articulo_nombre}
                       </p>
-                      <p className="text-xs text-[#6b7280] dark:text-[#9ca3af]">
+                      <p className="text-xs text-suave">
                         {fecha}
                       </p>
                     </div>
@@ -171,19 +171,19 @@ export default function MovimientosTable({
                   <p className={`mt-2 text-sm ${q.className}`}>{q.text}</p>
                   <dl className="horeca-body-text mt-2 grid grid-cols-2 gap-2 text-sm">
                     <div>
-                      <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                      <dt className="text-suave">
                         Coste/u
                       </dt>
                       <dd>{formatEuro(m.coste_unitario)}</dd>
                     </div>
                     <div>
-                      <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                      <dt className="text-suave">
                         Usuario
                       </dt>
                       <dd>{m.usuario_nombre || '—'}</dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                      <dt className="text-suave">
                         Motivo
                       </dt>
                       <dd>{m.motivo || '—'}</dd>

@@ -10,15 +10,15 @@ export default function CartaPage() {
   const c = useCarta()
 
   return (
-    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-[#111827] dark:text-[#e8eaf0]">
+    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-tinta">
       <div className="mb-6 flex min-w-0 flex-wrap gap-2">
           <button
             type="button"
             onClick={() => c.setTab('categorias')}
             className={`flex h-12 items-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-colors ${
               c.tab === 'categorias'
-                ? 'bg-amber-500/15 text-amber-600 dark:text-amber-500'
-                : 'bg-[#f0f2f5] text-[#6b7280] dark:bg-[#222536] dark:text-[#8b90a7]'
+                ? 'bg-toque text-verde'
+                : 'bg-campo text-suave'
             }`}
           >
             <Tag size={20} strokeWidth={1.5} />
@@ -29,8 +29,8 @@ export default function CartaPage() {
             onClick={() => c.setTab('productos')}
             className={`flex h-12 items-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-colors ${
               c.tab === 'productos'
-                ? 'bg-amber-500/15 text-amber-600 dark:text-amber-500'
-                : 'bg-[#f0f2f5] text-[#6b7280] dark:bg-[#222536] dark:text-[#8b90a7]'
+                ? 'bg-toque text-verde'
+                : 'bg-campo text-suave'
             }`}
           >
             <BookOpen size={20} strokeWidth={1.5} />
@@ -42,8 +42,8 @@ export default function CartaPage() {
         <div
           className={`mb-4 rounded-lg border px-4 py-3 text-[15px] ${
             c.feedback.type === 'success'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-              : 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
+              ? 'border-verde bg-toque text-verde'
+              : 'border-rojo bg-rojo-fondo text-rojo'
           }`}
           role="status"
         >

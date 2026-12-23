@@ -17,7 +17,7 @@ export default function EmpleadosPage() {
   }
 
   return (
-    <div className="min-h-full text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+    <div className="min-h-full text-[15px] text-tinta">
       <header className="mb-6 flex justify-end">
         <button
           type="button"

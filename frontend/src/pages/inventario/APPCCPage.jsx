@@ -25,7 +25,7 @@ export default function APPCCPage() {
 
   return (
     <div
-      className={`${PAGE_BG_APPCC} text-[15px] text-[#111827] dark:text-[#e8eaf0]`}
+      className={`${PAGE_BG_APPCC} text-[15px] text-tinta`}
     >
       <header className="mb-6 flex justify-end">
         <button
@@ -43,14 +43,14 @@ export default function APPCCPage() {
         resumen={a.resumen}
       />
 
-      <div className="mb-6 flex gap-2 overflow-x-auto border-b border-[#e2e5ed] dark:border-[#2e3347] pb-px">
+      <div className="mb-6 flex gap-2 overflow-x-auto border-b border-linea pb-px">
         <button
           type="button"
           onClick={() => a.setMainTab('registros')}
           className={`${TAB_BTN_APPCC} shrink-0 ${
             a.mainTab === 'registros'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           Registros
@@ -60,8 +60,8 @@ export default function APPCCPage() {
           onClick={() => a.setMainTab('no-conformes')}
           className={`${TAB_BTN_APPCC} shrink-0 ${
             a.mainTab === 'no-conformes'
-              ? 'border-amber-500 text-amber-500'
-              : 'border-transparent text-[#6b7280] dark:text-[#8b90a7]'
+              ? 'border-verde text-verde'
+              : 'border-transparent text-suave'
           }`}
         >
           No conformidades

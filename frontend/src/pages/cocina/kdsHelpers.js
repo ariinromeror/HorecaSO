@@ -3,11 +3,11 @@ export const ICON = { strokeWidth: 1.5, className: 'shrink-0' }
 export function badgeComandaClass(alerta) {
   switch (alerta) {
     case 'critico':
-      return 'bg-red-500/10 text-red-500 dark:text-red-400'
+      return 'bg-rojo-fondo text-rojo'
     case 'warning':
-      return 'bg-amber-500/10 text-amber-500 dark:text-amber-400'
+      return 'bg-aviso-fondo text-aviso'
     default:
-      return 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400'
+      return 'bg-toque text-verde'
   }
 }
 
@@ -25,44 +25,44 @@ export function badgeComandaLabel(alerta) {
 export function cardTopBorder(alerta) {
   switch (alerta) {
     case 'critico':
-      return 'border-t-4 border-t-red-500'
+      return 'border-t-4 border-t-rojo'
     case 'warning':
-      return 'border-t-4 border-t-amber-500'
+      return 'border-t-4 border-t-aviso'
     default:
-      return 'border-t-4 border-t-emerald-500'
+      return 'border-t-4 border-t-verde'
   }
 }
 
 export function cardBgClass(alerta) {
   if (alerta === 'critico') {
-    return 'bg-red-500/5 dark:bg-red-500/5'
+    return 'bg-rojo-fondo'
   }
-  return 'bg-white dark:bg-[#1a1d27]'
+  return 'bg-hoja'
 }
 
 export function lineaWaitClass(alerta) {
   switch (alerta) {
     case 'critico':
-      return 'text-red-500 dark:text-red-400 font-bold'
+      return 'text-rojo font-bold'
     case 'warning':
-      return 'text-amber-500 dark:text-amber-400'
+      return 'text-aviso'
     default:
-      return 'text-emerald-500 dark:text-emerald-400'
+      return 'text-verde'
   }
 }
 
 export function estadoBadgeClass(estado) {
   const e = (estado || 'pendiente').toLowerCase()
   if (e === 'preparando') {
-    return 'bg-blue-500/10 text-blue-500 dark:text-blue-400'
+    return 'bg-info-fondo text-info'
   }
   if (e === 'listo') {
-    return 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400'
+    return 'bg-toque text-verde'
   }
   if (e === 'servido') {
-    return 'bg-slate-500/15 text-slate-600 dark:text-slate-400'
+    return 'bg-campo text-suave'
   }
-  return 'bg-gray-500/10 text-gray-500 dark:text-gray-400'
+  return 'bg-campo text-suave'
 }
 
 export function estadoLabel(estado) {
@@ -76,12 +76,12 @@ export function estadoLabel(estado) {
 export function destinoKdsBadgeClass(destino) {
   const d = String(destino || 'cocina').toLowerCase()
   if (d === 'barra') {
-    return 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+    return 'bg-info-fondo text-info'
   }
   if (d === 'cocina') {
-    return 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+    return 'bg-aviso-fondo text-aviso'
   }
-  return 'bg-gray-500/10 text-gray-600 dark:text-gray-400'
+  return 'bg-campo text-suave'
 }
 
 export function emptyKdsCopy(rol) {

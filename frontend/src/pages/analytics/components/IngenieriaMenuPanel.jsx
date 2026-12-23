@@ -28,7 +28,7 @@ export default function IngenieriaMenuPanel({
     <>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <div className="w-full min-w-0 sm:max-w-[180px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Desde
           </label>
           <input
@@ -39,7 +39,7 @@ export default function IngenieriaMenuPanel({
           />
         </div>
         <div className="w-full min-w-0 sm:max-w-[180px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Hasta
           </label>
           <input
@@ -52,7 +52,7 @@ export default function IngenieriaMenuPanel({
         <button
           type="button"
           onClick={cargarIngenieria}
-          className="h-12 min-h-[48px] rounded-lg bg-amber-500 px-6 font-semibold text-black hover:bg-amber-600 disabled:opacity-40"
+          className="h-12 min-h-[48px] rounded-lg bg-verde px-6 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40"
           disabled={loadingIm}
         >
           Actualizar
@@ -60,14 +60,14 @@ export default function IngenieriaMenuPanel({
       </div>
 
       {errorIm ? (
-        <p className="mb-4 text-red-600 dark:text-red-400">{errorIm}</p>
+        <p className="mb-4 text-rojo">{errorIm}</p>
       ) : null}
 
       {loadingIm && !dataIm ? (
         <Loader />
       ) : (
         <>
-          <p className="mb-2 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mb-2 text-xs text-suave">
             Eje horizontal: popularidad (unidades). Eje vertical: margen %.
             Medianas periodo: {fmtNum(dataIm?.mediana_unidades_vendidas, ' u.')} ·{' '}
             {fmtNum(dataIm?.mediana_margen_porcentaje, ' %')}
@@ -87,23 +87,23 @@ export default function IngenieriaMenuPanel({
                   >
                     {meta.label}
                   </p>
-                  <p className="mb-2 text-center text-[10px] text-[#6b7280] dark:text-[#8b90a7]">
+                  <p className="mb-2 text-center text-xs text-suave">
                     {meta.sub}
                   </p>
                   <div className="flex flex-1 flex-wrap content-start justify-center gap-1.5 overflow-y-auto">
                     {list.length === 0 ? (
-                      <span className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                      <span className="text-xs text-suave">
                         —
                       </span>
                     ) : (
                       list.map((p) => (
                         <span
                           key={p.producto_id}
-                          className="max-w-full truncate rounded-lg border border-[#e2e5ed] bg-white px-2 py-1 text-xs font-medium text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0]"
+                          className="max-w-full truncate rounded-lg border border-linea bg-hoja px-2 py-1 text-xs font-medium text-tinta"
                           title={p.nombre}
                         >
                           {p.nombre}{' '}
-                          <span className="text-amber-500">
+                          <span className="text-verde">
                             {fmtNum(p.margen_porcentaje, '%')}
                           </span>
                         </span>
@@ -125,17 +125,17 @@ export default function IngenieriaMenuPanel({
                   className={`${SURFACE} p-3 text-center`}
                 >
                   <p
-                    className={`text-xs font-bold uppercase tracking-wide ${meta?.titleClass || 'text-[#6b7280] dark:text-[#8b90a7]'}`}
+                    className={`text-xs font-bold uppercase tracking-wide ${meta?.titleClass || 'text-suave'}`}
                   >
                     {meta?.label ?? k}
                   </p>
-                  <p className="mt-1 text-2xl font-bold text-[#111827] dark:text-[#e8eaf0]">
+                  <p className="mt-1 text-2xl font-bold text-tinta">
                     {r.count ?? 0}
                   </p>
-                  <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                  <p className="text-xs text-suave">
                     Ingreso
                   </p>
-                  <p className="text-sm font-semibold text-amber-500">
+                  <p className="text-sm font-semibold text-verde">
                     {fmtEuro(r.ingreso_total)}
                   </p>
                 </div>
@@ -146,26 +146,26 @@ export default function IngenieriaMenuPanel({
           <div className={`hidden md:block ${SURFACE} overflow-x-auto`}>
             <table className="horeca-body-text w-full min-w-[960px] text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                <tr className="border-b border-linea">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Producto
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Ventas
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Ingreso
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Coste
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Margen
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     %
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Clasificación
                   </th>
                 </tr>
@@ -174,7 +174,7 @@ export default function IngenieriaMenuPanel({
                 {productosIm.map((p) => (
                   <tr
                     key={p.producto_id}
-                    className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                    className="border-b border-linea"
                   >
                     <td className="px-4 py-3 font-medium">{p.nombre}</td>
                     <td className="px-4 py-3">
@@ -210,21 +210,21 @@ export default function IngenieriaMenuPanel({
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <p className="text-[#6b7280] dark:text-[#8b90a7]">Ventas</p>
+                    <p className="text-suave">Ventas</p>
                     <p className="font-semibold">{fmtNum(p.unidades_vendidas, '')}</p>
                   </div>
                   <div>
-                    <p className="text-[#6b7280] dark:text-[#8b90a7]">Margen %</p>
-                    <p className="font-semibold text-amber-500">
+                    <p className="text-suave">Margen %</p>
+                    <p className="font-semibold text-verde">
                       {fmtNum(p.margen_porcentaje, '%')}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[#6b7280] dark:text-[#8b90a7]">Ingreso</p>
+                    <p className="text-suave">Ingreso</p>
                     <p className="font-semibold">{fmtEuro(p.ingreso_total)}</p>
                   </div>
                   <div>
-                    <p className="text-[#6b7280] dark:text-[#8b90a7]">Coste</p>
+                    <p className="text-suave">Coste</p>
                     <p className="font-semibold">{fmtEuro(p.coste_total)}</p>
                   </div>
                 </div>

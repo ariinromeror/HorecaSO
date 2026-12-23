@@ -40,7 +40,7 @@ export default function DashboardPage() {
   return (
     <div>
       {tabs.length > 1 ? (
-        <div className="mb-4 border-b border-[#e2e5ed] dark:border-[#2e3347]">
+        <div className="mb-4 border-b border-linea">
           <div className="flex gap-1">
             {tabs.map(({ id, label, Icon }) => (
               <button
@@ -50,8 +50,8 @@ export default function DashboardPage() {
                 className={[
                   'flex h-12 items-center gap-2 rounded-t-lg px-4 text-[15px] font-medium transition-colors',
                   activeTab === id
-                    ? 'border-b-2 border-amber-500 text-amber-500'
-                    : 'text-[#6b7280] hover:text-[#111827] dark:text-[#8b90a7] dark:hover:text-[#e8eaf0]',
+                    ? 'border-b-2 border-verde text-verde'
+                    : 'text-suave hover:text-tinta',
                 ].join(' ')}
               >
                 <Icon size={18} strokeWidth={1.5} />
@@ -66,7 +66,7 @@ export default function DashboardPage() {
         <DashboardKPIs data={data} cierre={cierre} />
       ) : (
         <div>
-          <p className="mb-6 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mb-6 text-[15px] text-suave">
             Calcula cuánto puedes perder en mermas los próximos días según lo
             que ya has registrado en Inventario. Necesitas histórico de mermas
             para que salgan números útiles.

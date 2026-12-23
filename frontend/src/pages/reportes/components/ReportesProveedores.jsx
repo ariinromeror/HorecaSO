@@ -9,9 +9,9 @@ import ReportesPreviewTable, {
 } from './ReportesPreviewTable'
 
 const CARD =
-  'rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja p-6 shadow-sm'
 const INPUT =
-  'w-full min-w-0 max-w-full rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 max-w-full rounded-lg border border-linea bg-campo px-4 py-3 text-[15px] text-tinta focus:border-verde focus:outline-none'
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10)
@@ -118,17 +118,17 @@ export default function ReportesProveedores() {
   return (
     <div className="space-y-4">
       {error ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-[15px] text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <p className="rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-[15px] text-rojo">
           {error}
         </p>
       ) : null}
 
       <div className={CARD}>
-        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-tinta">
           <Truck size={20} strokeWidth={1.5} aria-hidden />
           Comparativa de precios por proveedor
         </h2>
-        <p className="mb-4 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-4 text-[15px] text-suave">
           Histórico de compras y precios por artículo de almacén.
         </p>
         <div className="min-w-0 space-y-3">
@@ -216,16 +216,16 @@ export default function ReportesProveedores() {
       ) : null}
 
       <div className={CARD}>
-        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-tinta">
           <ClipboardList size={20} strokeWidth={1.5} aria-hidden />
           Registro APPCC
         </h2>
-        <p className="mb-4 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-4 text-[15px] text-suave">
           Listado de registros de autocontrol en el periodo (CE 852/2004).
         </p>
         <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end">
           <div className="min-w-0 flex-1 md:max-w-xs">
-            <label className="mb-1 block text-[15px] font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <label className="mb-1 block text-[15px] font-medium text-tinta">
               Desde
             </label>
             <input
@@ -236,7 +236,7 @@ export default function ReportesProveedores() {
             />
           </div>
           <div className="min-w-0 flex-1 md:max-w-xs">
-            <label className="mb-1 block text-[15px] font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <label className="mb-1 block text-[15px] font-medium text-tinta">
               Hasta
             </label>
             <input

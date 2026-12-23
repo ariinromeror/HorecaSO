@@ -1,19 +1,19 @@
 export const ROLES_ACCESO_FIFO = ['admin', 'director', 'almacen']
 
 export const INPUT_FIFO =
-  'w-full min-w-0 max-w-full rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] px-3 py-2.5 text-[15px] text-[#111827] focus:border-amber-500 focus:outline-none dark:border-[#2e3347] dark:bg-[#0f1117] dark:text-[#e8eaf0]'
+  'w-full min-w-0 max-w-full rounded-lg border border-linea bg-fondo px-3 py-2.5 text-[15px] text-tinta focus:border-verde focus:outline-none'
 export const SELECT_FIFO = `${INPUT_FIFO} appearance-none`
 export const SURFACE_FIFO =
-  'rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]'
-export const PAGE_BG_FIFO = 'min-h-full bg-[#f4f6f9] dark:bg-[#0f1117]'
+  'rounded-xl border border-linea bg-hoja'
+export const PAGE_BG_FIFO = 'min-h-full bg-fondo'
 export const TAB_BTN_FIFO =
   'h-12 min-h-[48px] border-b-2 px-4 text-[15px] font-semibold transition-colors'
 export const BTN_SECONDARY_FIFO =
-  'inline-flex h-12 min-h-[48px] items-center justify-center rounded-lg border border-[#e2e5ed] bg-white px-4 text-[15px] font-semibold text-[#111827] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0] disabled:opacity-40'
+  'inline-flex h-12 min-h-[48px] items-center justify-center rounded-lg border border-linea bg-hoja px-4 text-[15px] font-semibold text-tinta disabled:opacity-40'
 export const TABLE_HEAD_FIFO =
-  'border-b border-[#e2e5ed] bg-[#f0f2f5] text-left text-xs font-semibold uppercase tracking-wide text-[#6b7280] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#8b90a7]'
+  'border-b border-linea bg-campo text-left text-xs font-semibold uppercase tracking-wide text-suave'
 export const TABLE_CELL_FIFO =
-  'border-b border-[#e2e5ed] px-4 py-3 text-sm dark:border-[#2e3347]'
+  'border-b border-linea px-4 py-3 text-sm'
 
 export function parseApiError(e) {
   const det = e.response?.data?.detail
@@ -47,18 +47,18 @@ export function diasHastaCaducidad(fechaIso) {
 
 /** Tab Lotes: rojo <3 días, ámbar hasta 7 días, verde >7, gris sin fecha */
 export function caducidadLotesClass(dias) {
-  if (dias === null) return 'text-[#6b7280] dark:text-[#8b90a7]'
-  if (dias < 0) return 'font-medium text-red-600 dark:text-red-400'
-  if (dias < 3) return 'font-medium text-red-600 dark:text-red-400'
-  if (dias <= 7) return 'font-medium text-amber-600 dark:text-amber-400'
-  return 'font-medium text-emerald-600 dark:text-emerald-400'
+  if (dias === null) return 'text-suave'
+  if (dias < 0) return 'font-medium text-rojo'
+  if (dias < 3) return 'font-medium text-rojo'
+  if (dias <= 7) return 'font-medium text-aviso'
+  return 'font-medium text-verde'
 }
 
 /** Tab alertas: badge rojo <=3, amber <=7, verde >7 */
 export function badgeDiasRestantesClass(d) {
-  if (d <= 3) return 'bg-red-500/15 text-red-600 dark:text-red-400'
-  if (d <= 7) return 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-  return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+  if (d <= 3) return 'bg-rojo-fondo text-rojo'
+  if (d <= 7) return 'bg-aviso-fondo text-aviso'
+  return 'bg-toque text-verde'
 }
 
 export function formatEuroFromStrings(cantStr, costeStr) {

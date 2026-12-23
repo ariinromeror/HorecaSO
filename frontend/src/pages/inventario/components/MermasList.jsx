@@ -29,7 +29,7 @@ export default function MermasList({
         className={`flex min-w-0 max-w-full flex-col gap-3 overflow-x-auto p-4 sm:flex-row sm:flex-wrap sm:items-end ${TABLE_WRAP_MERMAS}`}
       >
         <div className="min-w-0 flex-1 sm:min-w-[140px]">
-          <label className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#9ca3af]">
+          <label className="mb-1 block text-xs font-medium text-suave">
             Desde
           </label>
           <input
@@ -42,7 +42,7 @@ export default function MermasList({
           />
         </div>
         <div className="min-w-[140px] flex-1">
-          <label className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#9ca3af]">
+          <label className="mb-1 block text-xs font-medium text-suave">
             Hasta
           </label>
           <input
@@ -55,7 +55,7 @@ export default function MermasList({
           />
         </div>
         <div className="min-w-0 flex-[2] sm:min-w-[180px]">
-          <label className="mb-1 block text-xs font-medium text-[#6b7280] dark:text-[#9ca3af]">
+          <label className="mb-1 block text-xs font-medium text-suave">
             Artículo
           </label>
           <select
@@ -93,8 +93,8 @@ export default function MermasList({
           <div className={`hidden md:block ${TABLE_WRAP_MERMAS}`}>
             <div className="overflow-x-auto">
               <table className="horeca-body-text w-full min-w-[900px] text-left text-sm">
-                <thead className="border-b border-[#e2e5ed] bg-[#f9fafb] dark:border-[#2e3347] dark:bg-[#222536]">
-                  <tr className="text-[#6b7280] dark:text-[#9ca3af]">
+                <thead className="border-b border-linea bg-campo">
+                  <tr className="text-suave">
                     <th className="px-4 py-3 font-medium">Fecha</th>
                     <th className="px-4 py-3 font-medium">Artículo</th>
                     <th className="px-4 py-3 font-medium">Cantidad</th>
@@ -119,15 +119,15 @@ export default function MermasList({
                     return (
                       <tr
                         key={m.id}
-                        className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                        className="border-b border-linea"
                       >
-                        <td className="px-4 py-3 text-[#6b7280] dark:text-[#9ca3af]">
+                        <td className="px-4 py-3 text-suave">
                           {formatFechaHora(m.created_at)}
                         </td>
-                        <td className="px-4 py-3 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                        <td className="px-4 py-3 font-medium text-tinta">
                           {m.articulo_nombre}
                         </td>
-                        <td className="px-4 py-3 font-medium text-red-500">
+                        <td className="px-4 py-3 font-medium text-rojo">
                           -
                           {new Intl.NumberFormat('es-ES', {
                             maximumFractionDigits: 4,
@@ -143,7 +143,7 @@ export default function MermasList({
                             {labelMotivo(cat)}
                           </span>
                           {motivoDetalle ? (
-                            <p className="mt-1 max-w-[220px] text-xs text-[#6b7280] dark:text-[#9ca3af]">
+                            <p className="mt-1 max-w-[220px] text-xs text-suave">
                               {motivoDetalle}
                             </p>
                           ) : null}
@@ -151,10 +151,10 @@ export default function MermasList({
                         <td className="px-4 py-3">
                           {cu != null ? formatEuro2(cu) : '—'}
                         </td>
-                        <td className="px-4 py-3 font-medium text-red-500">
+                        <td className="px-4 py-3 font-medium text-rojo">
                           {ct != null ? formatEuro2(ct) : '—'}
                         </td>
-                        <td className="px-4 py-3 text-[#6b7280] dark:text-[#9ca3af]">
+                        <td className="px-4 py-3 text-suave">
                           {m.usuario_nombre || '—'}
                         </td>
                       </tr>
@@ -181,10 +181,10 @@ export default function MermasList({
                 <div key={m.id} className={`p-4 ${TABLE_WRAP_MERMAS}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                      <p className="font-semibold text-tinta">
                         {m.articulo_nombre}
                       </p>
-                      <p className="text-xs text-[#6b7280] dark:text-[#9ca3af]">
+                      <p className="text-xs text-suave">
                         {formatFechaHora(m.created_at)}
                       </p>
                     </div>
@@ -197,11 +197,11 @@ export default function MermasList({
                     </span>
                   </div>
                   {detalleExtra ? (
-                    <p className="mt-2 text-xs text-[#6b7280] dark:text-[#9ca3af]">
+                    <p className="mt-2 text-xs text-suave">
                       {detalleExtra}
                     </p>
                   ) : null}
-                  <p className="mt-2 text-sm font-medium text-red-500">
+                  <p className="mt-2 text-sm font-medium text-rojo">
                     -
                     {new Intl.NumberFormat('es-ES', {
                       maximumFractionDigits: 4,
@@ -210,21 +210,21 @@ export default function MermasList({
                   </p>
                   <dl className="horeca-body-text mt-3 grid grid-cols-2 gap-2 text-sm">
                     <div>
-                      <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                      <dt className="text-suave">
                         Coste u.
                       </dt>
                       <dd>{cu != null ? formatEuro2(cu) : '—'}</dd>
                     </div>
                     <div>
-                      <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                      <dt className="text-suave">
                         Coste total
                       </dt>
-                      <dd className="font-medium text-red-500">
+                      <dd className="font-medium text-rojo">
                         {ct != null ? formatEuro2(ct) : '—'}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[#6b7280] dark:text-[#9ca3af]">
+                      <dt className="text-suave">
                         Usuario
                       </dt>
                       <dd>{m.usuario_nombre || '—'}</dd>

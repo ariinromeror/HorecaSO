@@ -192,7 +192,7 @@ export function useMesasAdmin() {
 
   const rowBusyClass = (m) => {
     const e = String(m.estado || '').toLowerCase()
-    if (e === 'ocupada' || e === 'reservada') return 'bg-amber-500/5'
+    if (e === 'ocupada' || e === 'reservada') return 'bg-toque'
     return ''
   }
 

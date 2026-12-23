@@ -21,23 +21,23 @@ export default function ReservaModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4"
       role="presentation"
     >
       <div
-        className={`${SURFACE} max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 shadow-xl dark:bg-[#1a1d27]`}
+        className={`${SURFACE} max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 shadow-xl`}
       >
-        <h2 className="mb-4 text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+        <h2 className="mb-4 text-lg font-bold text-tinta">
           {modalReserva.modo === 'nuevo' ? 'Nueva reserva' : 'Editar reserva'}
         </h2>
         {modalReservaError ? (
-          <p className="mb-3 text-sm text-red-600 dark:text-red-400">
+          <p className="mb-3 text-sm text-rojo">
             {modalReservaError}
           </p>
         ) : null}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Nombre cliente *
             </label>
             <input
@@ -53,7 +53,7 @@ export default function ReservaModal({
             />
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Teléfono *
             </label>
             <input
@@ -66,7 +66,7 @@ export default function ReservaModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Fecha *
             </label>
             <input
@@ -79,7 +79,7 @@ export default function ReservaModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Hora *
             </label>
             <input
@@ -92,7 +92,7 @@ export default function ReservaModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Personas
             </label>
             <input
@@ -109,7 +109,7 @@ export default function ReservaModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Origen
             </label>
             <select
@@ -127,7 +127,7 @@ export default function ReservaModal({
             </select>
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-sm text-suave">
               Notas
             </label>
             <textarea

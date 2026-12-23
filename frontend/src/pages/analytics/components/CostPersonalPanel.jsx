@@ -17,7 +17,7 @@ export default function CostPersonalPanel({
     <>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <div className="w-full min-w-0 sm:max-w-[200px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Mes
           </label>
           <select
@@ -33,7 +33,7 @@ export default function CostPersonalPanel({
           </select>
         </div>
         <div className="w-full min-w-0 sm:max-w-[140px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Año
           </label>
           <input
@@ -48,7 +48,7 @@ export default function CostPersonalPanel({
         <button
           type="button"
           onClick={cargarCostePersonal}
-          className="h-12 min-h-[48px] rounded-lg bg-amber-500 px-6 font-semibold text-black hover:bg-amber-600 disabled:opacity-40"
+          className="h-12 min-h-[48px] rounded-lg bg-verde px-6 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40"
           disabled={loadingCp}
         >
           Actualizar
@@ -56,7 +56,7 @@ export default function CostPersonalPanel({
       </div>
 
       {errorCp ? (
-        <p className="mb-4 text-red-600 dark:text-red-400">{errorCp}</p>
+        <p className="mb-4 text-rojo">{errorCp}</p>
       ) : null}
 
       {loadingCp && !dataCp ? (
@@ -71,7 +71,7 @@ export default function CostPersonalPanel({
                 Icon={BarChart3}
                 color={dataCp.benchmark_ok ? 'green' : 'red'}
               />
-              <p className="mt-2 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <p className="mt-2 text-sm text-suave">
                 Benchmark hostelería: &lt; 35%
               </p>
             </div>
@@ -96,10 +96,10 @@ export default function CostPersonalPanel({
           </div>
 
           <div className={`${SURFACE} p-4 md:p-6`}>
-            <p className="mb-3 text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+            <p className="mb-3 text-sm font-semibold text-tinta">
               Coste personal vs ingresos del periodo
             </p>
-            <div className="mb-2 h-4 w-full overflow-hidden rounded-full bg-[#e2e5ed] dark:bg-[#2e3347]">
+            <div className="mb-2 h-4 w-full overflow-hidden rounded-full bg-linea">
               {(() => {
                 const ing = Number(dataCp.ingresos_periodo) || 0
                 const coste = Number(dataCp.coste_total_empresa) || 0
@@ -109,12 +109,12 @@ export default function CostPersonalPanel({
                 return (
                   <div className="flex h-full w-full">
                     <div
-                      className="h-full bg-red-500/80 transition-all"
+                      className="h-full bg-rojo-fondo transition-all"
                       style={{ width: `${pctCoste}%` }}
                       title="Coste empresa"
                     />
                     <div
-                      className="h-full bg-emerald-500/70"
+                      className="h-full bg-toque"
                       style={{ width: `${pctIngreso}%` }}
                       title="Resto ingresos"
                     />
@@ -122,17 +122,17 @@ export default function CostPersonalPanel({
                 )
               })()}
             </div>
-            <div className="mb-4 flex flex-wrap gap-4 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <div className="mb-4 flex flex-wrap gap-4 text-xs text-suave">
               <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-red-500/80" />
+                <span className="h-2 w-2 rounded-full bg-rojo-fondo" />
                 Coste empresa ({fmtEuro(dataCp.coste_total_empresa)})
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-emerald-500/70" />
+                <span className="h-2 w-2 rounded-full bg-toque" />
                 Ingresos cobrados ({fmtEuro(dataCp.ingresos_periodo)})
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-sm leading-relaxed text-suave">
               El ratio compara el coste total empresa (salarios + SS empresa
               u otros conceptos de nómina) frente a los ingresos de tickets
               cobrados en el mismo mes. Un ratio inferior al 35% suele

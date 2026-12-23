@@ -12,7 +12,7 @@ export default function ResumenDiarioPanel({
   return (
     <section className="mb-6">
       {errorResumen ? (
-        <p className="mb-2 text-sm text-red-600 dark:text-red-400">
+        <p className="mb-2 text-sm text-rojo">
           {errorResumen}
         </p>
       ) : null}
@@ -21,38 +21,38 @@ export default function ResumenDiarioPanel({
       ) : resumen ? (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:gap-3">
           <div className={`${SURFACE_APPCC} p-3`}>
-            <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-xs text-suave">
               Total registros hoy
             </p>
-            <p className="mt-1 text-xl font-bold text-[#111827] dark:text-[#e8eaf0]">
+            <p className="mt-1 text-xl font-bold text-tinta">
               {resumen.total_registros ?? 0}
             </p>
           </div>
           <div className={`${SURFACE_APPCC} p-3`}>
-            <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-xs text-suave">
               Conformes
             </p>
-            <p className="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400">
+            <p className="mt-1 text-xl font-bold text-verde">
               {resumen.conformes ?? 0}
             </p>
           </div>
           <div className={`${SURFACE_APPCC} p-3`}>
-            <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-xs text-suave">
               No conformes
             </p>
-            <p className="mt-1 text-xl font-bold text-red-600 dark:text-red-400">
+            <p className="mt-1 text-xl font-bold text-rojo">
               {resumen.no_conformes ?? 0}
             </p>
           </div>
           <div className={`${SURFACE_APPCC} p-3`}>
-            <p className="text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-xs text-suave">
               % Conformidad
             </p>
             <p
               className={`mt-1 text-xl font-bold ${
                 pctOk
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-red-600 dark:text-red-400'
+                  ? 'text-verde'
+                  : 'text-rojo'
               }`}
             >
               {pct != null && !Number.isNaN(pct)

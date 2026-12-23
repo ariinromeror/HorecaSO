@@ -17,7 +17,7 @@ export default function FichajesPage() {
   }
 
   return (
-    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-[15px] text-tinta">
 
       <FichajeAcciones
         ficharAlLogin={f.ficharAlLogin}

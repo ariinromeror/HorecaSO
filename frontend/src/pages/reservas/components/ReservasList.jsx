@@ -29,7 +29,7 @@ export default function ReservasList({
     <>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <div className="w-full sm:w-auto sm:min-w-[180px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Fecha
           </label>
           <input
@@ -40,7 +40,7 @@ export default function ReservasList({
           />
         </div>
         <div className="w-full min-w-0 sm:max-w-[240px]">
-          <label className="mb-1 block text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1 block text-sm text-suave">
             Estado
           </label>
           <select
@@ -58,7 +58,7 @@ export default function ReservasList({
       </div>
 
       {errorReservas ? (
-        <p className="mb-4 text-red-600 dark:text-red-400">{errorReservas}</p>
+        <p className="mb-4 text-rojo">{errorReservas}</p>
       ) : null}
 
       {loadingReservas ? (
@@ -70,29 +70,29 @@ export default function ReservasList({
           <div className={`hidden md:block ${SURFACE} overflow-x-auto`}>
             <table className="horeca-body-text w-full min-w-[800px] text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                <tr className="border-b border-linea">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Cliente
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Teléfono
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Fecha
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Hora
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Personas
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Mesa
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Estado
                   </th>
-                  <th className="px-4 py-3 font-semibold text-[#6b7280] dark:text-[#8b90a7]">
+                  <th className="px-4 py-3 font-semibold text-suave">
                     Acciones
                   </th>
                 </tr>
@@ -101,7 +101,7 @@ export default function ReservasList({
                 {reservas.map((r) => (
                   <tr
                     key={r.id}
-                    className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                    className="border-b border-linea"
                   >
                     <td className="px-4 py-3 font-medium">{r.nombre_cliente}</td>
                     <td className="px-4 py-3">{r.telefono}</td>
@@ -111,7 +111,7 @@ export default function ReservasList({
                     <td className="px-4 py-3">
                       {r.mesa_numero != null ? `#${r.mesa_numero}` : '—'}
                       {r.zona ? (
-                        <span className="ml-1 text-[#6b7280] dark:text-[#8b90a7]">
+                        <span className="ml-1 text-suave">
                           ({r.zona})
                         </span>
                       ) : null}
@@ -128,7 +128,7 @@ export default function ReservasList({
                         <button
                           type="button"
                           onClick={() => abrirModalEstado(r)}
-                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] text-emerald-600 dark:border-[#2e3347] dark:bg-[#0f1117] dark:text-emerald-400"
+                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-linea bg-fondo text-verde"
                           title="Cambiar estado"
                         >
                           <CheckCircle size={20} strokeWidth={1.5} />
@@ -136,7 +136,7 @@ export default function ReservasList({
                         <button
                           type="button"
                           onClick={() => abrirEditarReserva(r)}
-                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-[#e2e5ed] bg-[#f4f6f9] text-amber-500 dark:border-[#2e3347] dark:bg-[#0f1117]"
+                          className="inline-flex h-12 min-h-[48px] w-12 items-center justify-center rounded-lg border border-linea bg-fondo text-verde"
                           title="Editar"
                         >
                           <Pencil size={18} strokeWidth={1.5} />
@@ -156,7 +156,7 @@ export default function ReservasList({
                 className={`${SURFACE} p-4 shadow-sm`}
               >
                 <div className="mb-3 flex items-start justify-between gap-2">
-                  <p className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]">
+                  <p className="text-lg font-bold text-tinta">
                     {r.nombre_cliente}
                   </p>
                   <span
@@ -165,11 +165,11 @@ export default function ReservasList({
                     {r.estado}
                   </span>
                 </div>
-                <p className="mb-2 text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mb-2 text-suave">
                   {formatFechaCorta(r.fecha)} · {formatHoraDisplay(r.hora)} ·{' '}
                   {r.num_personas} pers.
                 </p>
-                <p className="mb-4 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mb-4 text-sm text-suave">
                   Mesa:{' '}
                   {r.mesa_numero != null ? `#${r.mesa_numero}` : '—'}
                   {r.zona ? ` · ${r.zona}` : ''}
@@ -178,14 +178,14 @@ export default function ReservasList({
                   <button
                     type="button"
                     onClick={() => confirmarRapido(r)}
-                    className={`${BTN_PRIMARY} w-full bg-blue-600 text-white hover:bg-blue-700`}
+                    className={`${BTN_PRIMARY} w-full bg-info text-white hover:bg-info`}
                   >
                     Confirmar
                   </button>
                   <button
                     type="button"
                     onClick={() => abrirEditarReserva(r)}
-                    className={`${BTN_SECONDARY} w-full border-amber-500/40 text-amber-500`}
+                    className={`${BTN_SECONDARY} w-full border-verde text-verde`}
                   >
                     Editar
                   </button>

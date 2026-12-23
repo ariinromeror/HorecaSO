@@ -7,10 +7,10 @@ export default function EmptyState({ message, Icon: IconProp }) {
       <Icon
         size={48}
         strokeWidth={1}
-        className="text-[#9ca3af]"
+        className="text-suave"
         aria-hidden
       />
-      <p className="mt-3 text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="mt-3 text-[15px] text-suave">
         {message}
       </p>
     </div>

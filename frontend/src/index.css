@@ -1,12 +1,55 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/fonts/hanken-grotesk-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(./assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Render de Inter en iOS/Retina: antialiasing + ligaduras nativas. */
+@theme {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: "Bricolage Grotesque", "Hanken Grotesk", ui-sans-serif, sans-serif;
+  --text-xs: 0.9375rem;  --text-sm: 1rem;  --text-base: 1.125rem;
+  --color-fondo: #edf3ec;  --color-hoja: #ffffff;  --color-campo: #f4f8f3;  --color-toque: #e1efe2;  --color-linea: #cad8cc;
+  --color-tinta: #10261b;  --color-suave: #46594d;
+  --color-verde: #14563a;  --color-verde-fuerte: #0e4029;  --color-cartel: #ffd21f;
+  --color-rojo: #a8201a;   --color-rojo-fuerte: #8e1510;   --color-rojo-fondo: #fbe9e7;
+  --color-aviso: #7a4a00;  --color-aviso-fondo: #fff3c4;   --color-info: #1f4e79;  --color-info-fondo: #e3edf6;
+}
+@layer base {
+  html { color-scheme: light; }
+  body { background: var(--color-fondo); color: var(--color-tinta); }
+  h1, h2, h3 { font-family: var(--font-titulo); }
+}
+
+/* Render de la letra en iOS/Retina: antialiasing + ligaduras nativas. */
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -16,8 +59,8 @@ html {
 
 /*
  * Safe areas iOS (notch / Dynamic Island / home indicator).
- * Con apple-mobile-web-app-status-bar-style=black-translucent la página
- * se extiende bajo la barra de estado; estos utilities reservan ese hueco.
+ * Con viewport-fit=cover la página puede quedar bajo las zonas del sistema;
+ * estos utilities reservan ese hueco.
  */
 @layer utilities {
   .pt-safe {
@@ -44,7 +87,7 @@ html {
    * Apply on <table> so <td> inherits; thead <th> keeps its own colors.
    */
   .horeca-body-text {
-    @apply text-[#111827] dark:text-[#e8eaf0];
+    @apply text-tinta;
   }
 }
 

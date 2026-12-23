@@ -22,8 +22,8 @@ export default function ProductoModal({
         <div
           className={`mb-4 rounded-lg border px-3 py-2 text-sm ${
             modalMsg.type === 'error'
-              ? 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
-              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+              ? 'border-rojo bg-rojo-fondo text-rojo'
+              : 'border-verde bg-toque text-verde'
           }`}
         >
           {modalMsg.text}
@@ -31,7 +31,7 @@ export default function ProductoModal({
       ) : null}
       <div className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Nombre
           </label>
           <input
@@ -44,7 +44,7 @@ export default function ProductoModal({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Descripción
           </label>
           <textarea
@@ -57,7 +57,7 @@ export default function ProductoModal({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Precio (€)
           </label>
           <input
@@ -72,7 +72,7 @@ export default function ProductoModal({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Categoría
           </label>
           <select
@@ -91,7 +91,7 @@ export default function ProductoModal({
           </select>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             IVA
           </label>
           <select
@@ -109,7 +109,7 @@ export default function ProductoModal({
           </select>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <label className="mb-1.5 block text-sm font-medium text-suave">
             Pantalla KDS (cocina / barra)
           </label>
           <select
@@ -123,7 +123,7 @@ export default function ProductoModal({
             <option value="barra">Barra</option>
             <option value="ninguno">No mostrar en KDS</option>
           </select>
-          <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mt-1 text-xs text-suave">
             Define si el pedido aparece en el monitor de cocina, de barra o
             en ninguno (p. ej. latas servidas solo en sala).
           </p>
@@ -135,9 +135,9 @@ export default function ProductoModal({
             onChange={(e) =>
               setProdForm((s) => ({ ...s, activo: e.target.checked }))
             }
-            className="h-5 w-5 rounded border-[#e2e5ed] text-amber-500 focus:ring-amber-500"
+            className="h-5 w-5 rounded border-linea text-verde focus:ring-verde"
           />
-          <span className="text-[#111827] dark:text-[#e8eaf0]">
+          <span className="text-tinta">
             Producto activo
           </span>
         </label>
@@ -145,7 +145,7 @@ export default function ProductoModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-12 rounded-lg border border-[#e2e5ed] px-6 font-semibold dark:border-[#2e3347]"
+            className="h-12 rounded-lg border border-linea px-6 font-semibold"
           >
             Cancelar
           </button>

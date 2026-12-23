@@ -12,7 +12,7 @@ export default function MermasPage() {
     <div className="min-h-0 flex-1 overflow-auto">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[15px] text-[#6b7280] dark:text-[#9ca3af]">
+          <p className="text-[15px] text-suave">
             Registro de pérdidas y control de desperdicios
           </p>
           {m.canRegistrarMerma ? (
@@ -27,8 +27,8 @@ export default function MermasPage() {
           <div
             className={`rounded-xl border px-4 py-3 text-sm ${
               m.feedback.type === 'ok'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                : 'border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
+                ? 'border-verde bg-toque text-verde'
+                : 'border-rojo bg-rojo-fondo text-rojo'
             }`}
             role="status"
           >

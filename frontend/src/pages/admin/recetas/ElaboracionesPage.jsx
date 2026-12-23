@@ -27,11 +27,11 @@ import {
 } from './recetasUtils'
 
 const CARD =
-  'rounded-xl border border-[#e2e5ed] bg-white p-5 dark:border-[#2e3347] dark:bg-[#1a1d27]'
+  'rounded-xl border border-linea bg-hoja p-5'
 const INPUT =
-  'w-full min-w-0 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-4 py-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]'
+  'w-full min-w-0 rounded-lg border border-linea bg-campo px-4 py-3 text-[15px] text-tinta'
 const BTN =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 font-semibold text-black hover:bg-amber-600 disabled:opacity-40'
+  'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-verde px-4 font-semibold text-white hover:bg-verde-fuerte disabled:opacity-40'
 
 const UNIDAD_SALIDA_OPTS = [
   { value: 'kg', label: 'kg (kilogramos)' },
@@ -301,11 +301,11 @@ export default function ElaboracionesPage() {
   }
 
   return (
-    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-[#111827] dark:text-[#e8eaf0]">
+    <div className="min-h-full min-w-0 max-w-full overflow-x-hidden text-tinta">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <div>
-            <p className="text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-[15px] text-suave">
               Crea un plato nuevo en carta o una elaboración, añade ingredientes
               y revisa el coste. El precio de venta se define después en carta.
             </p>
@@ -314,14 +314,14 @@ export default function ElaboracionesPage() {
         <div className="flex flex-wrap gap-2 self-end sm:self-auto">
           <Link
             to="/admin/recetas"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] px-4 font-medium dark:border-[#2e3347]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-linea px-4 font-medium"
           >
             <ArrowLeft size={20} strokeWidth={1.5} />
             Recetas de carta
           </Link>
           <Link
             to="/admin/costes"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#e2e5ed] px-4 font-medium dark:border-[#2e3347]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-linea px-4 font-medium"
           >
             <Wallet size={20} strokeWidth={1.5} />
             Gastos operativos
@@ -331,20 +331,20 @@ export default function ElaboracionesPage() {
 
       <div className={CARD}>
         <div className="mb-3 flex items-center gap-2">
-          <Plus className="text-amber-500" size={22} strokeWidth={1.5} />
+          <Plus className="text-verde" size={22} strokeWidth={1.5} />
           <h2 className="text-lg font-semibold">
             {editingRecetaId ? 'Datos de la receta' : 'Nueva receta'}
           </h2>
         </div>
         {formErr ? (
-          <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400">
+          <div className="mb-4 rounded-lg border border-rojo bg-rojo-fondo px-3 py-2 text-sm text-rojo">
             {formErr}
           </div>
         ) : null}
         <div className="space-y-3">
           {!editingRecetaId ? (
             <div>
-              <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+              <label className="mb-1 block text-xs text-suave">
                 Tipo
               </label>
               <select
@@ -357,17 +357,17 @@ export default function ElaboracionesPage() {
               </select>
             </div>
           ) : (
-            <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="text-sm text-suave">
               Editando:{' '}
-              <strong className="text-[#111827] dark:text-[#e8eaf0]">
+              <strong className="text-tinta">
                 {detalle?.producto_nombre || '—'}
               </strong>
               {detalle?.es_elaboracion ? (
-                <span className="ml-2 rounded bg-[#f0f2f5] px-2 py-0.5 text-xs dark:bg-[#222536]">
+                <span className="ml-2 rounded bg-campo px-2 py-0.5 text-xs">
                   Elaboración
                 </span>
               ) : (
-                <span className="ml-2 rounded bg-[#f0f2f5] px-2 py-0.5 text-xs dark:bg-[#222536]">
+                <span className="ml-2 rounded bg-campo px-2 py-0.5 text-xs">
                   Plato en carta
                 </span>
               )}
@@ -377,7 +377,7 @@ export default function ElaboracionesPage() {
           {!editingRecetaId && modoCreacion === 'plato' ? (
             <>
               <div>
-                <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <label className="mb-1 block text-xs text-suave">
                   Nombre del plato
                 </label>
                 <input
@@ -390,7 +390,7 @@ export default function ElaboracionesPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <label className="mb-1 block text-xs text-suave">
                   Categoría en carta (opcional)
                 </label>
                 <select
@@ -414,7 +414,7 @@ export default function ElaboracionesPage() {
           {!editingRecetaId && modoCreacion === 'elaboracion' ? (
             <>
               <div>
-                <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <label className="mb-1 block text-xs text-suave">
                   Nombre
                 </label>
                 <input
@@ -427,7 +427,7 @@ export default function ElaboracionesPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <label className="mb-1 block text-xs text-suave">
                   Unidad de salida
                 </label>
                 <select
@@ -448,7 +448,7 @@ export default function ElaboracionesPage() {
           ) : null}
 
           <div>
-            <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-xs text-suave">
               Cantidad de salida (rendimiento)
             </label>
             <input
@@ -463,7 +463,7 @@ export default function ElaboracionesPage() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <label className="mb-1 block text-xs text-suave">
               Descripción / instrucciones
             </label>
             <textarea
@@ -477,8 +477,8 @@ export default function ElaboracionesPage() {
           </div>
 
           {!editingRecetaId ? (
-            <div className="rounded-lg border border-[#e2e5ed] bg-[#f9fafb] p-4 dark:border-[#2e3347] dark:bg-[#222536]">
-              <p className="mb-3 text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <div className="rounded-lg border border-linea bg-campo p-4">
+              <p className="mb-3 text-sm font-medium text-tinta">
                 Ingredientes del inventario
               </p>
               <IngredientesGridEditor
@@ -503,7 +503,7 @@ export default function ElaboracionesPage() {
             {editingRecetaId ? (
               <button
                 type="button"
-                className="inline-flex h-12 items-center justify-center rounded-lg border border-[#e2e5ed] px-4 font-medium dark:border-[#2e3347]"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-linea px-4 font-medium"
                 onClick={resetEditor}
               >
                 Nuevo formulario
@@ -515,20 +515,20 @@ export default function ElaboracionesPage() {
 
       {detalle ? (
         <div className={`mt-6 ${CARD}`}>
-          <div className="mb-4 flex flex-col gap-3 border-b border-[#e2e5ed] pb-4 dark:border-[#2e3347] sm:flex-row sm:items-start sm:justify-between">
+          <div className="mb-4 flex flex-col gap-3 border-b border-linea pb-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="text-lg font-semibold">
                 Ingredientes: {detalle.producto_nombre || 'Receta'}
               </h3>
-              <p className="mt-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <p className="mt-1 text-sm text-suave">
                 Coste total:{' '}
-                <strong className="text-amber-600 dark:text-amber-400">
+                <strong className="text-verde">
                   {formatEuro(detalle.coste_total ?? detalle.coste)}
                 </strong>
               </p>
             </div>
-            <div className="rounded-lg border border-[#e2e5ed] bg-[#f9fafb] p-3 text-sm dark:border-[#2e3347] dark:bg-[#222536]">
-              <label className="mb-1 block text-xs text-[#6b7280] dark:text-[#8b90a7]">
+            <div className="rounded-lg border border-linea bg-campo p-3 text-sm">
+              <label className="mb-1 block text-xs text-suave">
                 % coste sobre venta (objetivo)
               </label>
               <div className="flex flex-wrap items-center gap-2">
@@ -537,27 +537,27 @@ export default function ElaboracionesPage() {
                   min="1"
                   max="99"
                   step="0.5"
-                  className="w-24 rounded border border-[#e2e5ed] bg-white px-2 py-1 dark:border-[#2e3347] dark:bg-[#1a1d27]"
+                  className="w-24 rounded border border-linea bg-hoja px-2 py-1"
                   value={pctCosteVenta}
                   onChange={onPctChange}
                 />
-                <span className="text-[#6b7280] dark:text-[#8b90a7]">%</span>
+                <span className="text-suave">%</span>
               </div>
               {pvpSugerido != null ? (
-                <p className="mt-2 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                <p className="mt-2 font-medium text-tinta">
                   PVP sugerido: {formatEuro(pvpSugerido)}
                 </p>
               ) : (
-                <p className="mt-2 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mt-2 text-xs text-suave">
                   Añade ingredientes con coste para ver el PVP sugerido.
                 </p>
               )}
               {!detalle.es_elaboracion ? (
-                <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mt-1 text-xs text-suave">
                   El precio real se edita en Carta cuando quieras publicarlo.
                 </p>
               ) : (
-                <p className="mt-1 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+                <p className="mt-1 text-xs text-suave">
                   Referencia interna; las elaboraciones no tienen PVP en carta.
                 </p>
               )}
@@ -598,24 +598,24 @@ export default function ElaboracionesPage() {
         <h2 className="mb-4 text-lg font-semibold">
           Recetas y elaboraciones
           {!loading ? (
-            <span className="ml-2 text-sm font-normal text-[#6b7280] dark:text-[#8b90a7]">
+            <span className="ml-2 text-sm font-normal text-suave">
               ({recetasOrdenadas.length})
             </span>
           ) : null}
         </h2>
         {loading ? (
-          <p className="text-[#6b7280] dark:text-[#8b90a7]">Cargando…</p>
+          <p className="text-suave">Cargando…</p>
         ) : err ? (
-          <p className="text-red-600 dark:text-red-400">{err}</p>
+          <p className="text-rojo">{err}</p>
         ) : recetasOrdenadas.length === 0 ? (
-          <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="text-sm text-suave">
             Aún no hay recetas ni elaboraciones.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-[#e2e5ed] dark:border-[#2e3347]">
+          <div className="overflow-x-auto rounded-lg border border-linea">
             <table className="horeca-body-text w-full min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#e2e5ed] bg-[#f0f2f5] dark:border-[#2e3347] dark:bg-[#222536]">
+                <tr className="border-b border-linea bg-campo">
                   <th className="px-3 py-2">Nombre</th>
                   <th className="px-3 py-2">Tipo</th>
                   <th className="px-3 py-2 text-right">Coste calc.</th>
@@ -626,7 +626,7 @@ export default function ElaboracionesPage() {
                 {recetasOrdenadas.map((row) => (
                   <tr
                     key={row.id}
-                    className="border-b border-[#e2e5ed]/80 dark:border-[#2e3347]/80"
+                    className="border-b border-linea"
                   >
                     <td className="px-3 py-2 font-medium">
                       {row.producto_nombre || '—'}
@@ -643,7 +643,7 @@ export default function ElaboracionesPage() {
                       <button
                         type="button"
                         onClick={() => loadDetalle(row.id)}
-                        className="font-medium text-amber-600 hover:underline dark:text-amber-400"
+                        className="font-medium text-verde hover:underline"
                       >
                         Editar aquí
                       </button>

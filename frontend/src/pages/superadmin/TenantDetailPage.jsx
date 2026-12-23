@@ -236,7 +236,7 @@ export default function TenantDetailPage() {
 
   if (loading && !payload) {
     return (
-      <p className="text-center text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="text-center text-suave">
         Cargando…
       </p>
     )
@@ -247,13 +247,13 @@ export default function TenantDetailPage() {
       <div className="space-y-4">
         <Link
           to="/superadmin/tenants"
-          className="inline-flex items-center gap-2 text-sm font-medium text-amber-600 hover:text-amber-500 dark:text-amber-400"
+          className="inline-flex items-center gap-2 text-sm font-medium text-verde hover:text-verde-fuerte"
         >
           <ArrowLeft size={18} strokeWidth={1.5} />
           Volver al listado
         </Link>
         <div
-          className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-400"
+          className="flex items-center gap-2 rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-sm text-rojo"
           role="alert"
         >
           <AlertTriangle size={18} strokeWidth={1.5} />
@@ -267,7 +267,7 @@ export default function TenantDetailPage() {
     <div className="space-y-6">
       {softError ? (
         <div
-          className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300"
+          className="flex items-center gap-2 rounded-lg border border-aviso bg-aviso-fondo px-4 py-3 text-sm text-aviso"
           role="status"
         >
           <AlertTriangle size={18} strokeWidth={1.5} />
@@ -279,22 +279,22 @@ export default function TenantDetailPage() {
         <div>
           <Link
             to="/superadmin/tenants"
-            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-amber-600 hover:text-amber-500 dark:text-amber-400"
+            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-verde hover:text-verde-fuerte"
           >
             <ArrowLeft size={18} strokeWidth={1.5} />
             Tenants
           </Link>
           <div className="flex items-center gap-3">
             <Building2
-              className="text-amber-500"
+              className="text-verde"
               size={32}
               strokeWidth={1.5}
             />
             <div>
-              <h2 className="text-xl font-bold text-[#111827] dark:text-[#e8eaf0]">
+              <h2 className="text-xl font-bold text-tinta">
                 {tenant.nombre}
               </h2>
-              <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <p className="text-sm text-suave">
                 {tenant.nif || 'Sin NIF'} · {tenant.plan || '—'}
                 {tenant.email_slug
                   ? ` · @${tenant.email_slug}.com`
@@ -307,8 +307,8 @@ export default function TenantDetailPage() {
           <span
             className={
               tenant.activo
-                ? 'inline-flex rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-medium text-emerald-700 dark:text-emerald-400'
-                : 'inline-flex rounded-full bg-[#e5e7eb] px-3 py-1 text-sm font-medium text-[#6b7280] dark:bg-[#2e3347] dark:text-[#8b90a7]'
+                ? 'inline-flex rounded-full bg-toque px-3 py-1 text-sm font-medium text-verde'
+                : 'inline-flex rounded-full bg-linea px-3 py-1 text-sm font-medium text-suave'
             }
           >
             {tenant.activo ? 'Activo' : 'Inactivo'}
@@ -316,7 +316,7 @@ export default function TenantDetailPage() {
           <button
             type="button"
             onClick={confirmToggle}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#e2e5ed] bg-white px-4 py-2 text-sm font-medium text-[#111827] transition-colors hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#e8eaf0] dark:hover:bg-[#222536]"
+            className="inline-flex items-center gap-2 rounded-lg border border-linea bg-hoja px-4 py-2 text-sm font-medium text-tinta transition-colors hover:bg-toque"
           >
             <Power size={18} strokeWidth={1.5} />
             {tenant.activo ? 'Desactivar tenant' : 'Activar tenant'}
@@ -325,40 +325,40 @@ export default function TenantDetailPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27]">
-          <p className="text-xs font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+        <div className="rounded-xl border border-linea bg-hoja p-4">
+          <p className="text-xs font-medium uppercase tracking-wide text-suave">
             Usuarios activos
           </p>
-          <p className="mt-2 flex items-center gap-2 text-2xl font-bold text-[#111827] dark:text-[#e8eaf0]">
-            <Users size={24} strokeWidth={1.5} className="text-amber-500" />
+          <p className="mt-2 flex items-center gap-2 text-2xl font-bold text-tinta">
+            <Users size={24} strokeWidth={1.5} className="text-verde" />
             {payload.usuarios_activos_count ?? '—'}
           </p>
         </div>
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27]">
-          <p className="text-xs font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+        <div className="rounded-xl border border-linea bg-hoja p-4">
+          <p className="text-xs font-medium uppercase tracking-wide text-suave">
             Outlets
           </p>
-          <p className="mt-2 flex items-center gap-2 text-2xl font-bold text-[#111827] dark:text-[#e8eaf0]">
-            <Store size={24} strokeWidth={1.5} className="text-amber-500" />
+          <p className="mt-2 flex items-center gap-2 text-2xl font-bold text-tinta">
+            <Store size={24} strokeWidth={1.5} className="text-verde" />
             {payload.outlets?.length ?? 0}
           </p>
         </div>
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27] sm:col-span-2 lg:col-span-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#8b90a7]">
+        <div className="rounded-xl border border-linea bg-hoja p-4 sm:col-span-2 lg:col-span-1">
+          <p className="text-xs font-medium uppercase tracking-wide text-suave">
             Creado
           </p>
-          <p className="mt-2 text-sm font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <p className="mt-2 text-sm font-medium text-tinta">
             {formatDate(tenant.created_at)}
           </p>
         </div>
       </div>
 
       {editForm ? (
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27]">
-          <h3 className="mb-1 text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="rounded-xl border border-linea bg-hoja p-4">
+          <h3 className="mb-1 text-[15px] font-semibold text-tinta">
             Datos del local
           </h3>
-          <p className="mb-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mb-3 text-sm text-suave">
             Corrige NIF, dirección u otros datos del alta sin borrar el local.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -378,7 +378,7 @@ export default function TenantDetailPage() {
             ].map(([key, label]) => (
               <label
                 key={key}
-                className="flex flex-col gap-1 text-sm text-[#6b7280] dark:text-[#8b90a7]"
+                className="flex flex-col gap-1 text-sm text-suave"
               >
                 {label}
                 {key === 'plan' ? (
@@ -387,7 +387,7 @@ export default function TenantDetailPage() {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, plan: e.target.value }))
                     }
-                    className="h-12 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+                    className="h-12 rounded-lg border border-linea bg-campo px-3 text-[15px] text-tinta"
                   >
                     <option value="basico">Básico</option>
                     <option value="profesional">Profesional</option>
@@ -400,7 +400,7 @@ export default function TenantDetailPage() {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, [key]: e.target.value }))
                     }
-                    className="h-12 rounded-lg border border-[#e2e5ed] bg-[#f0f2f5] px-3 text-[15px] text-[#111827] dark:border-[#2e3347] dark:bg-[#222536] dark:text-[#e8eaf0]"
+                    className="h-12 rounded-lg border border-linea bg-campo px-3 text-[15px] text-tinta"
                   />
                 )}
               </label>
@@ -410,7 +410,7 @@ export default function TenantDetailPage() {
             type="button"
             disabled={editSaving}
             onClick={handleSaveEdit}
-            className="mt-4 h-12 rounded-lg bg-amber-500 px-6 font-semibold text-black disabled:opacity-40"
+            className="mt-4 h-12 rounded-lg bg-verde px-6 font-semibold text-white disabled:opacity-40"
           >
             {editSaving ? 'Guardando…' : 'Guardar cambios'}
           </button>
@@ -418,8 +418,8 @@ export default function TenantDetailPage() {
             <p
               className={
                 editMsgIsError
-                  ? 'mt-2 text-sm text-red-600 dark:text-red-400'
-                  : 'mt-2 text-sm text-emerald-600 dark:text-emerald-400'
+                  ? 'mt-2 text-sm text-rojo'
+                  : 'mt-2 text-sm text-verde'
               }
               role={editMsgIsError ? 'alert' : undefined}
             >
@@ -430,11 +430,11 @@ export default function TenantDetailPage() {
       ) : null}
 
       {modulosForm ? (
-        <div className="rounded-xl border border-[#e2e5ed] bg-white p-4 dark:border-[#2e3347] dark:bg-[#1a1d27]">
-          <h3 className="mb-2 text-[15px] font-semibold text-[#111827] dark:text-[#e8eaf0]">
+        <div className="rounded-xl border border-linea bg-hoja p-4">
+          <h3 className="mb-2 text-[15px] font-semibold text-tinta">
             Módulos autorizados
           </h3>
-          <p className="mb-3 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mb-3 text-sm text-suave">
             Controla qué ve el menú del local. Los usuarios deben volver a
             entrar (o refrescar perfil) para ver cambios.
           </p>
@@ -442,7 +442,7 @@ export default function TenantDetailPage() {
             {MODULO_LABELS.map(({ key, label }) => (
               <label
                 key={key}
-                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#e2e5ed] px-3 py-2 dark:border-[#2e3347]"
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-linea px-3 py-2"
               >
                 <input
                   type="checkbox"
@@ -458,9 +458,9 @@ export default function TenantDetailPage() {
                       }
                     })
                   }
-                  className="h-4 w-4 accent-amber-500"
+                  className="h-4 w-4 accent-verde"
                 />
-                <span className="text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+                <span className="text-[15px] text-tinta">
                   {label}
                 </span>
               </label>
@@ -470,7 +470,7 @@ export default function TenantDetailPage() {
             type="button"
             disabled={modulosSaving}
             onClick={handleSaveModulos}
-            className="mt-4 h-12 rounded-lg bg-amber-500 px-6 font-semibold text-black disabled:opacity-40"
+            className="mt-4 h-12 rounded-lg bg-verde px-6 font-semibold text-white disabled:opacity-40"
           >
             {modulosSaving ? 'Guardando…' : 'Guardar módulos'}
           </button>
@@ -478,8 +478,8 @@ export default function TenantDetailPage() {
             <p
               className={
                 modulosMsgIsError
-                  ? 'mt-2 text-sm text-red-600 dark:text-red-400'
-                  : 'mt-2 text-sm text-emerald-600 dark:text-emerald-400'
+                  ? 'mt-2 text-sm text-rojo'
+                  : 'mt-2 text-sm text-verde'
               }
               role={modulosMsgIsError ? 'alert' : undefined}
             >
@@ -489,23 +489,23 @@ export default function TenantDetailPage() {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-[#e2e5ed] bg-white dark:border-[#2e3347] dark:bg-[#1a1d27]">
-        <div className="border-b border-[#e2e5ed] px-4 py-3 dark:border-[#2e3347]">
-          <h3 className="text-sm font-semibold text-[#111827] dark:text-[#e8eaf0]">
+      <div className="overflow-hidden rounded-xl border border-linea bg-hoja">
+        <div className="border-b border-linea px-4 py-3">
+          <h3 className="text-sm font-semibold text-tinta">
             Outlets
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="horeca-body-text w-full min-w-[480px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[#e2e5ed] bg-[#f9fafb] dark:border-[#2e3347] dark:bg-[#14161f]">
-                <th className="px-4 py-2 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+              <tr className="border-b border-linea bg-campo">
+                <th className="px-4 py-2 font-semibold text-tinta">
                   Nombre
                 </th>
-                <th className="px-4 py-2 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-2 font-semibold text-tinta">
                   Mesas
                 </th>
-                <th className="px-4 py-2 font-semibold text-[#374151] dark:text-[#c4c9d4]">
+                <th className="px-4 py-2 font-semibold text-tinta">
                   Alta
                 </th>
               </tr>
@@ -515,7 +515,7 @@ export default function TenantDetailPage() {
                 <tr>
                   <td
                     colSpan={3}
-                    className="px-4 py-6 text-center text-[#6b7280] dark:text-[#8b90a7]"
+                    className="px-4 py-6 text-center text-suave"
                   >
                     Sin outlets
                   </td>
@@ -524,15 +524,15 @@ export default function TenantDetailPage() {
                 payload.outlets.map((o) => (
                   <tr
                     key={o.id}
-                    className="border-b border-[#e2e5ed] last:border-0 dark:border-[#2e3347]"
+                    className="border-b border-linea last:border-0"
                   >
-                    <td className="px-4 py-2 font-medium text-[#111827] dark:text-[#e8eaf0]">
+                    <td className="px-4 py-2 font-medium text-tinta">
                       {o.nombre}
                     </td>
-                    <td className="px-4 py-2 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="px-4 py-2 text-suave">
                       {o.num_mesas ?? '—'}
                     </td>
-                    <td className="px-4 py-2 text-[#6b7280] dark:text-[#8b90a7]">
+                    <td className="px-4 py-2 text-suave">
                       {formatDate(o.created_at)}
                     </td>
                   </tr>
@@ -545,35 +545,35 @@ export default function TenantDetailPage() {
 
       {modal ? (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-tinta/60 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-tenant-title"
         >
-          <div className="w-full max-w-md rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-xl dark:border-[#2e3347] dark:bg-[#1a1d27]">
+          <div className="w-full max-w-md rounded-xl border border-linea bg-hoja p-6 shadow-xl">
             <h3
               id="modal-tenant-title"
-              className="text-lg font-bold text-[#111827] dark:text-[#e8eaf0]"
+              className="text-lg font-bold text-tinta"
             >
               Confirmar
             </h3>
-            <p className="mt-2 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-2 text-sm text-suave">
               ¿Seguro que quieres {modal.label} el tenant «{tenant.nombre}»?
             </p>
             {modal.nextActivo === false ? (
-              <p className="mt-2 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <p className="mt-2 text-sm text-suave">
                 Desactivar bloquea el acceso del local (login operativo). No
                 borra histórico, tickets ni datos fiscales; puedes activarlo de
                 nuevo más tarde.
               </p>
             ) : (
-              <p className="mt-2 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+              <p className="mt-2 text-sm text-suave">
                 Activar vuelve a permitir el acceso de los usuarios de este
                 local.
               </p>
             )}
             {patchError ? (
-              <p className="mt-3 text-sm text-red-600 dark:text-red-400">
+              <p className="mt-3 text-sm text-rojo">
                 {patchError}
               </p>
             ) : null}
@@ -585,7 +585,7 @@ export default function TenantDetailPage() {
                   setModal(null)
                   setPatchError(null)
                 }}
-                className="rounded-lg border border-[#e2e5ed] px-4 py-2 text-sm font-medium text-[#374151] hover:bg-[#f4f6f9] dark:border-[#2e3347] dark:text-[#c4c9d4] dark:hover:bg-[#222536]"
+                className="rounded-lg border border-linea px-4 py-2 text-sm font-medium text-tinta hover:bg-toque"
               >
                 Cancelar
               </button>
@@ -593,7 +593,7 @@ export default function TenantDetailPage() {
                 type="button"
                 disabled={patching}
                 onClick={handleConfirmPatch}
-                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-[#111827] hover:bg-amber-400 disabled:opacity-50"
+                className="rounded-lg bg-verde px-4 py-2 text-sm font-medium text-white hover:bg-verde-fuerte disabled:opacity-50"
               >
                 {patching ? 'Guardando…' : 'Confirmar'}
               </button>

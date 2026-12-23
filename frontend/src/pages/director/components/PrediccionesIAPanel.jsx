@@ -34,7 +34,7 @@ function MiniBarChart({ items, valueKey, maxValue, emptyLabel }) {
   return (
     <div>
       {!hasData && emptyLabel ? (
-        <p className="mb-3 text-center text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="mb-3 text-center text-sm text-suave">
           {emptyLabel}
         </p>
       ) : null}
@@ -52,17 +52,17 @@ function MiniBarChart({ items, valueKey, maxValue, emptyLabel }) {
               key={p.fecha}
               className="flex min-w-0 flex-col items-center gap-1.5"
             >
-              <span className="horeca-nums hidden text-[10px] font-medium text-[#6b7280] dark:text-[#8b90a7] sm:block">
+              <span className="horeca-nums hidden text-xs font-medium text-suave sm:block">
                 {fmtEuro(val)}
               </span>
               <div className="flex h-24 w-full items-end sm:h-28">
                 <div
-                  className="w-full rounded-t-md bg-amber-500/80 transition-all dark:bg-amber-500/70"
+                  className="w-full rounded-t-md bg-toque transition-all"
                   style={{ height: `${pct}%` }}
                   title={`${p.fecha}: ${fmtEuro(val)}`}
                 />
               </div>
-              <span className="truncate text-[10px] font-medium capitalize text-[#9ca3af] dark:text-[#5a5f7a] sm:text-[11px]">
+              <span className="truncate text-xs font-medium capitalize text-suave sm:text-xs">
                 {fmtFechaCorta(p.fecha)}
               </span>
             </div>
@@ -104,7 +104,7 @@ export default function PrediccionesIAPanel() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20 text-[#6b7280] dark:text-[#8b90a7]">
+      <div className="flex items-center justify-center py-20 text-suave">
         <Loader2 size={24} strokeWidth={1.5} className="animate-spin" />
         <span className="ml-3 text-[15px]">Calculando predicciones…</span>
       </div>
@@ -125,27 +125,27 @@ export default function PrediccionesIAPanel() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+        <span className="flex items-center gap-2 rounded-full border border-verde bg-toque px-3 py-1.5 text-xs font-medium text-verde">
           <BrainCircuit size={14} strokeWidth={1.5} />
           Modelo Predictivo: Tendencia lineal + Estacionalidad semanal activa
         </span>
-        <span className="horeca-nums rounded-full border border-[#e2e5ed] bg-white px-3 py-1.5 text-xs font-medium text-[#6b7280] dark:border-[#2e3347] dark:bg-[#1a1d27] dark:text-[#8b90a7]">
+        <span className="horeca-nums rounded-full border border-linea bg-hoja px-3 py-1.5 text-xs font-medium text-suave">
           {data.dias_historial_usados} días de histórico analizados
         </span>
       </div>
 
       {sinDatos ? (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4">
+        <div className="flex items-start gap-3 rounded-xl border border-verde bg-toque p-4">
           <AlertCircle
             size={20}
             strokeWidth={1.5}
-            className="mt-0.5 shrink-0 text-amber-500"
+            className="mt-0.5 shrink-0 text-verde"
           />
           <div>
-            <p className="text-[15px] font-medium text-[#111827] dark:text-[#e8eaf0]">
+            <p className="text-[15px] font-medium text-tinta">
               Sin mermas registradas todavía
             </p>
-            <p className="mt-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-1 text-sm text-suave">
               Registra movimientos de tipo merma en Inventario. Cuando haya
               histórico, aquí verás la previsión de los próximos días.
             </p>
@@ -154,10 +154,10 @@ export default function PrediccionesIAPanel() {
       ) : null}
 
       {/* Histórico real — últimos 14 días */}
-      <div className="rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="rounded-xl border border-linea bg-hoja p-6 shadow-sm">
         <div className="mb-4 flex items-center gap-2">
-          <History size={18} strokeWidth={1.5} className="text-amber-500" />
-          <h3 className="text-base font-semibold text-[#111827] dark:text-[#e8eaf0]">
+          <History size={18} strokeWidth={1.5} className="text-verde" />
+          <h3 className="text-base font-semibold text-tinta">
             Mermas reales — últimos 14 días
           </h3>
         </div>
@@ -174,17 +174,17 @@ export default function PrediccionesIAPanel() {
       </div>
 
       {/* Predicción — próximos 7 días */}
-      <div className="rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="rounded-xl border border-linea bg-hoja p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="mb-1 flex items-center gap-2 text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
-              <Euro size={16} strokeWidth={1.5} className="text-amber-500" />
+            <div className="mb-1 flex items-center gap-2 text-sm font-medium text-suave">
+              <Euro size={16} strokeWidth={1.5} className="text-verde" />
               Coste Total Estimado de Mermas
             </div>
-            <p className="horeca-nums text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl dark:text-[#e8eaf0]">
+            <p className="horeca-nums text-3xl font-extrabold tracking-tight text-tinta sm:text-4xl">
               {fmtEuro(data.coste_total_previsto)}
             </p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-suave">
               <CalendarRange size={14} strokeWidth={1.5} />
               Próximos 7 días
             </p>
@@ -193,8 +193,8 @@ export default function PrediccionesIAPanel() {
             className={[
               'flex items-center gap-2 self-start rounded-lg border px-3 py-2 text-sm font-semibold sm:self-center',
               tendenciaSube
-                ? 'border-red-500/20 bg-red-500/10 text-red-500'
-                : 'border-emerald-500/20 bg-emerald-500/10 text-emerald-500',
+                ? 'border-rojo bg-rojo-fondo text-rojo'
+                : 'border-verde bg-toque text-verde',
             ].join(' ')}
           >
             <TendenciaIcon size={18} strokeWidth={1.5} />
@@ -206,7 +206,7 @@ export default function PrediccionesIAPanel() {
         </div>
 
         <div className="mt-6">
-          <p className="mb-3 text-sm font-medium text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="mb-3 text-sm font-medium text-suave">
             Previsión día a día
           </p>
           <MiniBarChart
@@ -223,16 +223,16 @@ export default function PrediccionesIAPanel() {
       </div>
 
       {/* Top 5 artículos */}
-      <div className="rounded-xl border border-[#e2e5ed] bg-white p-6 shadow-sm dark:border-[#2e3347] dark:bg-[#1a1d27]">
+      <div className="rounded-xl border border-linea bg-hoja p-6 shadow-sm">
         <div className="mb-4 flex items-center gap-2">
-          <PackageX size={18} strokeWidth={1.5} className="text-amber-500" />
-          <h3 className="text-base font-semibold text-[#111827] dark:text-[#e8eaf0]">
+          <PackageX size={18} strokeWidth={1.5} className="text-verde" />
+          <h3 className="text-base font-semibold text-tinta">
             Top 5 artículos con mayor riesgo de pérdida
           </h3>
         </div>
 
         {top.length === 0 ? (
-          <p className="py-6 text-center text-[15px] text-[#6b7280] dark:text-[#8b90a7]">
+          <p className="py-6 text-center text-[15px] text-suave">
             Sin artículos con mermas en el periodo analizado.
           </p>
         ) : (
@@ -244,21 +244,21 @@ export default function PrediccionesIAPanel() {
               )
               return (
                 <li key={a.articulo_id} className="flex items-center gap-3">
-                  <span className="horeca-nums w-5 shrink-0 text-sm font-bold text-[#9ca3af] dark:text-[#5a5f7a]">
+                  <span className="horeca-nums w-5 shrink-0 text-sm font-bold text-suave">
                     {i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="mb-1 flex items-baseline justify-between gap-2">
-                      <span className="truncate text-[15px] font-medium text-[#111827] dark:text-[#e8eaf0]">
+                      <span className="truncate text-[15px] font-medium text-tinta">
                         {a.nombre}
                       </span>
-                      <span className="horeca-nums shrink-0 text-sm font-bold text-amber-500">
+                      <span className="horeca-nums shrink-0 text-sm font-bold text-verde">
                         {fmtEuro(a.coste_total)}
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#f0f2f5] dark:bg-[#222536]">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-campo">
                       <div
-                        className="h-full rounded-full bg-amber-500"
+                        className="h-full rounded-full bg-verde"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -269,7 +269,7 @@ export default function PrediccionesIAPanel() {
           </ul>
         )}
 
-        <p className="horeca-nums mt-4 text-xs text-[#9ca3af] dark:text-[#5a5f7a]">
+        <p className="horeca-nums mt-4 text-xs text-suave">
           Media diaria histórica: {fmtEuro(data.media_diaria_historica)} ·{' '}
           {data.modelo}
         </p>

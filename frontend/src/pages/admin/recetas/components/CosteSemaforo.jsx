@@ -23,14 +23,14 @@ export default function CosteSemaforo({ row, onClick, onDeleteReceta }) {
       : null
   const hoverBorder =
     row.semaforo === 'verde'
-      ? 'hover:border-emerald-500'
+      ? 'hover:border-verde-fuerte'
       : row.semaforo === 'amarillo'
-        ? 'hover:border-amber-500'
+        ? 'hover:border-verde-fuerte'
         : row.semaforo === 'rojo'
-          ? 'hover:border-red-500'
+          ? 'hover:border-rojo-fuerte'
           : row.semaforo === 'sin_venta'
-            ? 'hover:border-sky-500'
-            : 'hover:border-zinc-400 dark:hover:border-zinc-500'
+            ? 'hover:border-info'
+            : 'hover:border-suave'
   const showDelete = Boolean(onDeleteReceta && row.receta_id)
 
   return (
@@ -38,7 +38,7 @@ export default function CosteSemaforo({ row, onClick, onDeleteReceta }) {
       {showDelete ? (
         <button
           type="button"
-          className="absolute right-2 top-2 z-10 rounded-lg p-2 text-[#6b7280] hover:bg-red-500/10 hover:text-red-600 dark:text-[#8b90a7] dark:hover:text-red-400"
+          className="absolute right-2 top-2 z-10 rounded-lg p-2 text-suave hover:bg-rojo-fondo hover:text-rojo-fuerte"
           title="Eliminar receta"
           aria-label="Eliminar receta"
           onClick={(e) => {
@@ -55,28 +55,28 @@ export default function CosteSemaforo({ row, onClick, onDeleteReceta }) {
         className={`${CARD_BASE} w-full border-2 text-left shadow-sm hover:scale-[1.01] hover:shadow-md ${hoverBorder}`}
       >
       <div className={`mb-3 h-1.5 w-full rounded-full ${meta.bar}`} />
-      <p className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+      <p className="font-medium text-tinta">
         {row.producto_nombre}
       </p>
-      <p className="mt-1 text-sm text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="mt-1 text-sm text-suave">
         Venta:{' '}
         {precio != null ? formatEuro(precio) : '—'}
       </p>
-      <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+      <p className="text-sm text-suave">
         Coste:{' '}
         {coste != null ? formatEuro(coste) : '—'}
       </p>
       {pvpSugerido != null ? (
-        <p className="text-sm text-[#6b7280] dark:text-[#8b90a7]">
+        <p className="text-sm text-suave">
           PVP sug. ({pctObjetivo}%):{' '}
-          <span className="font-medium text-[#111827] dark:text-[#e8eaf0]">
+          <span className="font-medium text-tinta">
             {formatEuro(pvpSugerido)}
           </span>
         </p>
       ) : null}
       <div className="mt-2 flex items-center gap-2">
         <span
-          className={`text-2xl font-bold ${margen != null ? meta.text : 'text-[#6b7280] dark:text-[#8b90a7]'}`}
+          className={`text-2xl font-bold ${margen != null ? meta.text : 'text-suave'}`}
         >
           {margen != null ? `${Number(margen).toFixed(1)}%` : '—'}
         </span>

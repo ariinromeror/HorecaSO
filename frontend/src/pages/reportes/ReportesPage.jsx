@@ -18,15 +18,15 @@ export default function ReportesPage() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap gap-1 border-b border-[#e2e5ed] dark:border-[#2e3347]">
+      <div className="mb-6 flex flex-wrap gap-1 border-b border-linea">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             className={
               tab === t.id
-                ? '-mb-px border-b-2 border-amber-500 px-4 py-3 text-[15px] font-semibold text-amber-500'
-                : 'px-4 py-3 text-[15px] font-medium text-[#6b7280] dark:text-[#8b90a7]'
+                ? '-mb-px border-b-2 border-verde px-4 py-3 text-[15px] font-semibold text-verde'
+                : 'px-4 py-3 text-[15px] font-medium text-suave'
             }
             onClick={() => setTab(t.id)}
           >

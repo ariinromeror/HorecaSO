@@ -4,7 +4,7 @@ const CLAVES = ['libre', 'ocupada', 'reservada', 'bloqueada']
 
 export default function MesasLeyenda() {
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[#6b7280] dark:text-[#8b90a7]">
+    <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-suave">
       {CLAVES.map((k) => {
         const t = tokens.shared.mesa[k]
         return (

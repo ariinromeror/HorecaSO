@@ -13,7 +13,7 @@ export default function ValoracionPanel({
   return (
     <section className="space-y-4">
       {errorValoracion ? (
-        <p className="text-sm text-red-600 dark:text-red-400">
+        <p className="text-sm text-rojo">
           {errorValoracion}
         </p>
       ) : null}
@@ -66,7 +66,7 @@ export default function ValoracionPanel({
                     {valoracion.articulos.map((row) => (
                       <tr
                         key={row.articulo_id}
-                        className="text-[#111827] dark:text-[#e8eaf0]"
+                        className="text-tinta"
                       >
                         <td className={`${TABLE_CELL_FIFO} font-medium`}>
                           {row.nombre}
@@ -74,7 +74,7 @@ export default function ValoracionPanel({
                         <td className={TABLE_CELL_FIFO}>{row.sku || '—'}</td>
                         <td className={TABLE_CELL_FIFO}>
                           {row.stock_total}{' '}
-                          <span className="text-[#6b7280] dark:text-[#8b90a7]">
+                          <span className="text-suave">
                             {row.unidad_medida || ''}
                           </span>
                         </td>
@@ -86,7 +86,7 @@ export default function ValoracionPanel({
                         </td>
                       </tr>
                     ))}
-                    <tr className="bg-[#f0f2f5] font-bold text-[#111827] dark:bg-[#222536] dark:text-[#e8eaf0]">
+                    <tr className="bg-campo font-bold text-tinta">
                       <td className={TABLE_CELL_FIFO} colSpan={4}>
                         Total
                       </td>
@@ -104,18 +104,18 @@ export default function ValoracionPanel({
                     key={row.articulo_id}
                     className={`${SURFACE_FIFO} p-4`}
                   >
-                    <p className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                    <p className="font-semibold text-tinta">
                       {row.nombre}
                     </p>
                     <dl className="horeca-body-text mt-3 space-y-2 text-sm">
                       <div className="flex justify-between gap-2">
-                        <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                        <dt className="text-suave">
                           SKU
                         </dt>
                         <dd>{row.sku || '—'}</dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                        <dt className="text-suave">
                           Stock total
                         </dt>
                         <dd>
@@ -123,13 +123,13 @@ export default function ValoracionPanel({
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                        <dt className="text-suave">
                           Coste medio
                         </dt>
                         <dd>{Number(row.coste_medio).toFixed(2)} €</dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt className="text-[#6b7280] dark:text-[#8b90a7]">
+                        <dt className="text-suave">
                           Valor total
                         </dt>
                         <dd className="font-semibold">
@@ -140,7 +140,7 @@ export default function ValoracionPanel({
                   </div>
                 ))}
                 <div
-                  className={`${SURFACE_FIFO} flex items-center justify-between p-4 font-bold text-[#111827] dark:text-[#e8eaf0]`}
+                  className={`${SURFACE_FIFO} flex items-center justify-between p-4 font-bold text-tinta`}
                 >
                   <span>Total</span>
                   <span>{totalValoracionTabla.toFixed(2)} €</span>

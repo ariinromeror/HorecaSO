@@ -22,12 +22,12 @@ export default function FichajesList({
 }) {
   return (
     <section className={FICHAJES_SURFACE}>
-      <div className="border-b border-[#e2e5ed] p-4 dark:border-[#2e3347] md:p-6">
-        <h2 className="mb-4 text-lg font-semibold text-[#111827] dark:text-[#e8eaf0]">
+      <div className="border-b border-linea p-4 md:p-6">
+        <h2 className="mb-4 text-lg font-semibold text-tinta">
           Historial de turnos
         </h2>
         <div className="flex min-w-0 flex-col gap-3 overflow-x-auto md:flex-row md:flex-wrap md:items-end">
-          <label className="min-w-0 w-full flex-1 text-[15px] text-[#111827] dark:text-[#e8eaf0] md:min-w-[12rem]">
+          <label className="min-w-0 w-full flex-1 text-[15px] text-tinta md:min-w-[12rem]">
             Empleado
             <select
               value={empleadoHistorial}
@@ -42,7 +42,7 @@ export default function FichajesList({
               ))}
             </select>
           </label>
-          <label className="w-full min-w-0 max-w-full text-[15px] text-[#111827] dark:text-[#e8eaf0] md:w-48 md:max-w-[12rem]">
+          <label className="w-full min-w-0 max-w-full text-[15px] text-tinta md:w-48 md:max-w-[12rem]">
             Fecha
             <input
               type="date"
@@ -56,12 +56,12 @@ export default function FichajesList({
 
       <div className="p-4 md:p-6">
         {errorHist ? (
-          <p className="mb-3 text-[15px] text-red-600 dark:text-red-400">
+          <p className="mb-3 text-[15px] text-rojo">
             {errorHist}
           </p>
         ) : null}
         {turnosForbidden && !errorHist ? (
-          <p className="mb-3 text-[15px] text-amber-700 dark:text-amber-400">
+          <p className="mb-3 text-[15px] text-aviso">
             Tu rol no permite ver el historial de turnos (RDL 8/2019 — consulta
             a dirección).
           </p>
@@ -78,7 +78,7 @@ export default function FichajesList({
             >
               <table className="horeca-body-text w-full min-w-[800px] border-collapse text-left text-[15px]">
                 <thead>
-                  <tr className="border-b border-[#e2e5ed] dark:border-[#2e3347]">
+                  <tr className="border-b border-linea">
                     <th className="px-3 py-2 font-semibold">Empleado</th>
                     <th className="px-3 py-2 font-semibold">Fecha</th>
                     <th className="px-3 py-2 font-semibold">Entrada</th>
@@ -95,12 +95,12 @@ export default function FichajesList({
                     return (
                       <tr
                         key={t.id}
-                        className="border-b border-[#e2e5ed] dark:border-[#2e3347]"
+                        className="border-b border-linea"
                       >
                         <td className="px-3 py-2">
                           {t.nombre_empleado || '—'}
                           {activo ? (
-                            <span className="ml-2 inline-flex rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                            <span className="ml-2 inline-flex rounded-full bg-toque px-2 py-0.5 text-xs font-medium text-verde">
                               En turno
                             </span>
                           ) : null}
@@ -120,13 +120,13 @@ export default function FichajesList({
                         <td
                           className={`px-3 py-2 font-medium ${
                             hx > 0
-                              ? 'text-amber-500'
-                              : 'text-[#111827] dark:text-[#e8eaf0]'
+                              ? 'text-aviso'
+                              : 'text-tinta'
                           }`}
                         >
                           {formatHoras(t.horas_extra)}
                         </td>
-                        <td className="px-3 py-2 text-[#6b7280] dark:text-[#8b90a7]">
+                        <td className="px-3 py-2 text-suave">
                           —
                         </td>
                       </tr>
@@ -143,35 +143,35 @@ export default function FichajesList({
                 return (
                   <div
                     key={t.id}
-                    className="rounded-xl border border-[#e2e5ed] bg-[#f4f6f9] p-4 dark:border-[#2e3347] dark:bg-[#0f1117]"
+                    className="rounded-xl border border-linea bg-fondo p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-semibold text-[#111827] dark:text-[#e8eaf0]">
+                      <span className="font-semibold text-tinta">
                         {t.nombre_empleado || '—'}
                       </span>
                       {activo ? (
-                        <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                        <span className="shrink-0 rounded-full bg-toque px-2 py-0.5 text-xs font-medium text-verde">
                           En turno
                         </span>
                       ) : null}
                     </div>
-                    <p className="mt-2 text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                    <p className="mt-2 text-xs text-suave">
                       {fechaTurnoISO(t)} · Entrada {formatHora(t.hora_entrada)}{' '}
                       · Salida {formatHora(t.hora_salida)}
                     </p>
-                    <p className="mt-1 text-[15px] text-[#111827] dark:text-[#e8eaf0]">
+                    <p className="mt-1 text-[15px] text-tinta">
                       Horas: {formatHoras(t.horas_trabajadas)}
                       <span
                         className={
                           hx > 0
-                            ? ' ml-2 font-semibold text-amber-500'
+                            ? ' ml-2 font-semibold text-aviso'
                             : ' ml-2'
                         }
                       >
                         Extra: {formatHoras(t.horas_extra)}
                       </span>
                     </p>
-                    <p className="mt-1 text-[14px] text-[#6b7280] dark:text-[#8b90a7]">
+                    <p className="mt-1 text-xs text-suave">
                       Incidencia: —
                     </p>
                   </div>
