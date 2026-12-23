@@ -69,7 +69,7 @@ export function LotesTabPanel({
               className={`inline-flex h-12 min-h-[48px] w-full items-center justify-center rounded-lg border px-4 text-[15px] font-semibold transition-colors ${
                 soloActivos
                   ? 'border-verde bg-toque text-verde'
-                  : 'border-linea bg-hoja text-white'
+                  : 'border-linea bg-hoja text-tinta'
               }`}
             >
               {soloActivos ? 'Sí' : 'No'}

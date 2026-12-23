@@ -209,7 +209,7 @@ export default function ReportesOperativos() {
   return (
     <div className="space-y-4">
       {error ? (
-        <p className="rounded-lg border border-rojo bg-rojo px-4 py-3 text-[15px] text-rojo">
+        <p className="rounded-lg border border-rojo bg-rojo-fondo px-4 py-3 text-[15px] text-rojo">
           {error}
         </p>
       ) : null}

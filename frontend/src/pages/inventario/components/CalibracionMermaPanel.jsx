@@ -275,7 +275,7 @@ export default function CalibracionMermaPanel({
             {preview?.error ? (
               <p className="mb-3 text-sm text-rojo">{preview.error}</p>
             ) : preview ? (
-              <div className="mb-4 rounded-lg border border-verde bg-toque p-3 text-sm text-white">
+              <div className="mb-4 rounded-lg border border-verde bg-toque p-3 text-sm text-tinta">
                 <p>
                   <strong>Porcentaje de merma:</strong>{' '}
                   {preview.mermaPct.toFixed(2)} % (sobre lo comprado)

@@ -31,6 +31,10 @@ const SUELTO = /dark:|-\[#[0-9a-fA-F]{3,8}\]|(?<![\w-])(?:bg|text|border|ring|di
 assert.deepEqual(lineasQueCumplen(SUELTO), []);
 assert.deepEqual(lineasQueCumplen(/ThemeContext|useTheme|horecaso_theme/), []);
 
+// Texto invisible: mismo color que su fondo, o blanco sobre fondo claro (en la misma lista de clases)
+const INVISIBLE = /(?<![\w:-])bg-(verde|rojo|info|aviso|tinta|suave)(?![\w/-])[^'"`]*(?<![\w:-])text-\1(?![\w-])|(?<![\w:-])bg-(?:hoja|campo|toque|fondo|linea|cartel|rojo-fondo|aviso-fondo|info-fondo)(?![\w-])[^'"`]*(?<![\w:-])text-white(?![\w-])/;
+assert.deepEqual(lineasQueCumplen(INVISIBLE), []);
+
 // La letra no viene de fuera
 assert.ok(!readFileSync(join(root, "index.html"), "utf8").includes("googleapis"));
 
